@@ -1,51 +1,180 @@
 {
-  "meta": {
-    "title": "trino. beauty | Cosmética accesible",
-    "description": "Tendencias multimarca seleccionadas. Explorá el catálogo, descubrí drops nuevos y elegí tus favoritos en trino. beauty."
+  "marquee": {
+    "sameDay": "ENVÍOS EN EL DÍA CABA (COMPRANDO HASTA 16:30 HS)",
+    "showroomPickup": "RETIRO EN SHOWROOM PALERMO SOHO",
+    "multiBrand": "MULTIMARCA VIRAL ACCESIBLE",
+    "installments": "PAGÁ EN 3 CUOTAS O 15% OFF TRANSFERENCIA",
+    "certifiedLots": "LOTES CERTIFICADOS USA",
+    "noCustoms": "SIN TRÁMITES DE ADUANA"
   },
   "hero": {
-    "eyebrow": "Nuevos drops · stock disponible en Palermo Soho",
-    "titleLine1": "Belleza que",
-    "titleLine2": "hace ruido.",
-    "body": "Cosmética accesible y tendencias multimarca compradas a mayoristas. Elegí lo que te gusta y recibilo sin esperas innecesarias.",
-    "primaryCta": "Elegí tu drop",
-    "secondaryCta": "Ver catálogo",
-    "badge": "Selección multimarca",
-    "highlight": "Tu próximo favorito"
+    "alertChip": "NUEVO DROP PRIMAVERA · EN STOCK PALERMO SOHO",
+    "titleLead": "Belleza que hace ruido",
+    "titleAccent": "Tu próximo favorito",
+    "body": "Cosmética viral y tendencias multimarca seleccionadas a mano. Stock físico inmediato en Palermo Soho, CABA, sin esperas eternas de aduana ni sorpresas.",
+    "ctaPrimary": "ELEGÍ TU DROP",
+    "ctaSecondary": "HACÉ EL TEST DE TONO",
+    "stats": {
+      "verified": "100% Originales USA",
+      "express": "Moto Express en CABA",
+      "sealed": "Precinto de Fábrica"
+    }
   },
   "brands": {
-    "eyebrow": "Curaduría multimarca",
-    "title": "Marcas que ya conocés",
-    "body": "Reunimos las marcas que más te interesan en un solo lugar, con stock disponible en Palermo Soho.",
-    "available": "Ver en stock"
+    "eyebrow": "CURADURÍA INTERNACIONAL",
+    "title": "Marcas Virales Seleccionadas.",
+    "body": "Unidades físicas limitadas directamente en Buenos Aires. Sin aduanas ni meses de espera por correo internacional.",
+    "cards": [
+      { "name": "Tower 28.", "tag": "EN DEPÓSITO", "desc": "JuiceBalms & SOS Sprays", "bg": "bg-cream", "color": "text-orange" },
+      { "name": "Rare Beauty.", "tag": "EN DEPÓSITO", "desc": "Soft Pinch & Tinted Oils", "bg": "bg-pink/20", "color": "text-orange" },
+      { "name": "Saie Beauty.", "tag": "EN DEPÓSITO", "desc": "Glowy Super Gel & Dew", "bg": "bg-aqua/20", "color": "text-orange" },
+      { "name": "Summer Fridays.", "tag": "EN DEPÓSITO", "desc": "Lip Butter Balm Series", "bg": "bg-lemon/30", "color": "text-cobalt" }
+    ]
   },
-  "featured": {
-    "eyebrow": "Drops destacados",
-    "title": "Elegidos para vos",
-    "emptyTitle": "Todavía no hay drops publicados",
-    "emptyBody": "Volvé pronto: estamos cargando el catálogo."
+  "drops": {
+    "eyebrow": "RESTOCK CONFIRMADO CABA",
+    "title": "Drops Destacados en $ ARS.",
+    "filters": ["TODOS", "LABIOS", "RUBOR", "ILUMINADORES"],
+    "products": [
+      {
+        "id": "tower28-lip-oil",
+        "name": "JuiceBalm Tinted Lip Oil",
+        "brand": "Tower 28 Beauty",
+        "imageUrl": "/images/home/tower28-lip-oil.webp",
+        "priceCents": 2_250_00,
+        "installments": 3,
+        "tag": "STOCK PALERMO",
+        "tagBg": "bg-ink",
+        "tagText": "text-cream",
+        "shades": ["#E05A47", "#B83B5E", "#F08A5D"],
+        "swatchLabels": ["Mix", "Squeeze", "Shake"]
+      },
+      {
+        "id": "rarebeauty-blush",
+        "name": "Soft Pinch Liquid Blush",
+        "brand": "Rare Beauty",
+        "imageUrl": "/images/home/rarebeauty-blush.webp",
+        "priceCents": 2_800_00,
+        "installments": 3,
+        "tag": "MÁS VENDIDO 🔥",
+        "tagBg": "bg-pink",
+        "tagText": "text-ink",
+        "shades": [{ "name": "Hope", "bg": "bg-cream" }, { "name": "Joy", "bg": "bg-cream" }]
+      },
+      {
+        "id": "summerfridays-butter",
+        "name": "Lip Butter Balm",
+        "brand": "Summer Fridays",
+        "imageUrl": "/images/home/summerfridays-butter.webp",
+        "priceCents": 2_600_00,
+        "installments": 3,
+        "tag": "VIRAL TIKTOK ✦",
+        "tagBg": "bg-cobalt",
+        "tagText": "text-cream",
+        "aroma": "Vanilla Beige"
+      },
+      {
+        "id": "saie-gel",
+        "name": "Glowy Super Gel Mini",
+        "brand": "Saie Beauty",
+        "imageUrl": "/images/home/saie-gel.webp",
+        "priceCents": 1_950_00,
+        "installments": 3,
+        "tag": "FORMATO MINI",
+        "tagBg": "bg-aqua",
+        "tagText": "text-ink",
+        "finish": "Starglow (Champagne)"
+      }
+    ]
   },
-  "guide": {
-    "eyebrow": "Sin errores al comprar",
-    "title": "Encontrá tu favorito",
-    "body": "Explorá por categoría, compará acabados y elegí el producto que va con tu estilo. Sin formularios largos ni esperas.",
+  "toneTest": {
+    "eyebrow": "SIN ERRORES AL COMPRAR",
+    "titleLead": "¿No sabés cuál es tu tono?",
+    "titleAccent": "Cero drama.",
+    "body": "Test orientativo rápido de 3 preguntas (subtono cálido, neutro o frío) sin fotos invasivas ni turnos con maquilladoras. Encontrá tus matches exactos de Rare, Tower 28 y Saie en 60 segundos.",
     "steps": [
-      "Explorá por categoría",
-      "Compará acabados y tonos",
-      "Elegí tu favorito"
+      { "number": "01", "color": "text-orange", "label": "Color de venas y sol" },
+      { "number": "02", "color": "text-pink", "label": "Joyas plata u oro" },
+      { "number": "03", "color": "text-aqua", "label": "Tus tonos virales listos" }
     ],
-    "cta": "Explorar catálogo"
+    "cta": "INICIAR TEST DE TONO",
+    "demoCard": {
+      "progress": "PREGUNTA 1 DE 3",
+      "question": "¿Cómo reacciona tu piel al sol de verano?",
+      "hint": "Elegí la opción más habitual en vos:",
+      "options": [
+        "Me quemo fácil y casi nunca me bronceo (Subtono Frío)",
+        "Primero me pongo roja, luego tomo color dorado (Neutro)",
+        "Me bronceo directo con tono bronce o aceituna (Cálido)"
+      ],
+      "footer": {
+        "time": "Toma menos de 1 minuto",
+        "accuracy": "Match 98% preciso"
+      }
+    }
   },
-  "community": {
-    "eyebrow": "#TRINOGLOW",
-    "title": "Tu look, sin filtros",
-    "body": "Mostrá cómo te queda lo que elegiste. La mejor referencia es la de la comunidad.",
-    "cta": "Ver drops"
+  "ugc": {
+    "eyebrow": "#TRINOGLOW EN TIKTOK E INSTAGRAM",
+    "title": "El look real de nuestra comunidad.",
+    "body": "Sin filtros de estudio: chicas reales de CABA y el interior probando sus drops de trino. en luz natural.",
+    "items": [
+      { "handle": "@valen.soho", "location": "Palermo", "locationColor": "text-orange", "bg": "bg-pink/20" },
+      { "handle": "@sofia_makeup", "location": "Recoleta", "locationColor": "text-aqua", "bg": "bg-lemon/20" },
+      { "handle": "@camila.v", "location": "Belgrano", "locationColor": "text-cobalt", "bg": "bg-aqua/20" },
+      { "handle": "@lulilook", "location": "Córdoba", "locationColor": "text-pink", "bg": "bg-pink/20" }
+    ],
+    "cta": "COMPRÁ EL LOOK 🛍️"
   },
-  "club": {
-    "eyebrow": "Novedades",
-    "title": "Enterate de los nuevos drops",
-    "body": "Cada semana sumamos productos a la selección. Mirá qué hay disponible ahora.",
-    "cta": "Ver catálogo"
+  "reviews": {
+    "rating": "4.9",
+    "reviewsCount": "+1.400 compras verificadas",
+    "subtitle": "Experiencias reales de clientas de CABA, Córdoba, Rosario y todo el país.",
+    "items": [
+      {
+        "quote": "Compré a las 14:00 hs y a las 17:15 hs ya lo tenía en mi depto de Colegiales por moto. Llegó con precinto original intacto. El tono Hope de Rare es una locura total.",
+        "author": "Martina G.",
+        "meta": "CABA · Verificada"
+      },
+      {
+        "quote": "Tenía mil dudas con mi subtono y el test online me recomendó el JuiceBalm de Tower 28. Clavó el tono perfecto. Pagué en 3 cuotas sin interés sin problemas.",
+        "author": "Julieta B.",
+        "meta": "Córdoba Capital"
+      },
+      {
+        "quote": "Fui al Showroom en Palermo a retirar personalmente y las chicas tienen la mejor onda. Me mostraron los sellos y el packaging antes de llevarlo.",
+        "author": "Agustina M.",
+        "meta": "Rosario · Retiro Soho"
+      }
+    ]
+  },
+  "biosecurity": {
+    "eyebrow": "POLÍTICA DE CALIDAD E HIGIENE",
+    "title": "Garantía de Entrega y Bioseguridad",
+    "body": "Empaque sellado de fábrica en origen. Por estrictas normas sanitarias y de higiene en cosmética, los productos con precinto abierto o violado no admiten cambios ni devoluciones. Así aseguramos que cada unidad recibida esté 100% esterilizada y sin manipular.",
+    "cta": "LEER PROTOCOLOS"
+  },
+  "footer": {
+    "pillars": [
+      { "icon": "two_wheeler", "bg": "bg-lemon", "title": "MOTO EXPRESS EN CABA", "body": "En el día comprando antes de las 16:30 hs con tracking live." },
+      { "icon": "credit_card", "bg": "bg-pink", "title": "3 CUOTAS SIN INTERÉS", "body": "O 15% OFF abonando por transferencia inmediata." },
+      { "icon": "storefront", "bg": "bg-aqua", "title": "SHOWROOM PALERMO SOHO", "body": "Honduras y Armenia. Probá tonos y retirá en mano." },
+      { "icon": "verified", "bg": "bg-cobalt", "textColor": "text-cream", "title": "MULTIMARCA VIRAL 100% ORIGINAL", "body": "Lotes certificados de USA, stock físico sin esperas aduaneras." }
+    ],
+    "newsletter": {
+      "eyebrow": "SUMATE AL CLUB TRINO ✦ 15% OFF EN TU PRIMER DROP",
+      "body": "Cero spam. Solo novedades de marcas oficiales, ingresos anticipados y drops exclusivos.",
+      "placeholder": "tu-email@glam.com",
+      "cta": "SUSCRIBIRME"
+    },
+    "trustBar": [
+      "TENDENCIAS Y FAVORITOS VIRALES",
+      "STOCK INMEDIATO GARANTIZADO",
+      "DESPACHO RÁPIDO LOCAL",
+      "PACKAGING PROTEGIDO"
+    ],
+    "bottom": {
+      "copyright": "© 2024 trino. beauty Argentina. Todos los derechos reservados.",
+      "links": ["Términos del Club", "Políticas de Envío", "Privacidad"]
+    }
   }
 }
