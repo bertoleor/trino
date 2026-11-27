@@ -1,51 +1,180 @@
 {
-  "meta": {
-    "title": "trino. beauty | Cosmétiques accessibles",
-    "description": "Tendances multimarques sélectionnées. Explorez le catalogue, découvrez les nouveautés et choisissez vos préférées chez trino. beauty."
+  "marquee": {
+    "sameDay": "LIVRAISON LE JOUR MÊME CABA (COMMANDE AVANT 16H30)",
+    "showroomPickup": "RETRAIT SHOWROOM PALERMO SOHO",
+    "multiBrand": "MULTI-MARQUES VIRALE ACCESSIBLE",
+    "installments": "3 FOIS SANS FRAIS OU 15% DE RÉDUCTION VIREMENT",
+    "certifiedLots": "LOTS CERTIFIÉS USA",
+    "noCustoms": "AUCUNE DÉMARCHE DOUANIÈRE"
   },
   "hero": {
-    "eyebrow": "Nouveautés · stock disponible à Palermo Soho",
-    "titleLine1": "Une beauté qui",
-    "titleLine2": "se fait entendre.",
-    "body": "Cosmétiques accessibles et tendances multimarques achetées à des grossistes. Choisissez ce qui vous plaît et recevez-le sans attente inutile.",
-    "primaryCta": "Choisir sa nouveauté",
-    "secondaryCta": "Voir le catalogue",
-    "badge": "Sélection multimarque",
-    "highlight": "Votre prochain favori"
+    "alertChip": "NOUVEAU DROP PRINTEMPS · EN STOCK PALERMO SOHO",
+    "titleLead": "La Beauté Qui Fait du Bruit",
+    "titleAccent": "Votre Prochain Favori",
+    "body": "Cosmétiques viraux et tendances multi-marques sélectionnées à la main. Stock physique immédiat à Palermo Soho, CABA, sans attentes douanières interminables ni surprises.",
+    "ctaPrimary": "CHOISIS TON DROP",
+    "ctaSecondary": "FAIS LE TEST DE TEINTE",
+    "stats": {
+      "verified": "100% Originaux USA",
+      "express": "Moto Express à CABA",
+      "sealed": "Scellé d'Usine"
+    }
   },
   "brands": {
-    "eyebrow": "Sélection multimarque",
-    "title": "Des marques que vous connaissez",
-    "body": "Nous réunissons les marques qui vous intéressent au même endroit, avec du stock disponible à Palermo Soho.",
-    "available": "Voir en stock"
+    "eyebrow": "CURATION INTERNATIONALE",
+    "title": "Marques Virales Sélectionnées.",
+    "body": "Unités physiques limitées directement à Buenos Aires. Ni douanes ni mois d'attente par courrier international.",
+    "cards": [
+      { "name": "Tower 28.", "tag": "EN DÉPÔT", "desc": "JuiceBalms & SOS Sprays", "bg": "bg-cream", "color": "text-orange" },
+      { "name": "Rare Beauty.", "tag": "EN DÉPÔT", "desc": "Soft Pinch & Tinted Oils", "bg": "bg-pink/20", "color": "text-orange" },
+      { "name": "Saie Beauty.", "tag": "EN DÉPÔT", "desc": "Glowy Super Gel & Dew", "bg": "bg-aqua/20", "color": "text-orange" },
+      { "name": "Summer Fridays.", "tag": "EN DÉPÔT", "desc": "Lip Butter Balm Series", "bg": "bg-lemon/30", "color": "text-cobalt" }
+    ]
   },
-  "featured": {
-    "eyebrow": "Nouveautés en vedette",
-    "title": "Choisis pour vous",
-    "emptyTitle": "Aucune nouveauté publiée",
-    "emptyBody": "Revenez bientôt : nous chargeons le catalogue."
+  "drops": {
+    "eyebrow": "REAPPRO CONFIRMÉ CABA",
+    "title": "Drops Mis en Avant en $ ARS.",
+    "filters": ["TOUS", "LÈVRES", "BLUSH", "ILLUMINATEURS"],
+    "products": [
+      {
+        "id": "tower28-lip-oil",
+        "name": "JuiceBalm Tinted Lip Oil",
+        "brand": "Tower 28 Beauty",
+        "imageUrl": "/images/home/tower28-lip-oil.webp",
+        "priceCents": 2_250_00,
+        "installments": 3,
+        "tag": "STOCK PALERMO",
+        "tagBg": "bg-ink",
+        "tagText": "text-cream",
+        "shades": ["#E05A47", "#B83B5E", "#F08A5D"],
+        "swatchLabels": ["Mix", "Squeeze", "Shake"]
+      },
+      {
+        "id": "rarebeauty-blush",
+        "name": "Soft Pinch Liquid Blush",
+        "brand": "Rare Beauty",
+        "imageUrl": "/images/home/rarebeauty-blush.webp",
+        "priceCents": 2_800_00,
+        "installments": 3,
+        "tag": "BEST SELLER 🔥",
+        "tagBg": "bg-pink",
+        "tagText": "text-ink",
+        "shades": [{ "name": "Hope", "bg": "bg-cream" }, { "name": "Joy", "bg": "bg-cream" }]
+      },
+      {
+        "id": "summerfridays-butter",
+        "name": "Lip Butter Balm",
+        "brand": "Summer Fridays",
+        "imageUrl": "/images/home/summerfridays-butter.webp",
+        "priceCents": 2_600_00,
+        "installments": 3,
+        "tag": "VIRAL TIKTOK ✦",
+        "tagBg": "bg-cobalt",
+        "tagText": "text-cream",
+        "aroma": "Vanilla Beige"
+      },
+      {
+        "id": "saie-gel",
+        "name": "Glowy Super Gel Mini",
+        "brand": "Saie Beauty",
+        "imageUrl": "/images/home/saie-gel.webp",
+        "priceCents": 1_950_00,
+        "installments": 3,
+        "tag": "FORMAT MINI",
+        "tagBg": "bg-aqua",
+        "tagText": "text-ink",
+        "finish": "Starglow (Champagne)"
+      }
+    ]
   },
-  "guide": {
-    "eyebrow": "Acheter sereinement",
-    "title": "Trouvez votre favori",
-    "body": "Parcourez par catégorie, comparez les finitions et choisissez le produit qui correspond à votre style. Sans long formulaire ni attente.",
+  "toneTest": {
+    "eyebrow": "ZÉRO ERREUR À L'ACHAT",
+    "titleLead": "Ne sais pas quelle teinte choisir ?",
+    "titleAccent": "Zéro drame.",
+    "body": "Test orientatif rapide de 3 questions (sous-ton chaud, neutre ou froid) sans photos invasives ni rendez-vous avec maquilleuses. Trouve tes matches exacts de Rare, Tower 28 et Saie en 60 secondes.",
     "steps": [
-      "Parcourir par catégorie",
-      "Comparer les finitions et les teintes",
-      "Choisir votre favori"
+      { "number": "01", "color": "text-orange", "label": "Couleur veines & soleil" },
+      { "number": "02", "color": "text-pink", "label": "Bijoux argent ou or" },
+      { "number": "03", "color": "text-aqua", "label": "Tes teintes virales prêtes" }
     ],
-    "cta": "Explorer le catalogue"
+    "cta": "LANCER LE TEST DE TEINTE",
+    "demoCard": {
+      "progress": "QUESTION 1 SUR 3",
+      "question": "Comment ta peau réagit-elle au soleil d'été ?",
+      "hint": "Choisis l'option la plus habituelle pour toi :",
+      "options": [
+        "Je brûle facilement et bronze à peine (Sous-ton Froid)",
+        "Je rougis d'abord, puis prends une couleur dorée (Neutre)",
+        "Je bronze direct avec un ton bronze ou olive (Chaud)"
+      ],
+      "footer": {
+        "time": "Prend moins d'une minute",
+        "accuracy": "Match 98% précis"
+      }
+    }
   },
-  "community": {
-    "eyebrow": "#TRINOGLOW",
-    "title": "Votre look, sans filtre",
-    "body": "Montrez le résultat de vos choix. La meilleure référence reste la communauté.",
-    "cta": "Voir les nouveautés"
+  "ugc": {
+    "eyebrow": "#TRINOGLOW SUR TIKTOK ET INSTAGRAM",
+    "title": "Le vrai look de notre communauté.",
+    "body": "Sans filtres de studio : vraies filles de CABA et de l'intérieur testant leurs drops trino. en lumière naturelle.",
+    "items": [
+      { "handle": "@valen.soho", "location": "Palermo", "locationColor": "text-orange", "bg": "bg-pink/20" },
+      { "handle": "@sofia_makeup", "location": "Recoleta", "locationColor": "text-aqua", "bg": "bg-lemon/20" },
+      { "handle": "@camila.v", "location": "Belgrano", "locationColor": "text-cobalt", "bg": "bg-aqua/20" },
+      { "handle": "@lulilook", "location": "Córdoba", "locationColor": "text-pink", "bg": "bg-pink/20" }
+    ],
+    "cta": "ACHÈTE LE LOOK 🛍️"
   },
-  "club": {
-    "eyebrow": "Actualités",
-    "title": "Découvrez les nouveautés",
-    "body": "Nous ajoutons des produits chaque semaine. Voyez ce qui est disponible maintenant.",
-    "cta": "Voir le catalogue"
+  "reviews": {
+    "rating": "4.9",
+    "reviewsCount": "+1.400 achats vérifiés",
+    "subtitle": "Expériences réelles de clientes de CABA, Córdoba, Rosario et tout le pays.",
+    "items": [
+      {
+        "quote": "Acheté à 14h00 et reçu à 17h15 dans mon appart de Colegiales en moto. Arrivé avec scellé original intact. La teinte Hope de Rare est une dinguerie.",
+        "author": "Martina G.",
+        "meta": "CABA · Vérifié"
+      },
+      {
+        "quote": "J'avais mille doutes sur mon sous-ton et le test en ligne m'a recommandé le JuiceBalm de Tower 28. A cloué la teinte parfaite. Payé en 3 fois sans frais sans problème.",
+        "author": "Julieta B.",
+        "meta": "Córdoba Capital"
+      },
+      {
+        "quote": "Allée au Showroom à Palermo pour retirer en personne et les filles sont top. M'ont montré les scellés et le packaging avant de l'emporter.",
+        "author": "Agustina M.",
+        "meta": "Rosario · Retrait Soho"
+      }
+    ]
+  },
+  "biosecurity": {
+    "eyebrow": "POLITIQUE QUALITÉ ET HYGIÈNE",
+    "title": "Garantie de Livraison et Biosécurité",
+    "body": "Emballage scellé d'usine à l'origine. Par strictes normes sanitaires et d'hygiène en cosmétique, les produits avec scellé ouvert ou violé n'admettent ni échanges ni retours. Ainsi nous assurons que chaque unité reçue est 100% stérilisée et sans manipulation.",
+    "cta": "LIRE LES PROTOCOLES"
+  },
+  "footer": {
+    "pillars": [
+      { "icon": "two_wheeler", "bg": "bg-lemon", "title": "MOTO EXPRESS CABA", "body": "Le jour même commandé avant 16h30 avec suivi en direct." },
+      { "icon": "credit_card", "bg": "bg-pink", "title": "3 FOIS SANS FRAIS", "body": "Ou 15% de remise par virement instantané." },
+      { "icon": "storefront", "bg": "bg-aqua", "title": "SHOWROOM PALERMO SOHO", "body": "Honduras et Armenia. Testez les teintes et retirez en main propre." },
+      { "icon": "verified", "bg": "bg-cobalt", "textColor": "text-cream", "title": "MULTI-MARQUES VIRALE 100% ORIGINALE", "body": "Lots certifiés USA, stock physique sans attentes douanières." }
+    ],
+    "newsletter": {
+      "eyebrow": "REJOIGNEZ LE CLUB TRINO ✦ 15% DE RÉDUCTION SUR VOTRE PREMIER DROP",
+      "body": "Zéro spam. Seulement les news des marques officielles, accès anticipé et drops exclusifs.",
+      "placeholder": "votre-email@glam.com",
+      "cta": "M'ABONNER"
+    },
+    "trustBar": [
+      "TENDANCES ET FAVORIS VIRAUX",
+      "STOCK IMMÉDIAT GARANTI",
+      "EXPÉDITION RAPIDE LOCALE",
+      "EMBALLAGE PROTÉGÉ"
+    ],
+    "bottom": {
+      "copyright": "© 2024 trino. beauty Argentine. Tous droits réservés.",
+      "links": ["Conditions du Club", "Politiques d'Envoi", "Confidentialité"]
+    }
   }
 }

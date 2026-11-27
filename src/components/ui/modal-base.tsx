@@ -108,8 +108,10 @@ export function ModalBase({
         className
       )}
       onClick={handleBackdropClick}
+      onKeyDown={handleKeyDown}
     >
       <div
+        role="document"
         className={cn(
           'rounded-none border-2 border-[var(--ink)] bg-[var(--cream)] shadow-lg',
           'w-full max-w-2xl p-6',
@@ -117,7 +119,6 @@ export function ModalBase({
           'duration-200 ease-out'
         )}
         onKeyDown={handleKeyDown}
-        onClick={(e) => e.stopPropagation()} // Evitar que clicks dentro del contenido cierren el modal
       >
         {/* Header */}
         <header className="mb-6 flex items-center justify-between">
