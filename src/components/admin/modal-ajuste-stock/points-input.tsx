@@ -35,6 +35,7 @@ export default function PointsInput({
               const s = String(adjustment);
               setAdjustment(s === '0' ? parseInt(d, 10) : Math.min(9999, parseInt(s + d, 10)));
             }}
+            data-key={d}
             className="font-headline-md text-headline-md h-14 bg-[var(--cream)] text-[var(--ink)] shadow-[3px_3px_0px_#1d1a21] transition-all hover:bg-[var(--lemon)] active:translate-x-0.5 active:translate-y-0.5"
           >
             {d}
@@ -44,6 +45,7 @@ export default function PointsInput({
           variant="outline"
           size="sm"
           onClick={() => setAdjustment(0)}
+          data-key="CLEAR"
           className="font-headline-sm text-headline-sm h-14 bg-[var(--surface-error)] text-[var(--ink)] shadow-[3px_3px_0px_#1d1a21] transition-all hover:bg-[var(--ink)] active:translate-x-0.5 active:translate-y-0.5"
         >
           C
@@ -52,6 +54,7 @@ export default function PointsInput({
           variant="outline"
           size="sm"
           onClick={handleBackspace}
+          data-key="BACKSPACE"
           className="font-headline-md text-headline-md flex h-14 items-center justify-center bg-[var(--cream)] text-[var(--ink)] shadow-[3px_3px_0px_#1d1a21] transition-all hover:bg-[var(--lemon)] active:translate-x-0.5 active:translate-y-0.5"
         >
           <span className="material-symbols-outlined text-[24px]">backspace</span>

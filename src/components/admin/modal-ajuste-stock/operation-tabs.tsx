@@ -2,17 +2,16 @@ import type * as React from 'react';
 import { Button } from '@/components/ui/button';
 
 interface OperationTabsProps {
-  mode: 'acreditar' | 'descontar';
   setMode: React.Dispatch<React.SetStateAction<'acreditar' | 'descontar'>>;
-  modeBg: string;
+  modeAddClass: string;
+  modeSubtractClass: string;
 }
 
-export default function OperationTabs({ mode, setMode, modeBg }: OperationTabsProps) {
-  const modeAddClass =
-    mode === 'acreditar' ? modeBg : 'border-transparent text-[var(--text-primary)]/50';
-  const modeSubtractClass =
-    mode === 'descontar' ? modeBg : 'border-transparent text-[var(--text-primary)]/50';
-
+export default function OperationTabs({
+  setMode,
+  modeAddClass,
+  modeSubtractClass,
+}: OperationTabsProps) {
   return (
     <section className="gap-space-xs flex flex-col">
       <label
