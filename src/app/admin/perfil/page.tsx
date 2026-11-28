@@ -47,7 +47,10 @@ export default function PerfilPage() {
 				>
 					Usuarios y Staff
 				</Link>
-				<button className="bg-error text-on-error mt-2 inline-block rounded-lg px-4 py-2 text-sm font-medium tracking-wider uppercase transition-all hover:opacity-95 active:scale-[0.99]">
+				<button
+					type="button"
+					className="bg-error text-on-error mt-2 inline-block rounded-lg px-4 py-2 text-sm font-medium tracking-wider uppercase transition-all hover:opacity-95 active:scale-[0.99]"
+				>
 					Cerrar Sesión
 				</button>
 			</div>
