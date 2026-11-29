@@ -137,6 +137,166 @@
       "total": "Total",
       "empty": "Todavía no sumaste productos a tu bolsa.",
       "browse": "Explorar el catálogo"
+    },
+    "card": {
+      "previewLabel": "Vista de la tarjeta",
+      "number": "Número de tarjeta",
+      "name": "Nombre del titular",
+      "expiry": "Vencimiento",
+      "holder": "TITULAR",
+      "note": "Los datos se completan en el paso de pago cuando esté disponible.",
+      "requirements": "REQUISITOS INDISPENSABLES",
+      "requirementsNote": "Tu clave debe tener mínimo 8 caracteres, mayúscula, minúscula y número o símbolo para máxima seguridad."
+    },
+    "transfer": {
+      "title": "TRANSFERENCIA BANCARIA",
+      "description": "Aboná directamente desde tu home banking o app bancaria. 10% OFF extra por evitar comisiones de tarjeta.",
+      "badge": "10% OFF EXTRA",
+      "originalTotal": "Total original",
+      "discount": "Descuento transferencia (10%)",
+      "finalTotal": "TOTAL A TRANSFERIR",
+      "details": "DATOS PARA LA TRANSFERENCIA",
+      "cbu": "CBU",
+      "alias": "ALIAS",
+      "cuit": "CUIT",
+      "reference": "REFERENCIA",
+      "note": "Acreditá y envianos el comprobante por WhatsApp para despachar hoy mismo."
+    },
+    "wallet": {
+      "howItWorks": "CÓMO FUNCIONA MERCADO PAGO",
+      "step1": "Abrí la app de Mercado Pago y elegí \"Pagar con dinero en cuenta\".",
+      "step2": "Escaneá el QR o copiá el enlace que se genera al confirmar.",
+      "step3": "Acreditás al instante y tu pedido sale en el próximo despacho.",
+      "openApp": "ABRIR MERCADO PAGO"
+    }
+  },
+  "steps": {
+    "ariaLabel": "Progreso del checkout",
+    "contact": "CONTACTO",
+    "delivery": "ENTREGA EXPRESS",
+    "payment": "MÉTODO DE PAGO",
+    "current": "PASO ACTUAL",
+    "rejected": "RECHAZADO",
+    "attention": "REQUIERE ATENCIÓN"
+  },
+  "rejected": {
+    "meta": {
+      "title": "Pago rechazado | trino.",
+      "description": "Tu pago no fue aprobado. Elegí cómo querés destrabar tu pedido sin perder tus productos reservados."
+    },
+    "hero": {
+      "badge": "TRANSACCIÓN NO AUTORIZADA",
+      "title": "NO PUDIMOS PROCESAR TU PAGO",
+      "description": "La solicitud de cobro no fue aprobada por la red bancaria. Tu pedido sigue reservado en Palermo Soho."
+    },
+    "details": {
+      "gatewayTitle": "¿QUÉ PASÓ CON TU BANCO?",
+      "gatewayDescription": "Tu entidad bancaria rechazó la transacción. Motivos habituales: límite insuficiente para compras en cuotas, datos de seguridad/CVV incorrectos o requerimiento de autorización previa (código Token en app bancaria o llamado de confirmación a Visa/Mastercard).",
+      "errorCode": "Código: ERR_CARD_DECLINED_AUTH",
+      "transactionId": "ID Transacción: #TRN-FAIL-99418",
+      "gateway": "Gateway: Direct-Ar v4"
+    },
+    "solutions": {
+      "title": "ELEGÍ CÓMO DESESTRAVÁ TU PEDIDO:",
+      "option1": {
+        "badge": "RECOMENDADO SI FUE ERROR DE TIPEO",
+        "title": "Reintentar con otra tarjeta o corregir datos",
+        "description": "Podés volver a cargar el CVV de tu tarjeta actual o cargar otra tarjeta de crédito/débito en 3 o 6 cuotas.",
+        "cta": "PROBAR OTRA TARJETA"
+      },
+      "option2": {
+        "badge": "SIN RECHAZOS BANCARIOS · 10% OFF EXTRA",
+        "title": "¿Preferís pagar por transferencia bancaria?",
+        "description": "Abonás únicamente {amount} en lugar de $52.800 ARS. Acreditás en 5 minutos con tu comprobante y despachamos hoy mismo.",
+        "cta": "TRANSFERENCIA DIRECTA"
+      },
+      "option3": {
+        "badge": "INSTANTÁNEO",
+        "title": "Pagar con dinero en cuenta de Mercado Pago",
+        "description": "Evitá el filtro de seguridad de las tarjetas de crédito pagando con tu saldo disponible en la app.",
+        "cta": "ABRIR MERCADO PAGO"
+      }
+    },
+    "support": {
+      "title": "ASISTENCIA EN VIVO / CONCIERGE",
+      "description": "Nuestro squad de maquilladoras oficiales te ayuda por WhatsApp directo para destrabar tu pago en minutos.",
+      "cta": "CHATEAR CON SOL MUA POR WHATSAPP"
+    }
+  },
+  "confirmation": {
+    "meta": {
+      "title": "Pedido confirmado | trino.",
+      "description": "¡Tu pedido fue confirmado! Revisá los detalles, el seguimiento y descargá tu factura."
+    },
+    "hero": {
+      "packing": "¡PACKING NOW! 📦",
+      "hashtag": "#TRINOGLOW ✨",
+      "approved": "Pago 100% aprobado",
+      "title": "¡PEDIDO CONFIRMADO!",
+      "orderId": "Identificador de orden:",
+      "thanks": "¡Mil gracias por tu compra, {name}! Ya enviamos el comprobante fiscal y el detalle del drop a tu casilla: {email}.",
+      "steps": {
+        "bag": "BOLSA DE BELLEZA",
+        "delivery": "ENVÍO Y PAGO",
+        "payment": "CONFIRMACIÓN"
+      },
+      "actions": {
+        "track": "Seguir envío en vivo",
+        "invoice": "Descargar Factura B (PDF)",
+        "whatsapp": "WhatsApp Directo"
+      }
+    },
+    "details": {
+      "title": "CONTENIDO DE TU CAJA ({count} ítems de marcas virales importadas)",
+      "quantity": "Cantidad: {quantity}",
+      "delivery": {
+        "title": "ENTREGA ASEGURADA EN MANO",
+        "address": "Dirección de entrega",
+        "method": "Método de entrega",
+        "estimatedDate": "Fecha estimada de entrega",
+        "tracking": "Tracking del envío",
+        "copyTracking": "Copiar tracking"
+      },
+      "payment": {
+        "title": "MÉTODO DE PAGO",
+        "method": "Método de pago",
+        "details": "Detalles",
+        "totalPaid": "TOTAL PAGADO"
+      }
+    },
+    "share": {
+      "title": "COMPARTÍ TU PEDIDO",
+      "description": "Mostrá lo que elegiste antes de que llegue a tu puerta. Subí una captura con #TRINOGLOW y arrobá @trino.beauty.",
+      "hashtag": "#TRINOGLOW",
+      "referral": "Referir a una amiga"
+    }
+  },
+  "mock": {
+    "orderId": "TRN-84920",
+    "deliveryMethod": "MOTO EXPRESS CABA (15:00 - 18:00 hs)",
+    "customerName": "Sofía Martínez",
+    "customerEmail": "sofi.martinez@gmail.com",
+    "deliveryAddress": "Gorriti 5120, 4to B, Palermo Soho (CP 1414, CABA)",
+    "deliveryDate": "Hoy, 29 de Noviembre - 15:00 a 18:00 hs",
+    "trackingNumber": "TRN-CAB-9820-XP",
+    "paymentMethod": "Tarjeta Visa Débito (**** 4182)",
+    "paymentDetails": "3 cuotas sin interés de $2.983.333 ARS",
+    "items": {
+      "sofiGlowKit": {
+        "name": "Kit Completo Sofi Glow",
+        "variant": "Glossy Vanilla",
+        "brand": "Tower 28 Beauty"
+      },
+      "rareBeautyBlush": {
+        "name": "Solar Pop Liquid Blush",
+        "variant": "Coral Sun",
+        "brand": "Rare Beauty"
+      },
+      "dewyGlowStick": {
+        "name": "Dewy Glow Stick Balm",
+        "variant": "Universal Dew",
+        "brand": "Saie Beauty"
+      }
     }
   }
 }

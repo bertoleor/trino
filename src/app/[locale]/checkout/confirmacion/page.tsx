@@ -1,11 +1,7 @@
 import { CheckoutShell } from '@/components/storefront/checkout-shell';
-import { ConfirmacionCommitment } from '@/components/storefront/confirmacion-commitment';
-import { ConfirmacionCta } from '@/components/storefront/confirmacion-cta';
-import { ConfirmacionHero } from '@/components/storefront/confirmacion-hero';
-import { ConfirmacionProducts } from '@/components/storefront/confirmacion-products';
-import { ConfirmacionShare } from '@/components/storefront/confirmacion-share';
-import { ConfirmacionStatus } from '@/components/storefront/confirmacion-status';
-import { ConfirmacionSupport } from '@/components/storefront/confirmacion-support';
+import { CheckoutConfirmationHero } from '@/components/storefront/checkout-confirmation-hero';
+import { CheckoutConfirmationDetails } from '@/components/storefront/checkout-confirmation-details';
+import { CheckoutConfirmationMockData } from '@/components/storefront/checkout-confirmation-mock';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { localizedUrl } from '@/lib/seo/site';
@@ -13,46 +9,74 @@ import { localizedUrl } from '@/lib/seo/site';
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
-  params,
+	params,
 }: {
-  params: Promise<{ locale: string }>;
+	params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'checkoutExtra.meta' });
-  return {
-    title: t('title'),
-    description: t('description'),
-    alternates: { canonical: localizedUrl(locale, 'checkout/confirmacion') },
-    robots: { index: false, follow: false },
-  };
+	const { locale } = await params;
+	const t = await getTranslations({ locale, namespace: 'checkout.confirmation.meta' });
+	return {
+		title: t('title'),
+		description: t('description'),
+		alternates: { canonical: localizedUrl(locale, 'checkout/confirmacion') },
+		robots: { index: false, follow: false },
+	};
 }
 
 export default async function CheckoutConfirmacionPage({
-  params,
+	params,
 }: {
-  params: Promise<{ locale: string }>;
+	params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
+	const { locale } = await params;
+	const mockData = CheckoutConfirmationMockData(locale);
 
-  return (
-    <CheckoutShell
-      locale={locale}
-      state="payment"
-      activeStep={3}
-      summary={
-        <div className="flex flex-col gap-6">
-          <ConfirmacionShare locale={locale} />
-          <ConfirmacionSupport locale={locale} />
-          <ConfirmacionCommitment locale={locale} />
-        </div>
-      }
-    >
-      <div className="flex flex-col gap-6">
-        <ConfirmacionHero locale={locale} />
-        <ConfirmacionStatus locale={locale} />
-        <ConfirmacionProducts locale={locale} />
-        <ConfirmacionCta locale={locale} />
-      </div>
-    </CheckoutShell>
-  );
+	return (
+		<CheckoutShell
+			locale={locale}
+			state="payment"
+			activeStep={3}
+			summary={
+				<>
+					<CheckoutConfirmationHero
+						locale={locale}
+						orderId={mockData.orderId}
+						orderDate={mockData.orderDate}
+						deliveryMethod={mockData.deliveryMethod}
+						customerName={mockData.customerName}
+						customerEmail={mockData.customerEmail}
+					/>
+					<CheckoutConfirmationDetails
+						locale={locale}
+						items={mockData.items}
+						total={mockData.total}
+						deliveryAddress={mockData.deliveryAddress}
+						deliveryMethod={mockData.deliveryMethod}
+						deliveryDate={mockData.deliveryDate}
+						trackingNumber={mockData.trackingNumber}
+						paymentMethod={mockData.paymentMethod}
+						paymentDetails={mockData.paymentDetails}
+					/>
+				</>
+			}
+		>
+			{/* Footer Trust Bar */}
+			<footer className="w-full border-t-ink border-[3px] bg-cream mt-12">
+				<div className="max-w-7xl mx-auto px-4 py-8 flex flex-wrap items-center justify-center gap-6 text-xs font-bold uppercase text-zinc-500">
+					<div className="flex items-center gap-1">
+						<svg className="h-4 w-4 text-aqua" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+							<rect x="2" y="5" width="20" height="14" rx="2" />
+							<line x1="2" x2="22" y1="10" y2="10" />
+							<circle cx="7" cy="15" r="1.5" fill="currentColor" />
+						</svg>
+						Encriptación SSL 256 bits
+					</div>
+					<span>•</span>
+					<div>Factura Electrónica AFIP Tipo B / A</div>
+					<span>•</span>
+					<div>Stock Viral Reservado</div>
+				</div>
+			</footer>
+		</CheckoutShell>
+	);
 }
