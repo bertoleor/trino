@@ -1,0 +1,149 @@
+{
+  "marquee": {
+    "inStock": "{count} FAVORITE PRODUCTS IN IMMEDIATE STOCK",
+    "fastShipping": "Fast shipping and real stock",
+    "nationwide": "NATIONWIDE SHIPPING",
+    "drops2025": "2025 LOTS & NEW ARRIVALS"
+  },
+  "hero": {
+    "breadcrumb": { "home": "HOME", "curated": "CURATED", "catalog": "MULTI-BRAND CATALOG" },
+    "badge": "CURATED MULTI-BRAND SELECTION",
+    "titleLead": "Your viral brands.",
+    "titleAccent": "Always Accessible.",
+    "body": "Your favorite TikTok-inspired cosmetics space with Tower 28, Rare Beauty, Glossier, Fenty Beauty, Rhode, Kosas, Saie and Rom&nd. Immediate stock and the best shades without delays.",
+    "stats": {
+      "brands": "+18 official brands",
+      "trends": "Trends & Favorites"
+    }
+  },
+  "pillsBar": {
+    "allProducts": "ALL PRODUCTS ({count})",
+    "filteredBrand": "FILTERED: {brand} ({count})",
+    "deselect": "Deselect",
+    "brandButtons": {
+      "tower28": "TOWER 28 ({count})",
+      "rareBeauty": "RARE BEAUTY ({count})",
+      "glossier": "GLOSSIER ({count})",
+      "fentyBeauty": "FENTY BEAUTY ({count})",
+      "limitedDrops": "LIMITED DROPS ({count})",
+      "lipsGloss": "LIPS & GLOSS ({count})",
+      "faceBlush": "FACE & BLUSH ({count})"
+    },
+    "viewAllBrands": "VIEW ALL BRANDS →",
+    "searchPlaceholder": "Filter by brand, product..."
+  },
+  "controls": {
+    "results": "{count} products from {brand} ({total} total in catalog)",
+    "fastShipping": "Fast shipping and real stock",
+    "sortLabel": "Sort by:",
+    "sortOptions": [
+      "Most Popular / Viral",
+      "Newest First",
+      "Brand: A - Z",
+      "Price: Low to High",
+      "Price: High to Low",
+      "Top Rated (4.8+)"
+    ],
+    "grid3": "3 Columns",
+    "grid4": "4 Columns"
+  },
+  "sidebar": {
+    "title": "Filters",
+    "clearAll": "Clear all",
+    "activeFilters": "Active Filters:",
+    "clearBrand": "Clear brand",
+    "sections": {
+      "brands": "VIRAL BRANDS",
+      "popular": "POPULAR",
+      "category": "Category",
+      "availability": "Availability & Selection",
+      "origin": "Origin & Certification",
+      "priceRange": "Price Range (ARS)"
+    },
+    "brandSearchPlaceholder": "Search brand...",
+    "viewAllBrands": "+ View all viral brands",
+    "availabilityOptions": {
+      "physicalStock": "Physical Stock in Warehouse",
+      "immediateDispatch": "Immediate Dispatch 24h",
+      "kbeauty": "Viral K-Beauty Selection",
+      "specialEdition": "Special Edition / Drop"
+    },
+    "originOptions": {
+      "officialDistribution": "Official Direct Distribution",
+      "warehouseStock": "Physical Stock in Warehouse",
+      "kbeautyImported": "K-Beauty Imported",
+      "limitedEdition": "Limited Edition / Drop"
+    },
+    "priceRange": { "min": "$12", "max": "$36" },
+    "curatedOnDemand": {
+      "title": "Looking for a specific brand?",
+      "body": "Request it from our curation team for the next drop.",
+      "cta": "Request from our curation →"
+    }
+  },
+  "productCard": {
+    "tags": {
+      "tiktokFav": "TIKTOK FAVORITE",
+      "bestSeller": "BEST SELLER",
+      "viralTiktok": "VIRAL TIKTOK",
+      "newArrival": "NEW ARRIVAL",
+      "exclusiveDrop": "EXCLUSIVE DROP",
+      "popular": "POPULAR",
+      "immediateStock": "IMMEDIATE STOCK",
+      "skincareActive": "ACTIVE SKINCARE",
+      "kbeautyTrend": "K-BEAUTY TREND"
+    },
+    "save": "Save",
+    "rating": "{rating} ({reviews})",
+    "brand": "{brand}",
+    "addToBag": "ADD TO BAG",
+    "stockImmediate": "IMMEDIATE STOCK",
+    "stockAvailable": "STOCK AVAILABLE",
+    "trendingViral": "TRENDING VIRAL",
+    "iconicColor": "ICONIC COLOR",
+    "limitedStock": "LIMITED STOCK",
+    "mostChosen": "MOST CHOSEN",
+    "dewyFinish": "DEWY FINISH",
+    "freshLot": "FRESH LOT",
+    "glossViral": "VIRAL GLOSS",
+    "finalPrice": "ARS final"
+  },
+  "editorialBanners": {
+    "arTryOn": {
+      "badge": "LIVE MULTI-BRAND TRY-ON",
+      "title": "Undecided between Tower 28 or Rare Beauty shades?",
+      "body": "Compare shades and finishes directly on your screen with natural lighting to find your perfect match.",
+      "ctaPrimary": "TRY ON CAMERA",
+      "ctaSecondary": "BRAND GUIDE"
+    },
+    "brandBundle": {
+      "badge": "FAST SHIPPING",
+      "title": "Free shipping + luxury samples on 2+ brand purchases",
+      "body": "Add your Tower 28 and Rare Beauty favorites in one protected box with 24h dispatch.",
+      "cta": "EXPLORE COMBOS"
+    }
+  },
+  "loadMore": {
+    "cta": "LOAD MORE PRODUCTS ({shown} OF {total})",
+    "prev": "Previous",
+    "next": "Next"
+  },
+  "trustPillars": {
+    "viralSelection": {
+      "title": "VIRAL & ACCESSIBLE SELECTION",
+      "body": "Curation of trending cosmetics and viral products tested by the community."
+    },
+    "securePurchase": {
+      "title": "SECURE & TRANSPARENT PURCHASE",
+      "body": "Clear prices in pesos, personalized support and real-time tracking."
+    },
+    "immediateDispatch": {
+      "title": "IMMEDIATE LOCAL DISPATCH",
+      "body": "Physical stock available in central warehouse. Fast dispatch in 24-48 hours."
+    },
+    "protectedPackaging": {
+      "title": "PROTECTED PACKAGING",
+      "body": "Reinforced and sealed packaging so your order arrives intact."
+    }
+  }
+}

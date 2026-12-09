@@ -1,0 +1,98 @@
+version: "1.0"
+name: "Quality Toolkit Strix Config"
+
+# Strix SAST Configuration
+# See: https://strix.dev/docs/configuration
+
+scan:
+  # Languages to scan
+  languages:
+    - javascript
+    - typescript
+    - tsx
+    - json
+    - yaml
+
+  # Paths to include
+  include:
+    - "src/**/*.ts"
+    - "src/**/*.tsx"
+    - "src/**/*.js"
+    - "src/**/*.jsx"
+
+  # Paths to exclude
+  exclude:
+    - "node_modules/**"
+    - ".next/**"
+    - "dist/**"
+    - "build/**"
+    - ".next/**"
+    - ".vercel/**"
+    - "coverage/**"
+    - "*.d.ts"
+    - "*.test.ts"
+    - "*.test.tsx"
+    - "*.spec.ts"
+    - "*.spec.tsx"
+    - "*.stories.tsx"
+    - "*.config.*"
+
+  # Rulesets to enable
+  rulesets:
+    - "security"
+    - "owasp-top10"
+    - "cwe-top25"
+    - "javascript-security"
+    - "typescript-security"
+    - "react-security"
+    - "nextjs-security"
+    - "nodejs-security"
+    - "api-security"
+    - "authentication"
+    - "authorization"
+    - "input-validation"
+    - "output-encoding"
+    - "session-management"
+    - "cryptography"
+    - "error-handling"
+    - "logging"
+
+  # Severity thresholds
+  severity:
+    min: "medium"  # Report medium and above
+    fail-on: "high"  # Fail CI on high severity
+
+  # Output
+  output:
+    format: "sarif"
+    file: "strix-results.sarif"
+    pretty: true
+
+# CI/CD Integration
+ci:
+  fail-on-new: true
+  baseline-file: ".strix.baseline.json"
+  comment-on-pr: true
+  severity-threshold: "high"
+
+# Supabase-specific rules (custom)
+custom-rules:
+  - id: "supabase-rls-enabled"
+    pattern: "createPolicy|create_table.*enable_row_level_security"
+    message: "Ensure RLS is enabled on Supabase tables"
+    severity: "high"
+
+  - id: "supabase-service-role-key"
+    pattern: "service_role_key|SERVICE_ROLE_KEY"
+    message: "Service role key should not be exposed client-side"
+    severity: "critical"
+
+  - id: "supabase-anon-key-exposure"
+    pattern: "anon_key|ANON_KEY.*process\\.env"
+    message: "Ensure anon key is only used client-side"
+    severity: "medium"
+
+  - id: "supabase-sql-injection"
+    pattern: "from\\(.*\\${|select\\(.*\\${|insert\\(.*\\${"
+    message: "Potential SQL injection in Supabase query"
+    severity: "high"

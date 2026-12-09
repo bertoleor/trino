@@ -1,0 +1,67 @@
+{
+  "stepper": {
+    "step1": "PASSO 1",
+    "step1Title": "CONTATO E ENTREGA",
+    "step2": "PASSO 2",
+    "step2Title": "SELEÇÃO DE ENTREGA",
+    "step3": "PASSO 3",
+    "step3Title": "MÉTODO DE PAGAMENTO",
+    "current": "PASSO ATUAL",
+    "next": "PRÓXIMA ETAPA",
+    "inProgress": "EM ANDAMENTO",
+    "completed": "CONCLUÍDO",
+    "edit": "EDITAR"
+  },
+  "header": {
+    "ticker": {
+      "installments": "3 E 6 PARCELAS SEM JUROS",
+      "sameDay": "DESPACHO SAME-DAY EM CABA E GBA"
+    },
+    "nav": {
+      "logo": "trino.",
+      "catalog": "Catálogo",
+      "brands": "Marcas",
+      "drops": "Drops",
+      "testTone": "Teste de Tom Orientativo"
+    },
+    "search": "Buscar marcas virais, glazes, serums...",
+    "timer": "SEUS PRODUTOS ESTÃO BLOQUEADOS POR",
+    "step": "PASSO 1 DE 3 · CONTATO E ENTREGA"
+  },
+  "form": {
+    "autocompletado": "AUTOCOMPLETAR",
+    "contactSection": {
+      "number": "1",
+      "title": "INFORMAÇÕES DE CONTATO",
+      "emailLabel": "Email (Nota Fiscal AFIP e Rastreio)",
+      "emailPlaceholder": "exemplo@email.com",
+      "phoneLabel": "Celular (WhatsApp do motoboy)",
+      "phonePlaceholder": "+54 9 11 xxxx xxxx"
+    },
+    "destinationSection": {
+      "number": "2",
+      "title": "DESTINO DA ENTREGA",
+      "nameLabel": "Nome completo do destinatário",
+      "namePlaceholder": "Ex. Sofia Albarracín",
+      "addressLabel": "Rua e número (Entre ruas)",
+      "addressPlaceholder": "Ex. Gorriti 5120, 4º Andar B",
+      "betweenStreetsLabel": "Entre ruas",
+      "betweenStreetsPlaceholder": "Ex. Honduras e Armenia",
+      "neighborhoodLabel": "Bairro / Localidade",
+      "neighborhoodPlaceholder": "Ex. Palermo Soho",
+      "zipLabel": "CEP",
+      "zipPlaceholder": "Ex. 1414",
+      "referenceLabel": "Referência / Ap / Andar",
+      "referencePlaceholder": "Ex. 4º Andar B, Interfone: Sofi D."
+    },
+    "addressAutocomplete": "ALTERAR ENDEREÇO"
+  },
+  "footer": {
+    "newsletter": {
+      "title": "ENTRE NO CLUBE TRINO",
+      "body": "Acesse pré-vendas secretas de K-Beauty e 15% OFF no seu primeiro pedido viral.",
+      "placeholder": "Seu email aqui...",
+      "cta": "QUERO ENTRAR"
+    }
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "breadcrumb": {
+    "catalog": "Catalog",
+    "brand": "Tower 28 Beauty",
+    "product": "Gloss Oil Dew 01 Peach Glaze"
+  },
+  "ticker": {
+    "drop": "DROP #07 SOLD OUT IN 42 MINUTES • RESTOCK SCHEDULED FRIDAY 7:00 PM"
+  },
+  "gallery": {
+    "stickers": {
+      "soldOut": "DROP #07 • SOLD OUT",
+      "viralTiktok": "🔥 VIRAL TIKTOK (+14M VIEWS)",
+      "volume": "VOLUME\n15 ML"
+    },
+    "soldOutBanner": {
+      "title": "SOLD OUT",
+      "subtitle": "SHADE TEMPORARILY OUT OF STOCK"
+    },
+    "footer": {
+      "verified": "TOWER 28 AUTHENTICITY DIRECT USA IMPORT",
+      "lot": "LOT #T28-091B"
+    },
+    "thumbnails": {
+      "tube": "TUBE",
+      "swatch": "SWATCH",
+      "pack": "PACK",
+      "texture": "TEXTURE"
+    },
+    "muaReview": {
+      "title": "Pro Verdict Buenos Aires",
+      "rating": "★★★★★",
+      "quote": "The perfect balance between a dense reparative oil and the ultra-glazed finish of a runway gloss. Doesn't bleed in summer or leave sticky strings.",
+      "author": "— Sofía M., Master Makeup Trainer Palermo"
+    }
+  },
+  "purchase": {
+    "brand": "TOWER 28 BEAUTY",
+    "sku": "SKU: T28-GLZ-01",
+    "title": "GLOSS OIL DEW • SHADE 01 PEACH GLAZE",
+    "subtitle": "Nourishing lip oil wet mirror effect 12hrs",
+    "price": "$18.000 ARS",
+    "installments": "3 FIXED INSTALLMENTS OF $6.000 ARS INTEREST-FREE",
+    "outOfStock": "OUT OF STOCK",
+    "shades": {
+      "label": "Choose your shade / Availability:",
+      "available": "1 of 3 in stock",
+      "options": [
+        { "id": "01", "name": "01 Peach Glaze (Current)", "desc": "Translucent peach with golden shimmer", "status": "OUT OF STOCK", "selected": true },
+        { "id": "02", "name": "02 Pop Pink", "desc": "Vibrant bubblegum pink plump effect", "status": "LAST 2 UNITS", "selected": false, "link": true },
+        { "id": "03", "name": "03 Cherry Dew", "desc": "Intense juicy cherry", "status": "OUT OF STOCK", "selected": false }
+      ]
+    },
+    "mainCta": {
+      "disabled": true,
+      "label": "CURRENTLY OUT OF STOCK",
+      "icon": "block"
+    },
+    "restockAlert": {
+      "badge": "🔔 TRINO VIP EARLY ACCESS",
+      "title": "WANT US TO NOTIFY YOU WHEN IT RETURNS?",
+      "body": "Enter your email or WhatsApp and we'll notify you <strong>15 minutes before</strong> the lot goes live in the online store so you don't miss your shade.",
+      "emailLabel": "Your Email:",
+      "emailPlaceholder": "you@example.com",
+      "whatsappLabel": "Direct Restock WhatsApp (Optional):",
+      "whatsappPrefix": "+54 9",
+      "whatsappPlaceholder": "11 5824 xxxx",
+      "submit": "ACTIVATE VIP RESTOCK ALERT",
+      "success": "✨ Done! You're on the Palermo priority list. You'll get the alert before anyone else.",
+      "waitlist": "⚡ 384 people on waitlist",
+      "eta": "Estimated restock: 7 days"
+    },
+    "wishlist": {
+      "label": "SAVE TO MY WISHLIST",
+      "icon": "favorite_border",
+      "count": "+1.420",
+      "filledIcon": "favorite"
+    },
+    "trust": {
+      "title": "Trino Beauty Desk Palermo Guarantee",
+      "items": [
+        "Vacuum-sealed packaging from Palermo Soho: every tube ships verified and individually sanitized.",
+        "Same-Day dispatch in CABA (orders before 1 PM) and fast shipping nationwide via private courier.",
+        "All prices in Argentine Pesos ($ ARS). No customs surprises or foreign currency surcharges."
+      ]
+    }
+  },
+  "alternatives": {
+    "badge": "DON'T WANT TO WAIT FOR THE DROP?",
+    "title": "IMMEDIATE STOCK ALTERNATIVES ✨",
+    "body": "Same high-glaze juicy finish, dispatched today to your door.",
+    "cta": "View all lipsticks in stock →",
+    "products": [
+      {
+        "id": "summerfridays-berry",
+        "name": "LIP BUTTER BALM · BERRY DEW",
+        "brand": "SUMMER FRIDAYS",
+        "imageUrl": "/images/oos/summerfridays-berry.webp",
+        "priceCents": 195000,
+        "installments": 3,
+        "tag": "STOCK READY",
+        "tagBg": "bg-aqua",
+        "tagText": "text-ink",
+        "desc": "Butter balm with raspberry tint and ultra-reflective shine.",
+        "ctaBg": "bg-pink",
+        "ctaHover": "bg-lemon"
+      },
+      {
+        "id": "rhode-guava",
+        "name": "PEPTIDE LIP TINT · GUAVA SPRITZ",
+        "brand": "RHODE SKIN",
+        "imageUrl": "/images/oos/rhode-guava.webp",
+        "priceCents": 172000,
+        "installments": 3,
+        "tag": "LAST 4",
+        "tagBg": "bg-lemon",
+        "tagText": "text-ink",
+        "desc": "Peptide reparative glaze with warm peach coral tone.",
+        "ctaBg": "bg-aqua",
+        "ctaHover": "bg-lemon"
+      },
+      {
+        "id": "rarebeauty-happy",
+        "name": "SOFT PINCH TINT OIL · HAPPY",
+        "brand": "RARE BEAUTY",
+        "imageUrl": "/images/oos/rarebeauty-happy.webp",
+        "priceCents": 180000,
+        "installments": 3,
+        "tag": "STOCK READY",
+        "tagBg": "bg-aqua",
+        "tagText": "text-ink",
+        "desc": "Gelée lip tint that transforms into satin oil.",
+        "ctaBg": "bg-pink",
+        "ctaHover": "bg-lemon"
+      }
+    ]
+  },
+  "specs": {
+    "tabs": [
+      { "id": "beneficios", "label": "01. What It Is & Benefits" },
+      { "id": "aplicacion", "label": "02. How to Apply" },
+      { "id": "ingredientes", "label": "03. Key Ingredients" }
+    ],
+    "beneficios": {
+      "title": "Juicy mirror shine without sticky feeling",
+      "body": "The Tower 28 Gloss Oil Dew combines the intensive nutrition of an overnight mask with the three-dimensional reflective impact of an editorial gloss. Its encapsulated formula delivers a silky film that doesn't stick to hair or create annoying buildup at the corners.",
+      "bullets": [
+        "Juicy visually plumped lips effect for up to 12 hours.",
+        "Peach Glaze tint: enhances natural pigmentation with warm reflection.",
+        "Non-comedogenic and non-sensitizing, ideal for dryness-prone lips."
+      ],
+      "durationTest": {
+        "label": "LIP WEAR TEST",
+        "result": "12 HOURS HYDRATION",
+        "percentage": 94,
+        "confirmation": "94% of users confirmed lips still feel soft even after removing the gloss."
+      }
+    },
+    "aplicacion": {
+      "title": "Ergonomic Curved Applicator Technique",
+      "body": "Glide the applicator from cupid's bow toward the outer edges of the mouth. Its central cavity head doses the exact product amount in a single swipe.",
+      "steps": [
+        { "num": "STEP 1", "color": "text-orange", "desc": "Line the contour with a nude or soft cinnamon pencil if seeking volume effect." },
+        { "num": "STEP 2", "color": "text-aqua", "desc": "Press the flat face of applicator onto center of lower lip." },
+        { "num": "STEP 3", "color": "text-pink", "desc": "Gently press lips together without rubbing to preserve the crystal film." }
+      ]
+    },
+    "ingredientes": {
+      "title": "High Performance Formula",
+      "items": [
+        {
+          "icon": "water_drop",
+          "color": "text-aqua",
+          "name": "MICRONIZED HYALURONIC ACID",
+          "desc": "Penetrates lip folds retaining up to 1000x its weight in water for instant volume."
+        },
+        {
+          "icon": "spa",
+          "color": "text-pink",
+          "name": "5 NUTRITIVE OILS COMPLEX",
+          "desc": "Blend of jojoba, rosehip, sweet almond, avocado and castor to regenerate lip barrier."
+        }
+      ]
+    }
+  },
+  "marquee": {
+    "items": [
+      "NEXT RESTOCK: DROP #08 IN PREPARATION",
+      "WE ARE TRINO. BEAUTY DESK BUENOS AIRES",
+      "SAME-DAY SHIPPING CABA & GBA",
+      "100% DIRECT IMPORTED ORIGINAL PRODUCTS"
+    ]
+  }
+}

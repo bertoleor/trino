@@ -1,5 +1,4 @@
 import { ArrowRight, CreditCard, MapPin, Sparkles, Truck } from 'lucide-react';
-import { HOME_BRANDS } from '@/components/storefront/home-brands';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
 
@@ -14,82 +13,82 @@ export async function HomeHero({ locale }: { locale: string }) {
   ];
 
   return (
-    <section className="border-ink col-span-full grid grid-cols-1 items-center gap-10 border-b-[3px] px-6 pb-12 lg:grid-cols-12 lg:gap-12">
-      <div className="flex flex-col items-start gap-6 lg:col-span-7">
-        <p className="font-label border-ink bg-lemon shadow-pop-sm inline-flex items-center gap-2 border-[3px] px-4 py-2 text-xs font-bold tracking-wider uppercase">
-          <span aria-hidden="true" className="bg-orange h-2.5 w-2.5 rounded-full" />
-          {t('hero.eyebrow')}
-        </p>
-        <h1 className="font-display text-5xl leading-[0.95] font-semibold sm:text-6xl lg:text-7xl">
-          {t('hero.titleLine1')} <br />
-          <span className="text-cobalt">{t('hero.titleLine2')}</span>
-          <span className="bg-pink text-ink border-ink shadow-pop-lg mt-6 block w-fit -rotate-1 border-4 px-6 py-3 text-4xl leading-none font-semibold sm:text-5xl xl:text-6xl">
-            {t('hero.highlight')}
-          </span>
-        </h1>
-        <p className="font-body max-w-xl text-base">{t('hero.body')}</p>
-        <div className="flex flex-wrap gap-4">
-          <Link
-            href={`/${locale}/tienda`}
-            className="font-label border-ink bg-ink text-cream shadow-pop inline-flex min-h-11 items-center gap-2 border-[3px] px-6 font-semibold"
-          >
-            {t('hero.primaryCta')}
-            <ArrowRight aria-hidden="true" />
-          </Link>
-          <Link
-            href={`/${locale}/tienda`}
-            className="font-label border-ink bg-cream text-ink shadow-pop inline-flex min-h-11 items-center gap-2 border-[3px] px-6 font-semibold"
-          >
-            {t('hero.secondaryCta')}
-          </Link>
-        </div>
-        <ul className="flex flex-wrap items-center gap-x-6 gap-y-2">
-          {highlights.map((item) => (
-            <li
-              key={item.label}
-              className="font-label flex items-center gap-1 text-xs font-bold uppercase"
-            >
-              <span className="text-cobalt">{item.icon}</span>
-              {item.label}
-            </li>
-          ))}
-        </ul>
-      </div>
-      <div className="lg:col-span-5">
-        <div className="border-ink bg-lilac shadow-pop-xl relative border-4 p-4 pb-6">
-          <span className="font-label border-ink bg-pink text-ink shadow-pop-sm absolute -top-4 -left-4 z-10 inline-flex -rotate-3 items-center gap-2 border-[3px] px-4 py-1.5 text-xs font-bold tracking-wider uppercase">
-            <Sparkles aria-hidden="true" />
-            {t('hero.badge')}
-          </span>
-          <span
-            aria-hidden="true"
-            className="font-display border-ink bg-lemon text-ink shadow-pop-sm absolute -top-3 -right-3 z-10 flex h-16 w-16 rotate-6 items-center justify-center border-[3px] text-3xl"
-          >
-            ✦
-          </span>
-          <div
-            aria-hidden="true"
-            className="border-ink bg-lemon relative aspect-[3/4] overflow-hidden border-[3px]"
-          >
-            <span className="border-ink bg-pink absolute -top-6 -left-6 h-28 w-28 rotate-12 border-[3px]" />
-            <span className="border-ink bg-aqua absolute -right-8 bottom-10 h-36 w-36 -rotate-6 border-[3px]" />
-            <span className="font-display text-ink border-ink bg-cream shadow-pop absolute top-1/2 left-1/2 flex h-40 w-40 -translate-x-1/2 -translate-y-1/2 -rotate-3 items-center justify-center border-[3px] text-5xl font-semibold">
-              trino<span className="text-cobalt">.</span>
+    <section className="w-full px-margin py-space-xl lg:py-space-2xl bg-cream border-b-[3px] border-ink">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-space-xl items-center">
+        {/* Columna Izquierda: Copywriting, Pill, CTAs */}
+        <div className="lg:col-span-7 flex flex-col items-start gap-space-md">
+          {/* Chip de alerta stock */}
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-lemon border-[3px] border-ink shadow-pop-sm rounded-full">
+            <span className="w-2.5 h-2.5 rounded-full bg-orange animate-pulse" aria-hidden="true" />
+            <span className="font-label-ticker text-label-ticker text-ink uppercase tracking-wider font-extrabold">
+              NUEVO DROP PRIMAVERA · EN STOCK PALERMO SOHO
             </span>
-            <span className="border-ink bg-orange absolute right-4 bottom-4 h-12 w-12 rounded-full border-[3px]" />
           </div>
-          <div className="border-ink bg-cream shadow-pop mt-4 flex items-center justify-between gap-3 border-[3px] p-3">
-            <div className="flex flex-col">
-              <span className="font-label text-ink text-xs font-bold tracking-wide uppercase">
-                {HOME_BRANDS[0].name}
-              </span>
-              <span className="font-display text-xl font-semibold">
-                {tStore('trust.pickup.label')}
-              </span>
+          {/* Título Display Fredoka */}
+          <h1 className="text-display-hero text-ink tracking-tight uppercase leading-[0.95]" style={{ fontFamily: 'var(--font-display)', fontWeight: 700 }}>
+            Belleza que hace ruido<span className="text-pink">.</span><br/>
+            <span className="bg-pink px-3 py-1 inline-block -rotate-1 border-[3px] border-ink shadow-pop-lg mt-2">Tu próximo favorito</span>
+          </h1>
+          {/* Bajada */}
+          <p className="font-body-lg text-body-lg text-ink/90 max-w-xl font-medium mt-2">
+            Cosmética viral y tendencias multimarca seleccionadas a mano. Stock físico inmediato en Palermo Soho, CABA, sin esperas eternas de aduana ni sorpresas.
+          </p>
+          {/* Botones CTA */}
+          <div className="flex flex-wrap items-center gap-space-md pt-space-sm w-full sm:w-auto">
+            <a className="px-space-xl py-4 bg-ink text-cream font-label-lg text-label-lg uppercase rounded-full border-[3px] border-ink shadow-pop inline-flex items-center justify-center gap-2" href={`/${locale}/tienda`}>
+              ELEGÍ TU DROP <span className="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a className="px-space-xl py-4 bg-cream text-ink font-label-lg text-label-lg uppercase rounded-full border-[3px] border-ink shadow-pop hover:bg-lemon hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-pop-lg transition-all flex items-center justify-center gap-2" href={`/${locale}/test-de-tono`}>
+              <span className="material-symbols-outlined text-[20px]" aria-hidden="true">palette</span> HACÉ EL TEST DE TONO
+            </a>
+          </div>
+          {/* Micro stats */}
+          <div className="flex items-center gap-6 pt-space-xs text-ink">
+            <div className="flex items-center gap-1 font-label-md text-label-md uppercase">
+              <span className="material-symbols-outlined text-orange text-[18px]" aria-hidden="true">verified</span> 100% Originales USA
             </div>
-            <span className="font-label border-ink bg-cobalt text-cream border-2 px-3 py-1 text-xs font-bold uppercase">
-              {tStore('trust.installments.label')}
-            </span>
+            <div className="flex items-center gap-1 font-label-md text-label-md uppercase">
+              <span className="material-symbols-outlined text-aqua text-[18px]" aria-hidden="true">bolt</span> Moto Express en CABA
+            </div>
+            <div className="flex items-center gap-1 font-label-md text-label-md uppercase">
+              <span className="material-symbols-outlined text-cobalt text-[18px]" aria-hidden="true">lock_reset</span> Precinto de Fábrica
+            </div>
+          </div>
+        </div>
+        {/* Columna Derecha: Tarjeta Neo-Pop con Modelo & Badges */}
+        <div className="lg:col-span-5 flex justify-center">
+          <div className="relative w-full max-w-md bg-lilac border-[4px] border-ink rounded-[24px] shadow-pop-xl p-4 pb-6 flex flex-col items-center">
+            {/* Badge Flotante Superior: TRENDING TIKTOK */}
+            <div className="absolute -top-4 -left-4 z-20 px-4 py-1.5 bg-pink text-ink border-[3px] border-ink rounded-full shadow-pop-sm font-label-ticker text-label-ticker tracking-wider uppercase flex items-center gap-1.5 -rotate-3">
+              <span>TRENDING TIKTOK</span>
+              <span className="material-symbols-outlined text-[16px] text-ink" aria-hidden="true">auto_awesome</span>
+            </div>
+            {/* Sticker Flotante Superior Derecho: Retiro Soho */}
+            <div className="absolute -top-3 -right-3 z-20 w-16 h-16 rounded-full bg-lemon border-[3px] border-ink shadow-pop-sm flex flex-col items-center justify-center text-center rotate-6 leading-none">
+              <span className="text-[9px] font-black uppercase">HOY</span>
+              <span className="text-[11px] font-extrabold uppercase text-orange">SOHO</span>
+            </div>
+            {/* Marco Foto Imagen Modelo */}
+            <div className="w-full overflow-hidden rounded-[16px] border-[3px] border-ink bg-cream relative aspect-[3/4]">
+              <img
+                alt="Campaña viral trino. beauty drops de primavera"
+                className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
+                src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4ZKxopcUtuYvPVCVQxQTtQtjJCIdVrjJtwlS1u-JNZYyLqzcB_Z288YPIqGY_XBIBYzoGfQJnnx5cNVCl1ipp8ZOBUD8BRDDDC-AInRCyoMa1QTvyhxbLbaoH2hZGKZqXZfasjQKx-OhOzHWNmL8OJTbUCSfpxanlZ3gNk4AGUc9amIEJPLJEjnBUR0bM6iQxH5NkpsroRrQKQLyr9JI5LDGsRbKQwSk5rU2lKizydAhOEkFPUVgfyQ"
+              />
+              <div className="absolute bottom-2 left-2 px-2.5 py-1 bg-ink text-cream text-[10px] font-extrabold uppercase rounded-full border border-cream">
+                Look Soft Glow
+              </div>
+            </div>
+            {/* Sticker inferior con precio en ARS y Cuotas */}
+            <div className="mt-4 w-full bg-cream border-[3px] border-ink rounded-[16px] p-3 shadow-pop flex items-center justify-between">
+              <div className="flex flex-col">
+                <span className="font-label-md text-label-md uppercase text-ink/70 tracking-wide">Drop Seleccionado</span>
+                <span className="font-headline-sm text-headline-sm text-ink leading-tight font-extrabold">$24.500 ARS</span>
+              </div>
+              <div className="px-3 py-1 bg-aqua border-[2px] border-ink rounded-full text-ink font-label-md text-label-md font-extrabold">
+                3 CUOTAS SIN INT.
+              </div>
+            </div>
           </div>
         </div>
       </div>
