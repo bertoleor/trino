@@ -1,0 +1,40 @@
+flowchart TB
+    %% Categoría: Acceso y dashboard
+    subgraph Inicio ["Acceso y dashboard"]
+        LOGIN[Login admin / Hermes HQ]:::client
+        DASH[Dashboard general]:::client
+    end
+
+    %% Categoría: Catálogo y productos
+    subgraph Productos ["Catálogo y productos"]
+        CAT[Catálogo de productos]:::client
+        DROPS[Drops y lanzamientos]:::client
+    end
+
+    %% Categoría: Pedidos y despachos
+    subgraph Pedidos ["Pedidos y despachos"]
+        PEDIDOS[Pedidos y despachos]:::client
+    end
+
+    %% Categoría: Usuarios y cuentas
+    subgraph Usuarios ["Usuarios y cuentas"]
+        CLIENTES[Clientes y usuarios]:::client
+    end
+
+    %% Categoría: Configuración y seguridad
+    subgraph Config ["Configuración y seguridad"]
+        CONFIG[Configuración del sistema]:::client
+        SEGURIDAD[Seguridad y auditoría]:::client
+    end
+
+    LOGIN -->|Accede al panel| DASH
+    DASH -->|Gestiona productos| CAT
+    DASH -->|Revisa pedidos| PEDIDOS
+    DASH -->|Gestiona usuarios| CLIENTES
+    CAT -->|Gestiona drops| DROPS
+    PEDIDOS -->|Ver detalle de cliente| CLIENTES
+    CLIENTES -->|Configura cuenta| CONFIG
+    CONFIG -->|Configura seguridad| SEGURIDAD
+
+    classDef client fill:#f9f,stroke:#333,stroke-width:2px
+    class LOGIN,DASH,CAT,DROPS,PEDIDOS,CLIENTES,CONFIG,SEGURIDAD client
