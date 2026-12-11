@@ -6,12 +6,12 @@
  * checkout prevention when cart is empty.
  */
 
-import { http, HttpResponse } from 'msw/http'
+import { HttpResponse, http } from 'msw/http'
 
 /**
  * POST /api/cart/add - Add item to cart
  */
-export const addToCart = http.post('/api/cart/add', async ({ request }) => {
+export const addToCart = http.post('http://localhost:3000/api/cart/add', async ({ request }) => {
   const body = await request.json()
   const { productId, quantity } = body || {}
 
@@ -40,7 +40,7 @@ export const addToCart = http.post('/api/cart/add', async ({ request }) => {
 /**
  * POST /api/cart/remove - Remove item from cart
  */
-export const removeFromCart = http.post('/api/cart/remove', async ({ request }) => {
+export const removeFromCart = http.post('http://localhost:3000/api/cart/remove', async ({ request }) => {
   const body = await request.json()
   const { itemId } = body || {}
 
@@ -60,7 +60,7 @@ export const removeFromCart = http.post('/api/cart/remove', async ({ request }) 
 /**
  * GET /api/cart - Get cart state
  */
-export const getCart = http.get('/api/cart', () => {
+export const getCart = http.get('http://localhost:3000/api/cart', () => {
   return HttpResponse.json({
     items: [],
     total: 0,
@@ -71,7 +71,7 @@ export const getCart = http.get('/api/cart', () => {
 /**
  * POST /api/cart/clear - Clear cart
  */
-export const clearCart = http.post('/api/cart/clear', () => {
+export const clearCart = http.post('http://localhost:3000/api/cart/clear', () => {
   return HttpResponse.json({
     success: true,
     cleared: true,
@@ -82,7 +82,7 @@ export const clearCart = http.post('/api/cart/clear', () => {
  * POST /api/cart/validate - Validate cart before checkout
  * Critical for: "carrito vacío no permite checkout"
  */
-export const validateCartForCheckout = http.post('/api/cart/validate', () => {
+export const validateCartForCheckout = http.post('http://localhost:3000/api/cart/validate', () => {
   return HttpResponse.json({
     valid: false,
     reason: 'Carrito vacío',

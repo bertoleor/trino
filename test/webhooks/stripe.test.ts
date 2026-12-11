@@ -1,3 +1,4 @@
+import { HttpResponse, http } from 'msw/http'
 /**
  * Webhook Tests for TRINO E-commerce
  * 
@@ -10,16 +11,25 @@
  * 
  * Coverage: lines 60, functions 60, branches 50, statements 60 (ratchet +2%/sprint)
  */
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
 
-import { describe, it, expect, beforeEach } from 'vitest'
 import { server } from '../msw/server/setup'
-import { http, HttpResponse } from 'msw/http'
 import { stripeWebhook } from '../msw/handlers/purchase'
+
+
 
 // Base URL for API calls (Vitest test environment)
 const BASE_URL = 'http://localhost:3000'
 
 describe('Stripe Webhooks - Security & Idempotency', () => {
+  beforeAll(() => {
+    server.listen()
+  })
+
+  afterAll(() => {
+    server.close()
+  })
+
   beforeEach(() => {
     // Reset handlers before each test
     server.resetHandlers()

@@ -8,13 +8,13 @@
  * - Rate limiting scenarios
  */
 
-import { http, HttpResponse } from 'msw/http'
+import { HttpResponse, http } from 'msw/http'
 
 /**
  * POST /api/orders - Create order (purchase)
  * Validates that cart is not empty before allowing order creation
  */
-export const createOrder = http.post('/api/orders', async ({ request }) => {
+export const createOrder = http.post('http://localhost:3000/api/orders', async ({ request }) => {
   const body = await request.json()
   const { cartId, items, total, userId } = body || {}
 
@@ -49,7 +49,7 @@ export const createOrder = http.post('/api/orders', async ({ request }) => {
  * POST /api/orders/confirm - Confirm order (POST /purchase/confirm)
  * Critical security test: "user cannot skip checkout steps to auto-confirm"
  */
-export const confirmOrder = http.post('/api/orders/confirm', async ({ request }) => {
+export const confirmOrder = http.post('http://localhost:3000/api/orders/confirm', async ({ request }) => {
   const body = await request.json()
   const { orderId, userId, bypass } = body || {}
 
@@ -80,7 +80,7 @@ export const confirmOrder = http.post('/api/orders/confirm', async ({ request })
  * GET /api/orders/:id - Get order by ID
  * Critical for RLS tests: buyer vs seller access
  */
-export const getOrder = http.get('/api/orders/:id', ({ params }) => {
+export const getOrder = http.get('http://localhost:3000/api/orders/:id', ({ params }) => {
   const { id } = params
 
   // Simulate order lookup - in real app this would check RLS
@@ -97,7 +97,7 @@ export const getOrder = http.get('/api/orders/:id', ({ params }) => {
  * PATCH /api/orders/:id - Update order status
  * Critical RLS test: buyer cannot modify, seller can modify
  */
-export const updateOrderStatus = http.patch('/api/orders/:id', async ({ request, params }) => {
+export const updateOrderStatus = http.patch('http://localhost:3000/api/orders/:id', async ({ request, params }) => {
   const { id } = params
   const body = await request.json()
   const { status } = body || {}
@@ -126,12 +126,12 @@ export const updateOrderStatus = http.patch('/api/orders/:id', async ({ request,
  * POST /api/webhooks/stripe - Stripe webhook endpoint
  * Critical for webhook security and idempotency testing
  */
-export const stripeWebhook = http.post('/api/webhooks/stripe', async ({ request }) => {
+export const stripeWebhook = http.post('http://localhost:3000/api/webhooks/stripe', async ({ request }) => {
   const body = await request.json()
   const signature = request.headers.get('stripe-signature')
 
-  // Validate signature
-  if (!signature || signature.length < 20) {
+  // Validate signature structure: Stripe format is "t=<timestamp>, v1=<hash>"
+  if (!signature || !/t=\d+/.test(signature) || !/v1=[a-f0-9]+/.test(signature)) {
     return HttpResponse.json(
       { error: 'Invalid signature' },
       { status: 400 }

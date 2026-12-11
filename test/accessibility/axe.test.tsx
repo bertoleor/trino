@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 /**
  * Accessibility WCAG 2.2 Tests with axe-core
  * 
@@ -12,8 +13,8 @@
  * This test verifies HTML structure and patterns that support WCAG compliance.
  */
 
-import { describe, it, expect, beforeEach } from 'vitest'
-import { render, screen, cleanup } from '@testing-library/react'
+import { beforeEach, describe, expect, it } from 'vitest'
+import { cleanup, render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 
 describe('WCAG 2.2 Accessibility Structural Tests', () => {

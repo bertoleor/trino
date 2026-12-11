@@ -1,13 +1,23 @@
-import { describe, it, expect, beforeEach } from 'vitest'
+import { HttpResponse, http } from 'msw/http'
+import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+
 import { setupServer } from 'msw/node'
-import { http, HttpResponse } from 'msw/http'
+
 
 const server = setupServer()
+
+beforeAll(() => {
+  server.listen({ onUnhandledRequest: 'error' })
+})
+
+afterAll(() => {
+  server.close()
+})
 
 beforeEach(() => {
   server.resetHandlers()
   server.use(
-    http.get('/api/health', () => {
+    http.get('http://localhost:3000/api/health', () => {
       return HttpResponse.json({ status: 'ok' })
     })
   )
