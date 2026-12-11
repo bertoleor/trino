@@ -35,7 +35,7 @@ const NO_SOMOS_ITEMS = [
 	},
 ];
 
-export function ManifestoDuality({ locale }: { locale: string }) {
+export function ManifestoDuality({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('manifesto.duality');
 	const reduceMotion = useReducedMotion() ?? false;
 

@@ -3,7 +3,7 @@ import {
 	ArrowRight,
 	Bolt,
 	CheckCircle,
-	CreditCard,
+	
 	Delete,
 	Gift,
 	Minus,
@@ -19,12 +19,12 @@ import {
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
-import { cn } from '@/lib/utils';
+
 import { formatPriceARS } from '@/lib/money/format-price-ars';
 import { useTranslations } from 'next-intl';
 
 const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-const FEEDBACK_DURATION = 0.16;
+
 
 interface CartItem {
 	id: string;
@@ -48,9 +48,9 @@ interface CartDrawerGlowProps {
 	totalCents: number;
 	glowPointsUsed: number;
 	discountCode?: string;
-	onUpdateQuantity: (id: string, quantity: number) => void;
-	onRemoveItem: (id: string) => void;
-	onApplyDiscountCode: (code: string) => void;
+	onUpdateQuantity: (_id: string, _quantity: number) => void;
+	onRemoveItem: (_id: string) => void;
+	onApplyDiscountCode: (_code: string) => void;
 	onRemoveDiscountCode: () => void;
 	onCheckout: () => void;
 }
@@ -70,7 +70,7 @@ export function CartDrawerGlow({
 	discountCode,
 	onUpdateQuantity,
 	onRemoveItem,
-	onApplyDiscountCode,
+	onApplyDiscountCode: _onApplyDiscountCode,
 	onRemoveDiscountCode,
 	onCheckout,
 }: CartDrawerGlowProps) {

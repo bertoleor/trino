@@ -5,10 +5,10 @@ import { motion, useReducedMotion } from 'motion/react';
 
 import { useTranslations } from 'next-intl';
 
-export function CheckoutSocialShare({ locale }: { locale: string }) {
-	const t = useTranslations('checkoutConfirmation.socialShare');
+export function CheckoutSocialShare({ locale: _locale }: { locale: string }) {
+	const _t = useTranslations('checkoutConfirmation.socialShare');
 	const reduceMotion = useReducedMotion() ?? false;
-	const feedbackTransition = getFeedbackTransition(reduceMotion);
+	const _feedbackTransition = getFeedbackTransition(reduceMotion);
 
 	return (
 		<motion.section

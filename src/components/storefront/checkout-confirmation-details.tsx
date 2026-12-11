@@ -12,11 +12,11 @@ import {
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
-import { cn } from '@/lib/utils';
+
 import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-const FEEDBACK_DURATION = 0.16;
+const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
+
 
 interface OrderItem {
 	id: string;
@@ -41,7 +41,7 @@ interface CheckoutConfirmationDetailsProps {
 }
 
 export function CheckoutConfirmationDetails({
-	locale,
+	locale: _locale,
 	items,
 	total,
 	deliveryAddress,
@@ -53,7 +53,7 @@ export function CheckoutConfirmationDetails({
 }: CheckoutConfirmationDetailsProps) {
 	const t = useTranslations('checkout.confirmation');
 	const reduceMotion = useReducedMotion() ?? false;
-	const feedbackTransition = getFeedbackTransition(reduceMotion);
+	const _feedbackTransition = getFeedbackTransition(reduceMotion);
 
 	const formatPrice = (cents: number) => {
 		return new Intl.NumberFormat('es-AR', {
@@ -63,7 +63,7 @@ export function CheckoutConfirmationDetails({
 		}).format(cents / 100);
 	};
 
-	const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
+	const _subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
 	return (
 		<motion.section

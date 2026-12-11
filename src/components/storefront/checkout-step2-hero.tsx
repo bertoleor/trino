@@ -1,34 +1,25 @@
 'use client';
-import { CreditCard, Heart, Search, Sparkles, Truck, Zap } from 'lucide-react';
+
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
 import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-const FEEDBACK_DURATION = 0.16;
+const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
+
 
 interface CheckoutStep2HeroProps {
 	locale: string;
 	activeStep: number;
 }
 
-export function CheckoutStep2Hero({ locale, activeStep = 2 }: CheckoutStep2HeroProps) {
+export function CheckoutStep2Hero({ locale: _locale, activeStep: _activeStep = 2 }: CheckoutStep2HeroProps) {
 	const t = useTranslations('checkoutStep2.header');
-	const tStepper = useTranslations('checkoutStep2.stepper');
+	const _tStepper = useTranslations('checkoutStep2.stepper');
 	const reduceMotion = useReducedMotion() ?? false;
-	const feedbackTransition = getFeedbackTransition(reduceMotion);
+	const _feedbackTransition = getFeedbackTransition(reduceMotion);
 
-	const STEPS = [
-		{ label: tStepper('step1Label'), title: tStepper('step1Name'), completed: true },
-		{
-			label: tStepper('step2Label'),
-			title: tStepper('step2Title'),
-			active: true,
-			status: tStepper('status'),
-		},
-		{ label: tStepper('step3Label'), title: tStepper('step3Title') },
-	];
+	
 
 	return (
 		<>

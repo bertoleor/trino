@@ -29,10 +29,10 @@ const REFILL_FEATURES = [
 	},
 ];
 
-export function ManifestoRefill({ locale }: { locale: string }) {
+export function ManifestoRefill({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('manifesto.refill');
 	const reduceMotion = useReducedMotion() ?? false;
-	const feedbackTransition = getFeedbackTransition(reduceMotion);
+	const _feedbackTransition = getFeedbackTransition(reduceMotion);
 
 	return (
 		<section className="w-full px-4 py-16 bg-lilac border-b-ink border-[4px]">

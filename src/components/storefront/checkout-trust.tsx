@@ -3,7 +3,7 @@ import { Building, Shield, ShieldCheck, UserCheck } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 
 import { getSceneTransition } from '@/lib/motion-constants';
-import { useTranslations } from 'next-intl';
+
 
 interface TrustItem {
 	icon: React.ComponentType<{ className?: string }>;
@@ -33,7 +33,7 @@ const TRUST_ITEMS = [
 	},
 ];
 
-export function CheckoutTrust({ locale }: { locale: string }) {
+export function CheckoutTrust({ locale: _locale }: { locale: string }) {
 	const reduceMotion = useReducedMotion() ?? false;
 
 	return (

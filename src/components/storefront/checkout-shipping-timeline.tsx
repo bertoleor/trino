@@ -1,5 +1,5 @@
 'use client';
-import { Check, Package, Truck, Zap } from 'lucide-react';
+import { Check, Package,  Zap } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 
 import { getSceneTransition } from '@/lib/motion-constants';
@@ -45,8 +45,8 @@ const TIMELINE_STEPS: TimelineStep[] = [
 	},
 ];
 
-export function CheckoutShippingTimeline({ locale }: { locale: string }) {
-	const t = useTranslations('checkoutConfirmation.shippingStatus');
+export function CheckoutShippingTimeline({ locale: _locale }: { locale: string }) {
+	const _t = useTranslations('checkoutConfirmation.shippingStatus');
 	const reduceMotion = useReducedMotion() ?? false;
 
 	const getStepClasses = (status: string) => {
@@ -64,11 +64,7 @@ export function CheckoutShippingTimeline({ locale }: { locale: string }) {
 		}
 	};
 
-	const getStepIcon = (step: number, status: string) => {
-		if (status === 'completed') return <Check className="h-5 w-5" />;
-		if (status === 'inProgress') return <Zap className="h-5 w-5 animate-bounce" />;
-		return <span className="font-display text-sm font-bold text-zinc-400">{step}</span>;
-	};
+	
 
 	return (
 		<motion.section
@@ -104,7 +100,7 @@ export function CheckoutShippingTimeline({ locale }: { locale: string }) {
 				transition={getSceneTransition(reduceMotion)}
 				className="py-8 relative pl-6 space-y-8 before:absolute before:left-3.5 before:top-3 before:bottom-3 before:w-[3px] before:bg-ink"
 			>
-				{TIMELINE_STEPS.map((step, index) => (
+				{TIMELINE_STEPS.map((step, _index) => (
 					<motion.div
 						key={step.step}
 						initial={reduceMotion ? undefined : { opacity: 0, x: -16 }}

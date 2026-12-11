@@ -6,7 +6,7 @@ import { logger } from '@/lib/logger';
 
 // Fetches via the cookie-bound supabase server client (session-aware), so it
 // cannot be prerendered; force-dynamic keeps the static export from attempting it.
-export const dynamic = 'force-dynamic';
+
 export async function generateMetadata({
 	params,
 }: {

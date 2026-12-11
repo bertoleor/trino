@@ -1,9 +1,9 @@
 'use client';
-import { ArrowRight, Star } from 'lucide-react';
+
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 
 import Image from 'next/image';
-import { productoDetalleCopy } from './producto-detalle-copy';
+
 import { useTranslations } from 'next-intl';
 
 const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
@@ -64,9 +64,9 @@ const REVIEWS: Review[] = [
 	},
 ];
 
-export function ProductoDetalleReviews({ locale }: { locale: string }) {
+export function ProductoDetalleReviews({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('productDetail');
-	const copy = productoDetalleCopy(locale).reviews;
+	
 	const reduceMotion = useReducedMotion() ?? false;
 
 	return (

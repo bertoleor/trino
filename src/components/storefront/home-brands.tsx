@@ -45,8 +45,8 @@ export const HOME_BRANDS: Brand[] = [
 ];
 
 export async function HomeBrands({ locale }: { locale: string }) {
-	const t = await getTranslations({ locale, namespace: 'home' });
-	const tStore = await getTranslations({ locale, namespace: 'storefront' });
+	const _t = await getTranslations({ locale, namespace: 'home' });
+	const _tStore = await getTranslations({ locale, namespace: 'storefront' });
 
 	return (
 		<section className="w-full px-margin py-space-xl bg-cream border-b-[3px] border-ink">
@@ -70,7 +70,7 @@ export async function HomeBrands({ locale }: { locale: string }) {
 				</div>
 				{/* Grid de Marcas */}
 				<div className="grid grid-cols-2 md:grid-cols-4 gap-space-md">
-					{HOME_BRANDS.map((brand, index) => (
+					{HOME_BRANDS.map((brand, _index) => (
 						<div
 							key={brand.name}
 							className={`bg-cream border-[3px] border-ink rounded-[16px] p-space-md shadow-pop hover:-translate-y-1 hover:shadow-pop-lg transition-all flex flex-col justify-between h-44 group cursor-pointer ${brand.bgClass}`}

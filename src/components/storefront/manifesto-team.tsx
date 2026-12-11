@@ -1,10 +1,10 @@
-'use client';
-import { MessageSquare, Sparkles } from 'lucide-react';
-import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
+'use client';import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 import { motion, useReducedMotion } from 'motion/react';
 
 import Image from 'next/image';
+import { MessageSquare } from 'lucide-react';
 import { useTranslations } from 'next-intl';
+
 
 interface GalleryItem {
 	image: string;
@@ -13,25 +13,12 @@ interface GalleryItem {
 	desc: string;
 }
 
-const GALLERY = [
-	{
-		image: '/images/manifesto/swatches-live.webp',
-		badge: 'SWATCHES EN VIVO',
-		title: 'Swatches en Vivo',
-		desc: 'Muestras reales de pigmento y acabado en luz natural.',
-	},
-	{
-		image: '/images/manifesto/stock-real.webp',
-		badge: 'STOCK REAL',
-		title: 'Stock Inmediato y Empaques Protegidos',
-		desc: 'Todos los productos en depósito local listos para despacho sin demoras ni sorpresas.',
-	},
-];
 
-export function ManifestoTeam({ locale }: { locale: string }) {
+
+export function ManifestoTeam({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('manifesto.team');
 	const reduceMotion = useReducedMotion() ?? false;
-	const feedbackTransition = getFeedbackTransition(reduceMotion);
+	const _feedbackTransition = getFeedbackTransition(reduceMotion);
 
 	return (
 		<section className="w-full px-4 py-16 bg-cream border-b-ink border-[4px]">

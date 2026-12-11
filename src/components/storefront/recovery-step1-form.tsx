@@ -1,15 +1,15 @@
 'use client';
-import { AlertCircle, ArrowLeft, Check, KeyRound, Mail, MessageSquare } from 'lucide-react';
+import { AlertCircle, ArrowLeft, Check, KeyRound, Mail } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
-import { cn } from '@/lib/utils';
+
 import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-const FEEDBACK_DURATION = 0.16;
+const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 
-export function RecoveryStep1Form({ locale }: { locale: string }) {
+
+export function RecoveryStep1Form({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('authScreens.recovery');
 	const reduceMotion = useReducedMotion() ?? false;
 	const feedbackTransition = getFeedbackTransition(reduceMotion);

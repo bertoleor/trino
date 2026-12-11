@@ -1,6 +1,6 @@
 'use client';
 
-import { BookOpen, Sparkles, Truck, Video } from 'lucide-react';
+import { BookOpen,  Truck, Video } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { useTranslations } from 'next-intl';
 
@@ -19,11 +19,11 @@ interface Props {
 	gridCols: number;
 }
 
-export function CatalogEditorialBanner({ locale, type, gridCols }: Props) {
+export function CatalogEditorialBanner({ locale: _locale, type, gridCols }: Props) {
 	const t = useTranslations('catalog.editorialBanners');
 	const reduceMotion = useReducedMotion() ?? false;
 	const feedbackTransition = getFeedbackTransition(reduceMotion);
-	const banner = (t as unknown as Record<string, unknown>)[type];
+	
 	const tAny = t as any;
 
 	const colSpan = gridCols === 4 ? 'xl:col-span-4' : 'xl:col-span-3';

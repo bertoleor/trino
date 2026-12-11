@@ -5,7 +5,7 @@ import { motion, useReducedMotion } from 'motion/react';
 
 import { useTranslations } from 'next-intl';
 
-export function CheckoutClubPoints({ locale }: { locale: string }) {
+export function CheckoutClubPoints({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('checkoutConfirmation.clubPoints');
 	const reduceMotion = useReducedMotion() ?? false;
 	const feedbackTransition = getFeedbackTransition(reduceMotion);

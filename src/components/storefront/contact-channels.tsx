@@ -1,12 +1,12 @@
 'use client';
-import { ArrowRight, Copy, Mail, MessageSquare, Sparkles } from 'lucide-react';
+import { ArrowRight,  Mail, MessageSquare, Sparkles } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
 import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-const FEEDBACK_DURATION = 0.16;
+const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
+
 
 interface Channel {
 	icon: React.ComponentType<{ className?: string }>;
@@ -59,7 +59,7 @@ const CHANNELS: Channel[] = [
 export function ContactChannels({ locale }: { locale: string }) {
 	const t = useTranslations('contact.channels');
 	const reduceMotion = useReducedMotion() ?? false;
-	const feedbackTransition = getFeedbackTransition(reduceMotion);
+	const _feedbackTransition = getFeedbackTransition(reduceMotion);
 
 	return (
 		<section className="w-full px-4 py-10 bg-cream border-b-ink border-[4px]">

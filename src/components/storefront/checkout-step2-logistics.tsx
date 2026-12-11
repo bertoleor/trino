@@ -1,5 +1,5 @@
 'use client';
-import { Check, Clock, MapPin, Package, Package2, Shield, Truck, Zap } from 'lucide-react';
+import {   MapPin,   Shield, Truck } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
@@ -7,8 +7,8 @@ import { CheckoutStep2OrderSummary } from './checkout-step2-order-summary';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-const FEEDBACK_DURATION = 0.16;
+const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
+
 
 interface ShippingOption {
 	id: string;
@@ -22,7 +22,7 @@ interface ShippingOption {
 		label: string;
 		tarde: { label: string; description: string };
 		vespertina: { label: string; description: string };
-		[key: string]: { label: string; description: string } | string;
+		[_key: string]: { label: string; description: string } | string;
 	};
 	note?: string;
 	price: string;
@@ -77,7 +77,7 @@ export function CheckoutStep2Logistics({ locale }: { locale: string }) {
 	const reduceMotion = useReducedMotion() ?? false;
 	const [selectedOption, setSelectedOption] = useState('motoExpress');
 	const [selectedTimeSlot, setSelectedTimeSlot] = useState('tarde');
-	const feedbackTransition = getFeedbackTransition(reduceMotion);
+	const _feedbackTransition = getFeedbackTransition(reduceMotion);
 
 	return (
 		<>

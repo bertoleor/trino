@@ -5,13 +5,13 @@ import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constant
 
 import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-const FEEDBACK_DURATION = 0.16;
+const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 
-export function ContactHero({ locale }: { locale: string }) {
+
+export function ContactHero({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('contact.hero');
 	const reduceMotion = useReducedMotion() ?? false;
-	const feedbackTransition = getFeedbackTransition(reduceMotion);
+	const _feedbackTransition = getFeedbackTransition(reduceMotion);
 
 	return (
 		<section className="relative w-full border-b-ink border-[4px] bg-cream px-4 lg:px-12 py-10 lg:py-16 overflow-hidden">

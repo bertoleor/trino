@@ -1,11 +1,10 @@
-'use client';
-import { ArrowRight, ShoppingCart } from 'lucide-react';
-import { cubicBezier, motion, useReducedMotion } from 'motion/react';
+'use client';import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 
+import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import { formatPriceARS } from '@/lib/money/format-price-ars';
-import { productoDetalleCopy } from './producto-detalle-copy';
 import { useTranslations } from 'next-intl';
+
 
 const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 const FEEDBACK_DURATION = 0.16;

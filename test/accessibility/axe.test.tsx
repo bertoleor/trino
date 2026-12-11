@@ -14,8 +14,8 @@
  */
 
 import { beforeEach, describe, expect, it } from 'vitest'
-import { cleanup, render, screen } from '@testing-library/react'
-import userEvent from '@testing-library/user-event'
+import { cleanup, render } from '@testing-library/react'
+
 
 describe('WCAG 2.2 Accessibility Structural Tests', () => {
   beforeEach(() => {

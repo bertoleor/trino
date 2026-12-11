@@ -1,23 +1,23 @@
 'use client';
 import {
 	AlertCircle,
-	ArrowLeft,
+	
 	ArrowRight,
 	Check,
 	CreditCard,
 	Landmark,
-	RotateCcw,
+	
 	Wallet,
 } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
-import { useEffect, useRef, useState } from 'react';
+import {  useRef, useState } from 'react';
 
 import { cn } from '@/lib/utils';
 import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-const FEEDBACK_DURATION = 0.16;
+const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
+
 
 type PaymentMethod = 'card' | 'transfer' | 'wallet';
 
@@ -263,13 +263,13 @@ export function CheckoutStep3Payment({
 interface CardPaymentPanelProps {
 	locale: string;
 	cardNumber: string;
-	setCardNumber: (val: string) => void;
+	setCardNumber: (_val: string) => void;
 	cardName: string;
-	setCardName: (val: string) => void;
+	setCardName: (_val: string) => void;
 	cardExpiry: string;
-	setCardExpiry: (val: string) => void;
+	setCardExpiry: (_val: string) => void;
 	cardCvv: string;
-	setCardCvv: (val: string) => void;
+	setCardCvv: (_val: string) => void;
 	handleCardNumberChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 	handleExpiryChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
 	cardNumberRef: React.RefObject<HTMLInputElement>;

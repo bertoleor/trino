@@ -1,16 +1,12 @@
-import { ArrowRight, CreditCard, MapPin, Sparkles, Truck } from 'lucide-react';
-import Link from 'next/link';
+
+
 import { getTranslations } from 'next-intl/server';
 
 export async function HomeHero({ locale }: { locale: string }) {
-	const t = await getTranslations({ locale, namespace: 'home' });
-	const tStore = await getTranslations({ locale, namespace: 'storefront' });
+	const _t = await getTranslations({ locale, namespace: 'home' });
+	const _tStore = await getTranslations({ locale, namespace: 'storefront' });
 
-	const highlights = [
-		{ label: tStore('trust.shipping.label'), icon: <Truck aria-hidden="true" /> },
-		{ label: tStore('trust.pickup.label'), icon: <MapPin aria-hidden="true" /> },
-		{ label: tStore('trust.installments.label'), icon: <CreditCard aria-hidden="true" /> },
-	];
+	
 
 	return (
 		<section className="w-full px-margin py-space-xl lg:py-space-2xl bg-cream border-b-[3px] border-ink">

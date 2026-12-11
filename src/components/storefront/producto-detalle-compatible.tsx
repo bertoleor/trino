@@ -5,7 +5,7 @@ import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { formatPriceARS } from '@/lib/money/format-price-ars';
-import { productoDetalleCopy } from './producto-detalle-copy';
+
 import { useTranslations } from 'next-intl';
 
 const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
@@ -76,7 +76,7 @@ const COMPATIBLE_PRODUCTS: CompatibleProduct[] = [
 
 export function ProductoDetalleCompatible({ locale }: { locale: string }) {
 	const t = useTranslations('productDetail');
-	const copy = productoDetalleCopy(locale).compatible;
+	
 	const reduceMotion = useReducedMotion() ?? false;
 
 	return (

@@ -19,7 +19,7 @@ let totalFixed = 0;
 
 for (const file of files) {
 	const content = fs.readFileSync(file, 'utf-8');
-	const original = content;
+	
 
 	// Patrón para parámetros en líneas: nombre: tipo
 	// Buscar líneas que tengan: nombre: Tipo (sin readonly al inicio del tipo)

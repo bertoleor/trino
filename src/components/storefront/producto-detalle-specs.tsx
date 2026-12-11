@@ -23,7 +23,7 @@ const SPEC_TABS: SpecTab[] = [
 	{ id: 'ingredientes', label: '03. Ingredientes Clave' },
 ];
 
-export function ProductoDetalleSpecs({ locale }: { locale: string }) {
+export function ProductoDetalleSpecs({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('productOOS.specs');
 	const reduceMotion = useReducedMotion() ?? false;
 	const [activeTab, setActiveTab] = useState('beneficios');

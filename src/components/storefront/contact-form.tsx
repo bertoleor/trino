@@ -1,13 +1,13 @@
 'use client';
-import { Camera, Send, Shield, Sparkles, Tag } from 'lucide-react';
+import {  Send, Shield, Sparkles, Tag } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-const FEEDBACK_DURATION = 0.16;
+const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
+
 
 interface MotivoOption {
 	value: string;
@@ -23,10 +23,10 @@ const MOTIVO_OPTIONS: MotivoOption[] = [
 	{ value: 'otro', label: 'Otro asunto' },
 ];
 
-export function ContactForm({ locale }: { locale: string }) {
+export function ContactForm({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('contact.form');
 	const reduceMotion = useReducedMotion() ?? false;
-	const feedbackTransition = getFeedbackTransition(reduceMotion);
+	const _feedbackTransition = getFeedbackTransition(reduceMotion);
 	const [submitted, setSubmitted] = useState(false);
 	const [attachPhoto, setAttachPhoto] = useState(false);
 

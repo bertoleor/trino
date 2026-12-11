@@ -1,13 +1,13 @@
 'use client';
-import { CheckCircle, Search, Sparkles } from 'lucide-react';
+import { CheckCircle,  Sparkles } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-const FEEDBACK_DURATION = 0.16;
+const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
+
 
 interface FAQItem {
 	id: string;
@@ -62,7 +62,7 @@ const FAQ_ITEMS: FAQItem[] = [
 
 const TABS: string[] = ['all', 'envios', 'tonos', 'mayoristas', 'cambios'];
 
-export function ContactFAQ({ locale }: { locale: string }) {
+export function ContactFAQ({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('contact.faq');
 	const reduceMotion = useReducedMotion() ?? false;
 	const [activeTab, setActiveTab] = useState<'all' | 'envios' | 'tonos' | 'mayoristas' | 'cambios'>(
@@ -70,7 +70,7 @@ export function ContactFAQ({ locale }: { locale: string }) {
 	);
 	const [searchQuery, setSearchQuery] = useState('');
 	const [openItems, setOpenItems] = useState<string[]>([]);
-	const feedbackTransition = getFeedbackTransition(reduceMotion);
+	const _feedbackTransition = getFeedbackTransition(reduceMotion);
 
 	const filteredItems = FAQ_ITEMS.filter((item) => {
 		const matchesTab = activeTab === 'all' || item.category === activeTab;

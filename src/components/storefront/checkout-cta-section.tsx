@@ -5,10 +5,10 @@ import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-export function CheckoutCtaSection({ locale }: { locale: string }) {
-	const t = useTranslations('checkoutConfirmation.ctaSection');
+export function CheckoutCtaSection({ locale: _locale }: { locale: string }) {
+	const _t = useTranslations('checkoutConfirmation.ctaSection');
 	const reduceMotion = useReducedMotion() ?? false;
-	const feedbackTransition = getFeedbackTransition(reduceMotion);
+	const _feedbackTransition = getFeedbackTransition(reduceMotion);
 
 	return (
 		<motion.section

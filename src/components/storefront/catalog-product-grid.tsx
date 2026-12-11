@@ -30,7 +30,7 @@ const EDITORIAL_BANNERS = [
 ];
 
 export function CatalogProductGrid({ locale, products, gridCols }: CatalogProductGridProps) {
-	const t = useTranslations('catalog');
+	const _t = useTranslations('catalog');
 	const reduceMotion = useReducedMotion() ?? false;
 
 	return (

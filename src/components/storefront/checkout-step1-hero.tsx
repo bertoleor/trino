@@ -1,17 +1,17 @@
 'use client';
-import { CreditCard, Heart, Search, Sparkles, Truck, Zap } from 'lucide-react';
+import {  Heart, Search } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
 import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-const FEEDBACK_DURATION = 0.16;
+const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 
-export function CheckoutStep1Hero({ locale }: { locale: string }) {
+
+export function CheckoutStep1Hero({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('checkoutStep1.header');
 	const reduceMotion = useReducedMotion() ?? false;
-	const feedbackTransition = getFeedbackTransition(reduceMotion);
+	const _feedbackTransition = getFeedbackTransition(reduceMotion);
 
 	return (
 		<>

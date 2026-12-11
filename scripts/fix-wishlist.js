@@ -1,5 +1,5 @@
 const fs = require('fs');
-const path = require('path');
+const _path = require('path');
 const filePath = 'src/app/[locale]/(account)/wishlist/page.tsx';
 const content = fs.readFileSync(filePath, 'utf-8');
 const lines = content.split('\n');

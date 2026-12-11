@@ -14,9 +14,9 @@ import { HttpResponse, http } from 'msw/http'
  * POST /api/orders - Create order (purchase)
  * Validates that cart is not empty before allowing order creation
  */
-export const createOrder = http.post('http://localhost:3000/api/orders', async ({ request }) => {
+export const _createOrder = http.post('http://localhost:3000/api/orders', async ({ request }) => {
   const body = await request.json()
-  const { cartId, items, total, userId } = body || {}
+  const { cartId: _cartId, items, total, userId: _userId } = body || {}
 
   // Critical validation: cart must have items
   if (!items || items.length === 0) {
@@ -49,9 +49,9 @@ export const createOrder = http.post('http://localhost:3000/api/orders', async (
  * POST /api/orders/confirm - Confirm order (POST /purchase/confirm)
  * Critical security test: "user cannot skip checkout steps to auto-confirm"
  */
-export const confirmOrder = http.post('http://localhost:3000/api/orders/confirm', async ({ request }) => {
+export const _confirmOrder = http.post('http://localhost:3000/api/orders/confirm', async ({ request }) => {
   const body = await request.json()
-  const { orderId, userId, bypass } = body || {}
+  const { orderId, userId: _userId, bypass } = body || {}
 
   // Security: Prevent bypass/auto-confirm
   if (bypass) {
@@ -80,7 +80,7 @@ export const confirmOrder = http.post('http://localhost:3000/api/orders/confirm'
  * GET /api/orders/:id - Get order by ID
  * Critical for RLS tests: buyer vs seller access
  */
-export const getOrder = http.get('http://localhost:3000/api/orders/:id', ({ params }) => {
+export const _getOrder = http.get('http://localhost:3000/api/orders/:id', ({ params }) => {
   const { id } = params
 
   // Simulate order lookup - in real app this would check RLS
@@ -97,7 +97,7 @@ export const getOrder = http.get('http://localhost:3000/api/orders/:id', ({ para
  * PATCH /api/orders/:id - Update order status
  * Critical RLS test: buyer cannot modify, seller can modify
  */
-export const updateOrderStatus = http.patch('http://localhost:3000/api/orders/:id', async ({ request, params }) => {
+export const _updateOrderStatus = http.patch('http://localhost:3000/api/orders/:id', async ({ request, params }) => {
   const { id } = params
   const body = await request.json()
   const { status } = body || {}
@@ -126,7 +126,7 @@ export const updateOrderStatus = http.patch('http://localhost:3000/api/orders/:i
  * POST /api/webhooks/stripe - Stripe webhook endpoint
  * Critical for webhook security and idempotency testing
  */
-export const stripeWebhook = http.post('http://localhost:3000/api/webhooks/stripe', async ({ request }) => {
+export const _stripeWebhook = http.post('http://localhost:3000/api/webhooks/stripe', async ({ request }) => {
   const body = await request.json()
   const signature = request.headers.get('stripe-signature')
 

@@ -5,9 +5,9 @@ import { Input } from "@/components/ui/input";
 
 interface PointsInputProps {
 	points: string;
-	onChange: (value: string) => void;
+	onChange: (_value: string) => void;
 	isDescontar: boolean;
-	onAddQuick: (amount: number) => void;
+	onAddQuick: (_amount: number) => void;
 }
 
 const QUICK = [
@@ -17,7 +17,7 @@ const QUICK = [
 	{ label: "+5.000", amount: 5000 },
 ];
 
-const NUMBERS = ["1", "2", "3", "4", "5", "6", "7", "8", "9"];
+
 
 export function PointsInput({ points, onChange, isDescontar, onAddQuick }: PointsInputProps) {
 	return (

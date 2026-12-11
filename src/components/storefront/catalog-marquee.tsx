@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 
 export function CatalogMarquee({
-	locale,
+	locale: _locale,
 	totalProducts,
 }: {
 	locale: string;

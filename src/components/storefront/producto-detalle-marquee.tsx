@@ -5,7 +5,7 @@ import { useTranslations } from 'next-intl';
 
 const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 
-export function ProductoDetalleMarquee({ locale }: { locale: string }) {
+export function ProductoDetalleMarquee({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('productOOS.marquee');
 	const reduceMotion = useReducedMotion() ?? false;
 

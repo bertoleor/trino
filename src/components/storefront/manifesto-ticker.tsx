@@ -3,9 +3,9 @@ import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 
 import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
+const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 
-export function ManifestoTicker({ locale }: { locale: string }) {
+export function ManifestoTicker({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('manifesto.ticker');
 	const reduceMotion = useReducedMotion() ?? false;
 

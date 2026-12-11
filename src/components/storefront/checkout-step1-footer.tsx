@@ -1,17 +1,17 @@
 'use client';
-import { Building, CreditCard, Truck, Verified } from 'lucide-react';
+
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
 import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-const FEEDBACK_DURATION = 0.16;
+const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 
-export function CheckoutStep1Footer({ locale }: { locale: string }) {
+
+export function CheckoutStep1Footer({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('checkoutStep1.footer');
 	const reduceMotion = useReducedMotion() ?? false;
-	const feedbackTransition = getFeedbackTransition(reduceMotion);
+	const _feedbackTransition = getFeedbackTransition(reduceMotion);
 
 	return (
 		<footer className="w-full border-t-ink border-[3px] bg-cream">

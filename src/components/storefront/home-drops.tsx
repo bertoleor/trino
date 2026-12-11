@@ -9,43 +9,10 @@ interface Product {
 	category: string;
 }
 
-const PRODUCTS = [
-	{
-		name: 'Tower 28 Lip Oil',
-		price: '$24.500 ARS',
-		image:
-			'https://lh3.googleusercontent.com/aida-public/AB6AXuC4ZKxopcUtuYvPVCVQxQTtQtjJCIdVrjJtwlS1u-JNZYyLqzcB_Z288YPIqGY_XBIBYzoGfQJnnx5cNVCl1ipp8ZOBUD8BRDDDC-AInRCyoMa1QTvyhxbLbaoH2hZGKZqXZfasjQKx-OhOzHWNmL8OJTbUCSfpxanlZ3gNk4AGUc9amIEJPLJEjnBUR0bM6iQxH5NkpsroRrQKQLyr9JI5LDGsRbKQwSk5rU2lKizydAhOEkFPUVgfyQ',
-		badge: 'EN DEPÓSITO',
-		category: 'LABIOS',
-	},
-	{
-		name: 'Rare Beauty Soft Pinch',
-		price: '$28.900 ARS',
-		image:
-			'https://lh3.googleusercontent.com/aida-public/AB6AXuC4ZKxopcUtuYvPVCVQxQTtQtjJCIdVrjJtwlS1u-JNZYyLqzcB_Z288YPIqGY_XBIBYzoGfQJnnx5cNVCl1ipp8ZOBUD8BRDDDC-AInRCyoMa1QTvyhxbLbaoH2hZGKZqXZfasjQKx-OhOzHWNmL8OJTbUCSfpxanlZ3gNk4AGUc9amIEJPLJEjnBUR0bM6iQxH5NkpsroRrQKQLyr9JI5LDGsRbKQwSk5rU2lKizydAhOEkFPUVgfyQ',
-		badge: 'EN DEPÓSITO',
-		category: 'RUBOR',
-	},
-	{
-		name: 'Saie Glowy Super Gel',
-		price: '$31.200 ARS',
-		image:
-			'https://lh3.googleusercontent.com/aida-public/AB6AXuC4ZKxopcUtuYvPVCVQxQTtQtjJCIdVrjJtwlS1u-JNZYyLqzcB_Z288YPIqGY_XBIBYzoGfQJnnx5cNVCl1ipp8ZOBUD8BRDDDC-AInRCyoMa1QTvyhxbLbaoH2hZGKZqXZfasjQKx-OhOzHWNmL8OJTbUCSfpxanlZ3gNk4AGUc9amIEJPLJEjnBUR0bM6iQxH5NkpsroRrQKQLyr9JI5LDGsRbKQwSk5rU2lKizydAhOEkFPUVgfyQ',
-		badge: 'EN DEPÓSITO',
-		category: 'ILUMINADORES',
-	},
-	{
-		name: 'Summer Fridays Lip Butter',
-		price: '$26.800 ARS',
-		image:
-			'https://lh3.googleusercontent.com/aida-public/AB6AXuC4ZKxopcUtuYvPVCVQxQTtQtjJCIdVrjJtwlS1u-JNZYyLqzcB_Z288YPIqGY_XBIBYzoGfQJnnx5cNVCl1ipp8ZOBUD8BRDDDC-AInRCyoMa1QTvyhxbLbaoH2hZGKZqXZfasjQKx-OhOzHWNmL8OJTbUCSfpxanlZ3gNk4AGUc9amIEJPLJEjnBUR0bM6iQxH5NkpsroRrQKQLyr9JI5LDGsRbKQwSk5rU2lKizydAhOEkFPUVgfyQ',
-		badge: 'EN DEPÓSITO',
-		category: 'LABIOS',
-	},
-];
+
 
 export async function HomeDrops({ locale }: { locale: string }) {
-	const t = await getTranslations({ locale, namespace: 'home' });
+	const _t = await getTranslations({ locale, namespace: 'home' });
 	const tStore = await getTranslations({ locale, namespace: 'storefront' });
 
 	const categories = [
@@ -125,7 +92,7 @@ export async function HomeDrops({ locale }: { locale: string }) {
 							badgeColor: 'bg-cobalt text-cream border-ink',
 							category: 'LABIOS',
 						},
-					].map((product, index) => (
+					].map((product, _index) => (
 						<Link
 							key={product.name}
 							href={`/${locale}/producto/${product.name.toLowerCase().replace(/\s+/g, '-')}`}

@@ -26,16 +26,7 @@ import http from 'k6/http'
  * Recovery: 30 VUs for 1 minute
  */
 
-export const options = {
-  // Escenario: 50 usuarios virtuales por 2 minutos
-  // Esto simula tráfico moderado, no el peak de Black Friday
-  vus: 50,
-  duration: '2m',
 
-  // Alternativa: pico de tráfico (descomentar para Black Friday)
-  // vus: 200,
-  // duration: '10m',
-}
 
 export default function () {
   // Simular búsqueda de productos

@@ -26,18 +26,18 @@ interface SidebarProps {
 	brands: BrandFilter[];
 	categories: CategoryFilter[];
 	selectedBrands: string[];
-	onBrandToggle: (id: string) => void;
+	onBrandToggle: (_id: string) => void;
 	selectedCategories: string[];
-	onCategoryToggle: (id: string) => void;
+	onCategoryToggle: (_id: string) => void;
 }
 
 export function CatalogSidebar({
-	locale,
+	locale: _locale,
 	brands,
 	categories,
 	selectedBrands,
 	onBrandToggle,
-	selectedCategories,
+	selectedCategories: _selectedCategories,
 	onCategoryToggle,
 }: SidebarProps) {
 	const t = useTranslations('catalog.sidebar');

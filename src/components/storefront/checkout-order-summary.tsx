@@ -1,11 +1,11 @@
-'use client';
-import { CreditCard, Sparkles, Tag, Truck } from 'lucide-react';
-import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
+'use client';import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 import { motion, useReducedMotion } from 'motion/react';
 
+import {    Truck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-const FEEDBACK_DURATION = 0.16;
+
+
 
 interface OrderItem {
 	name: string;
@@ -47,10 +47,10 @@ const ORDER_ITEMS = [
 	},
 ];
 
-export function CheckoutOrderSummary({ locale }: { locale: string }) {
-	const t = useTranslations('checkoutConfirmation.orderSummary');
+export function CheckoutOrderSummary({ locale: _locale }: { locale: string }) {
+	const _t = useTranslations('checkoutConfirmation.orderSummary');
 	const reduceMotion = useReducedMotion() ?? false;
-	const feedbackTransition = getFeedbackTransition(reduceMotion);
+	const _feedbackTransition = getFeedbackTransition(reduceMotion);
 
 	return (
 		<motion.section
@@ -83,7 +83,7 @@ export function CheckoutOrderSummary({ locale }: { locale: string }) {
 				transition={getSceneTransition(reduceMotion)}
 				className="divide-y-ink divide-[2px] border-b-ink border-[2px]"
 			>
-				{ORDER_ITEMS.map((item, index) => (
+				{ORDER_ITEMS.map((item, _index) => (
 					<motion.div
 						key={item.name}
 						initial={reduceMotion ? undefined : { opacity: 0, x: -16 }}

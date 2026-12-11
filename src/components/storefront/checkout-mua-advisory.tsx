@@ -5,10 +5,10 @@ import { motion, useReducedMotion } from 'motion/react';
 import { MessageSquare } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-export function CheckoutMuaAdvisory({ locale }: { locale: string }) {
-	const t = useTranslations('checkoutConfirmation.muaAdvisory');
+export function CheckoutMuaAdvisory({ locale: _locale }: { locale: string }) {
+	const _t = useTranslations('checkoutConfirmation.muaAdvisory');
 	const reduceMotion = useReducedMotion() ?? false;
-	const feedbackTransition = getFeedbackTransition(reduceMotion);
+	const _feedbackTransition = getFeedbackTransition(reduceMotion);
 
 	return (
 		<motion.section

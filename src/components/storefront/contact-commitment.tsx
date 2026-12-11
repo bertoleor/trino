@@ -5,8 +5,8 @@ import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constant
 
 import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-const FEEDBACK_DURATION = 0.16;
+const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
+
 
 interface Pillar {
 	icon: React.ComponentType<{ className?: string }>;
@@ -32,10 +32,10 @@ const PILLARS: Pillar[] = [
 	},
 ];
 
-export function ContactCommitment({ locale }: { locale: string }) {
+export function ContactCommitment({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('contact.commitment');
 	const reduceMotion = useReducedMotion() ?? false;
-	const feedbackTransition = getFeedbackTransition(reduceMotion);
+	const _feedbackTransition = getFeedbackTransition(reduceMotion);
 
 	return (
 		<motion.section

@@ -2,46 +2,38 @@
 import {
 	ArrowRight,
 	Gift,
-	Home,
+	
 	Lock,
-	Mail,
-	Map,
-	MapPin,
+	
+	
+	
 	Package,
-	Phone,
+	
 	Shield,
 	Sparkles,
-	Tag,
+	
 	Ticket,
-	User,
 } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
-import { useState } from 'react';
+
 import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-const FEEDBACK_DURATION = 0.16;
+const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
+
 
 interface MotivoOption {
 	value: string;
 	label: string;
 }
 
-const MOTIVO_OPTIONS = [
-	{ value: 'pedido', label: 'Consulta sobre el estado de mi pedido' },
-	{ value: 'tono', label: 'Ayuda de una MUA para elegir mi tono ideal' },
-	{ value: 'ingredientes', label: 'Dudas sobre ingredientes, fórmulas y Refill' },
-	{ value: 'cambio', label: 'Garantía de cambio gratis de producto' },
-	{ value: 'colab', label: 'Colaboración de contenido / Prensa / PRO' },
-	{ value: 'otro', label: 'Otro asunto' },
-];
 
-export function CheckoutStep1Form({ locale }: { locale: string }) {
+
+export function CheckoutStep1Form({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('checkoutStep1');
 	const reduceMotion = useReducedMotion() ?? false;
-	const feedbackTransition = getFeedbackTransition(reduceMotion);
+	const _feedbackTransition = getFeedbackTransition(reduceMotion);
 
 	return (
 		<>

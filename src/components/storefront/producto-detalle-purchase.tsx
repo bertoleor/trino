@@ -1,9 +1,9 @@
 'use client';
-import { ChevronDown, CreditCard, Heart, MessageCircle, Shield, Truck, Zap } from 'lucide-react';
+import { ChevronDown, CreditCard, Heart, MessageCircle, Shield,  Zap } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 
-import { PriceBlock } from '@/components/storefront/price-block';
-import { ShadeSwatch } from '@/components/storefront/shade-swatch';
+
+
 import type { StorefrontProductDetail } from '@/components/storefront/storefront-product';
 import { formatPriceARS } from '@/lib/money/format-price-ars';
 import { productoDetalleCopy } from './producto-detalle-copy';
@@ -68,7 +68,7 @@ export function ProductoDetallePurchase({
 	priceCents: number;
 }) {
 	const t = useTranslations('productDetail');
-	const copy = productoDetalleCopy(locale);
+	const _copy = productoDetalleCopy(locale);
 	const reduceMotion = useReducedMotion() ?? false;
 	const [selectedShade, setSelectedShade] = useState(SHADE_OPTIONS[0]!);
 	const [quantity, setQuantity] = useState(1);

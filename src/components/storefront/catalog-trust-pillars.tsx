@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl';
 
 const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 
-export function CatalogTrustPillars({ locale }: { locale: string }) {
+export function CatalogTrustPillars({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('catalog.trustPillars');
 	const reduceMotion = useReducedMotion() ?? false;
 

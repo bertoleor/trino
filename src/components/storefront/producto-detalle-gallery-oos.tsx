@@ -1,12 +1,11 @@
-'use client';
-import { Bolt, Lock, Truck, Verified } from 'lucide-react';
-import { cubicBezier, motion, useReducedMotion } from 'motion/react';
+'use client';import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 
 import Image from 'next/image';
 import type { StorefrontProductDetail } from '@/components/storefront/storefront-product';
-import { productoDetalleCopy } from './producto-detalle-copy';
+import {    Verified } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
+
 
 const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 const FEEDBACK_DURATION = 0.16;
@@ -23,7 +22,7 @@ interface Thumbnail {
 }
 
 export function ProductoDetalleGalleryOOS({
-	locale,
+	locale: _locale,
 	product,
 }: {
 	locale: string;

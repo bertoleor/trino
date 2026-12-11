@@ -1,12 +1,12 @@
-'use client';
-import { ArrowRight, CreditCard, Package2, Shield, Sparkles, Tag, Truck, Zap } from 'lucide-react';
-import { cubicBezier, motion, useReducedMotion } from 'motion/react';
+'use client';import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
+import {       Truck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-const FEEDBACK_DURATION = 0.16;
+
+const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
+
 
 interface OrderItem {
 	name: string;
@@ -51,10 +51,10 @@ const ORDER_ITEMS = [
 	},
 ];
 
-export function CheckoutStep2OrderSummary({ locale }: { locale: string }) {
+export function CheckoutStep2OrderSummary({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('checkoutStep2.orderSummary');
 	const reduceMotion = useReducedMotion() ?? false;
-	const feedbackTransition = getFeedbackTransition(reduceMotion);
+	const _feedbackTransition = getFeedbackTransition(reduceMotion);
 
 	return (
 		<motion.section
@@ -87,7 +87,7 @@ export function CheckoutStep2OrderSummary({ locale }: { locale: string }) {
 				transition={getSceneTransition(reduceMotion)}
 				className="divide-y-ink divide-[2px] border-b-ink border-[2px]"
 			>
-				{ORDER_ITEMS.map((item, index) => (
+				{ORDER_ITEMS.map((item, _index) => (
 					<motion.div
 						key={item.id}
 						initial={reduceMotion ? undefined : { opacity: 0, x: -16 }}

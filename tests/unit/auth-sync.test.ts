@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/ban-ts-comment, @typescript-eslint/no-unsafe-function-type, @typescript-eslint/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-explicit-any, @typescript-eslint/ban-ts-comment, @typescript-eslint/no-unsafe-function-type */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 describe('auth-sync W-05 BroadcastChannel + storage fallback <1s', () => {

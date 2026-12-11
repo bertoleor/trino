@@ -5,10 +5,10 @@ import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-export function ManifestoCta({ locale }: { locale: string }) {
+export function ManifestoCta({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('manifesto.cta');
 	const reduceMotion = useReducedMotion() ?? false;
-	const feedbackTransition = getFeedbackTransition(reduceMotion);
+	const _feedbackTransition = getFeedbackTransition(reduceMotion);
 
 	return (
 		<section className="w-full px-4 py-16 bg-cobalt text-cream relative overflow-hidden">

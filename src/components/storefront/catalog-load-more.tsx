@@ -12,7 +12,7 @@ function getFeedbackTransition(reduceMotion: boolean) {
 }
 
 export function CatalogLoadMore({
-	locale,
+	locale: _locale,
 	shown,
 	total,
 }: {

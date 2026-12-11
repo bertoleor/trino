@@ -13,7 +13,7 @@ function getFeedbackTransition(reduceMotion: boolean) {
 }
 
 export function CatalogControls({
-	locale,
+	locale: _locale,
 	gridCols,
 	onGridChange,
 	resultCount,
@@ -22,7 +22,7 @@ export function CatalogControls({
 }: {
 	locale: string;
 	gridCols: number;
-	onGridChange: (cols: number) => void;
+	onGridChange: (_cols: number) => void;
 	resultCount: number;
 	totalCount: number;
 	activeBrand: string;

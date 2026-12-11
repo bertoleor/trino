@@ -18,7 +18,15 @@ const eslintConfig = defineConfig([
       ],
       // S0 tooling baseline: extreme cost-zero gate (paid/heavy plugin alternatives rejected — see design.md)
       '@typescript-eslint/no-explicit-any': 'error',
-      '@typescript-eslint/no-unused-vars': 'error',
+      // S0 pinnea la palabra + severidad en una sola línea (t-s0-tooling-config).
+      '@typescript-eslint/no-unused-vars': ['error',
+        {
+          argsIgnorePattern: '^_',
+          varsIgnorePattern: '^_',
+          caughtErrors: 'all',
+          caughtErrorsIgnorePattern: '^_',
+        },
+      ],
       '@typescript-eslint/consistent-type-imports': 'error',
       // warn: per-site justification required (spec tooling-config)
       '@typescript-eslint/no-non-null-assertion': 'warn',
@@ -47,6 +55,7 @@ const eslintConfig = defineConfig([
   globalIgnores([
     '.worktrees/**',
     'quality-toolkit/**',
+    '.quality-toolkit/**',
     'components/**',
     'jscpd-report/**',
     'test.cjs',

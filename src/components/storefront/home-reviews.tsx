@@ -1,7 +1,7 @@
 'use client';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 
-import { Star } from 'lucide-react';
+
 import { useTranslations } from 'next-intl';
 
 const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
@@ -33,7 +33,7 @@ const REVIEWS: Review[] = [
 	},
 ];
 
-export function HomeReviews({ locale }: { locale: string }) {
+export function HomeReviews({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('home.reviews');
 	const reduceMotion = useReducedMotion() ?? false;
 

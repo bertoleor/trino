@@ -82,12 +82,12 @@ const PRINCIPLES = [
 	},
 ];
 
-export function ManifestoPrinciples({ locale }: { locale: string }) {
+export function ManifestoPrinciples({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('manifesto.principles');
 	const reduceMotion = useReducedMotion() ?? false;
 	const feedbackTransition = getFeedbackTransition(reduceMotion);
 
-	const principleCards = PRINCIPLES.map((principle, index) => {
+	const principleCards = PRINCIPLES.map((principle, _index) => {
 		const Icon = ICON_MAP[principle.icon] || Heart;
 		const iconColor = principle.textColor ? 'white' : 'inherit';
 

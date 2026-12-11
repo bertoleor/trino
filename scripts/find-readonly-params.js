@@ -20,7 +20,7 @@ let totalFound = 0;
 for (const file of files) {
 	const content = fs.readFileSync(file, 'utf-8');
 	const lines = content.split('\n');
-	const fileHasErrors = false;
+	
 
 	for (let i = 0; i < lines.length; i++) {
 		const line = lines[i];

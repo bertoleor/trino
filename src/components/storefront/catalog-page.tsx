@@ -181,8 +181,8 @@ const MOCK_PRODUCTS: Product[] = [
 ];
 
 export function CatalogPage({ locale }: { locale: string }) {
-	const t = useTranslations('catalog');
-	const copy = productoDetalleCopy(locale);
+	const _t = useTranslations('catalog');
+	const _copy = productoDetalleCopy(locale);
 	const [gridCols, setGridCols] = useState(3);
 	const [selectedBrands, setSelectedBrands] = useState<string[]>(['tower28']);
 	const [selectedCategories, setSelectedCategories] = useState<string[]>(['gloss', 'tints']);

@@ -47,7 +47,7 @@ const PILLARS: Pillar[] = [
 	},
 ];
 
-export function HomeFooter({ locale }: { locale: string }) {
+export function HomeFooter({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('home.footer');
 	const reduceMotion = useReducedMotion() ?? false;
 	const feedbackTransition = getFeedbackTransition(reduceMotion);

@@ -3,16 +3,16 @@ import {
 	Blocks,
 	Bolt,
 	CreditCard,
-	Heart,
-	MessageCircle,
+	
+	
 	Package2,
-	Shield,
+	
 	Zap,
 } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 
 import { formatPriceARS } from '@/lib/money/format-price-ars';
-import { productoDetalleCopy } from './producto-detalle-copy';
+
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 

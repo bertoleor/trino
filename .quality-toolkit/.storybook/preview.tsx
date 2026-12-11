@@ -3,8 +3,8 @@ import '../src/app/globals.css';
 import { LocaleDecorator } from './decorators/LocaleDecorator';
 import type { Preview } from '@storybook/react';
 import { ProvidersDecorator } from './decorators/ProvidersDecorator';
-import React from 'react';
-import type { ReactNode } from 'react';
+
+
 import { StyleDecorator } from './decorators/StyleDecorator';
 import { ThemeDecorator } from './decorators/ThemeDecorator';
 

@@ -1,13 +1,13 @@
 'use client';
-import { Check, Download, Hash, MessageSquare, PartyPopper, Truck } from 'lucide-react';
+import { Check, Download,  MessageSquare, PartyPopper, Truck } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
 import { cn } from '@/lib/utils';
 import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-const FEEDBACK_DURATION = 0.16;
+const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
+
 
 interface CheckoutConfirmationHeroProps {
 	locale: string;
@@ -19,9 +19,9 @@ interface CheckoutConfirmationHeroProps {
 }
 
 export function CheckoutConfirmationHero({
-	locale,
+	locale: _locale,
 	orderId,
-	orderDate,
+	orderDate: _orderDate,
 	deliveryMethod,
 	customerName,
 	customerEmail,
