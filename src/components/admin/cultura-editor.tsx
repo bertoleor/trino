@@ -1,5 +1,5 @@
-"use client";
-import { useState } from "react";
+'use client';
+import { useState } from 'react';
 
 type Props = {
 	initial?: {
@@ -15,10 +15,10 @@ type Props = {
 };
 
 export default function CulturaEditor({ initial, onSave }: Props) {
-	const [slug, setSlug] = useState(initial?.slug ?? "");
-	const [title, setTitle] = useState(initial?.title ?? "");
-	const [excerpt, setExcerpt] = useState(initial?.excerpt ?? "");
-	const [tags, setTags] = useState((initial?.tags ?? []).join(", "));
+	const [slug, setSlug] = useState(initial?.slug ?? '');
+	const [title, setTitle] = useState(initial?.title ?? '');
+	const [excerpt, setExcerpt] = useState(initial?.excerpt ?? '');
+	const [tags, setTags] = useState((initial?.tags ?? []).join(', '));
 	const [drag, setDrag] = useState(false);
 	const [preview, setPreview] = useState(false);
 
@@ -28,7 +28,7 @@ export default function CulturaEditor({ initial, onSave }: Props) {
 			title,
 			excerpt,
 			tags: tags
-				.split(",")
+				.split(',')
 				.map((s) => s.trim())
 				.filter(Boolean),
 			status,
@@ -81,21 +81,21 @@ export default function CulturaEditor({ initial, onSave }: Props) {
 					e.preventDefault();
 					setDrag(false);
 				}}
-				className={`rounded border-2 border-dashed p-6 text-center ${drag ? "bg-gray-50" : ""}`}
+				className={`rounded border-2 border-dashed p-6 text-center ${drag ? 'bg-gray-50' : ''}`}
 				aria-label="dropzone"
 			>
-				Dropzone Storage drag cover_image 44px {drag ? "active" : ""}
+				Dropzone Storage drag cover_image 44px {drag ? 'active' : ''}
 			</div>
 			<div className="flex gap-2">
 				<button
-					onClick={() => handleSave("draft")}
+					onClick={() => handleSave('draft')}
 					className="rounded border px-4 py-2"
 					style={{ minHeight: 44 }}
 				>
 					Guardar draft
 				</button>
 				<button
-					onClick={() => handleSave("published")}
+					onClick={() => handleSave('published')}
 					className="rounded bg-black px-4 py-2 text-white"
 					style={{ minHeight: 44 }}
 				>

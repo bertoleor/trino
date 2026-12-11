@@ -1,11 +1,12 @@
-import type { Metadata } from "next";
-import { logger } from "@/lib/logger";
-import { cuitForDisplay, getMerchantIdentity } from "@/lib/merchant/identity";
-import { createClient } from "@/lib/supabase/server";
+import { cuitForDisplay, getMerchantIdentity } from '@/lib/merchant/identity';
+
+import type { Metadata } from 'next';
+import { createClient } from '@/lib/supabase/server';
+import { logger } from '@/lib/logger';
 
 // Fetches via the cookie-bound supabase server client (session-aware), so it
 // cannot be prerendered; force-dynamic keeps the static export from attempting it.
-export const dynamic = "force-dynamic";
+export const dynamic = 'force-dynamic';
 export async function generateMetadata({
 	params,
 }: {
@@ -14,10 +15,10 @@ export async function generateMetadata({
 	const { locale } = await params;
 	return {
 		title: `Envíos — ${locale}`,
-		description: "Costos y plazos Andreani Correo OCA",
+		description: 'Costos y plazos Andreani Correo OCA',
 		alternates: {
-			canonical: localizedUrl,
-			languages: languageAlternates("envios"),
+			canonical: undefined,
+			languages: undefined,
 		},
 		openGraph: { locale },
 	};
@@ -28,15 +29,15 @@ export default async function EnviosPage({ params }: { params: Promise<{ locale:
 	try {
 		const supabase = await createClient();
 		const { data } = await supabase
-			.from("global_settings")
-			.select("return_policy_by_tipo")
+			.from('global_settings')
+			.select('return_policy_by_tipo')
 			.limit(1)
 			.maybeSingle();
 		policy =
 			(data as { return_policy_by_tipo?: Record<string, unknown> })?.return_policy_by_tipo ?? {};
 	} catch (_e) {
-		logger.warn("legal policy fallback to static content", {
-			route: "legal/envios",
+		logger.warn('legal policy fallback to static content', {
+			route: 'legal/envios',
 		});
 		policy = {};
 	}

@@ -1,11 +1,11 @@
-"use client";
+'use client';
+import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 
-import { Spa, WaterDrop } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
-import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { Droplets } from 'lucide-react';
+import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 const FEEDBACK_DURATION = 0.16;
 
 function getFeedbackTransition(reduceMotion: boolean) {
@@ -18,15 +18,15 @@ interface SpecTab {
 }
 
 const SPEC_TABS: SpecTab[] = [
-	{ id: "beneficios", label: "01. Qué es y Beneficios" },
-	{ id: "aplicacion", label: "02. Modo de Aplicación" },
-	{ id: "ingredientes", label: "03. Ingredientes Clave" },
+	{ id: 'beneficios', label: '01. Qué es y Beneficios' },
+	{ id: 'aplicacion', label: '02. Modo de Aplicación' },
+	{ id: 'ingredientes', label: '03. Ingredientes Clave' },
 ];
 
 export function ProductoDetalleSpecs({ locale }: { locale: string }) {
-	const t = useTranslations("productOOS.specs");
+	const t = useTranslations('productOOS.specs');
 	const reduceMotion = useReducedMotion() ?? false;
-	const [activeTab, setActiveTab] = useState("beneficios");
+	const [activeTab, setActiveTab] = useState('beneficios');
 	const feedbackTransition = getFeedbackTransition(reduceMotion);
 
 	return (
@@ -49,8 +49,8 @@ export function ProductoDetalleSpecs({ locale }: { locale: string }) {
 							transition={feedbackTransition}
 							className={`tab-button py-3.5 px-6 font-display font-black text-sm uppercase tracking-wider border-b-2 md:border-b-0 md:border-r-ink md:border-[3px] border-ink text-center ${
 								activeTab === tab.id
-									? "bg-lemon text-ink"
-									: "bg-cream text-ink hover:bg-lemon transition-colors"
+									? 'bg-lemon text-ink'
+									: 'bg-cream text-ink hover:bg-lemon transition-colors'
 							}`}
 						>
 							{tab.label}
@@ -67,7 +67,7 @@ export function ProductoDetalleSpecs({ locale }: { locale: string }) {
 				>
 					{/* CONTENT 1: BENEFICIOS */}
 					<div
-						className={`tab-pane ${activeTab === "beneficios" ? "" : "hidden"}`}
+						className={`tab-pane ${activeTab === 'beneficios' ? '' : 'hidden'}`}
 						id="tab-content-beneficios"
 					>
 						<motion.div
@@ -84,7 +84,7 @@ export function ProductoDetalleSpecs({ locale }: { locale: string }) {
 										transition={{ duration: 0.3, ease: BRAND_EASE }}
 										className="font-display text-lg font-black uppercase text-ink"
 									>
-										{t("beneficios.title")}
+										{t('beneficios.title')}
 									</motion.h4>
 									<motion.p
 										initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
@@ -92,7 +92,7 @@ export function ProductoDetalleSpecs({ locale }: { locale: string }) {
 										transition={{ duration: 0.3, ease: BRAND_EASE, delay: 0.1 }}
 										className="text-sm text-ink font-medium mt-2 leading-relaxed"
 									>
-										{t("beneficios.body")}
+										{t('beneficios.body')}
 									</motion.p>
 									<motion.ul
 										initial={reduceMotion ? undefined : { opacity: 0 }}
@@ -100,7 +100,7 @@ export function ProductoDetalleSpecs({ locale }: { locale: string }) {
 										transition={{ duration: 0.3, ease: BRAND_EASE, delay: 0.2 }}
 										className="mt-4 space-y-2 text-xs font-bold text-ink"
 									>
-										{t("beneficios.bullets").map((bullet, index) => (
+										{(t('beneficios.bullets') as unknown as string[]).map((bullet, index) => (
 											<motion.li
 												key={index}
 												initial={reduceMotion ? undefined : { opacity: 0, x: -8 }}
@@ -124,7 +124,7 @@ export function ProductoDetalleSpecs({ locale }: { locale: string }) {
 									className="bg-cream border-ink border-[2px] p-4 shadow-pop-sm"
 								>
 									<span className="text-[10px] font-black uppercase text-orange tracking-widest">
-										{t("beneficios.durationTest.label")}
+										{t('beneficios.durationTest.label')}
 									</span>
 									<motion.p
 										initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
@@ -132,17 +132,17 @@ export function ProductoDetalleSpecs({ locale }: { locale: string }) {
 										transition={{ duration: 0.3, ease: BRAND_EASE, delay: 0.1 }}
 										className="font-display text-2xl font-black text-ink mt-1"
 									>
-										{t("beneficios.durationTest.result")}
+										{t('beneficios.durationTest.result')}
 									</motion.p>
 									<motion.div
 										initial={reduceMotion ? undefined : { width: 0 }}
-										animate={{ width: `${t("beneficios.durationTest.percentage")}%` }}
+										animate={{ width: `${t('beneficios.durationTest.percentage')}%` }}
 										transition={{ duration: 0.8, ease: BRAND_EASE, delay: 0.2 }}
 										className="w-full bg-white border-ink border-[2px] h-4 mt-2 p-0.5"
 									>
 										<div
 											className="bg-aqua h-full"
-											style={{ width: `${t("beneficios.durationTest.percentage")}%` }}
+											style={{ width: `${t('beneficios.durationTest.percentage')}%` }}
 										/>
 									</motion.div>
 									<motion.p
@@ -151,7 +151,7 @@ export function ProductoDetalleSpecs({ locale }: { locale: string }) {
 										transition={{ duration: 0.3, ease: BRAND_EASE, delay: 0.3 }}
 										className="text-[11px] text-zinc-600 font-bold mt-2"
 									>
-										{t("beneficios.durationTest.confirmation")}
+										{t('beneficios.durationTest.confirmation')}
 									</motion.p>
 								</motion.div>
 							</div>
@@ -160,7 +160,7 @@ export function ProductoDetalleSpecs({ locale }: { locale: string }) {
 
 					{/* CONTENT 2: APLICACION */}
 					<div
-						className={`tab-pane ${activeTab === "aplicacion" ? "" : "hidden"}`}
+						className={`tab-pane ${activeTab === 'aplicacion' ? '' : 'hidden'}`}
 						id="tab-content-aplicacion"
 					>
 						<motion.div
@@ -175,7 +175,7 @@ export function ProductoDetalleSpecs({ locale }: { locale: string }) {
 								transition={{ duration: 0.3, ease: BRAND_EASE }}
 								className="font-display text-lg font-black uppercase text-ink"
 							>
-								{t("aplicacion.title")}
+								{t('aplicacion.title')}
 							</motion.h4>
 							<motion.p
 								initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
@@ -183,7 +183,7 @@ export function ProductoDetalleSpecs({ locale }: { locale: string }) {
 								transition={{ duration: 0.3, ease: BRAND_EASE, delay: 0.1 }}
 								className="text-sm text-ink font-medium max-w-2xl leading-relaxed"
 							>
-								{t("aplicacion.body")}
+								{t('aplicacion.body')}
 							</motion.p>
 							<motion.div
 								initial={reduceMotion ? undefined : { opacity: 0 }}
@@ -191,7 +191,9 @@ export function ProductoDetalleSpecs({ locale }: { locale: string }) {
 								transition={{ duration: 0.3, ease: BRAND_EASE, delay: 0.2 }}
 								className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2"
 							>
-								{t("aplicacion.steps").map((step, index) => (
+								{(
+									t('aplicacion.steps') as unknown as { num: string; color: string; desc: string }[]
+								).map((step, index) => (
 									<motion.div
 										key={index}
 										initial={reduceMotion ? undefined : { opacity: 0, y: 16 }}
@@ -218,7 +220,7 @@ export function ProductoDetalleSpecs({ locale }: { locale: string }) {
 
 					{/* CONTENT 3: INGREDIENTES */}
 					<div
-						className={`tab-pane ${activeTab === "ingredientes" ? "" : "hidden"}`}
+						className={`tab-pane ${activeTab === 'ingredientes' ? '' : 'hidden'}`}
 						id="tab-content-ingredientes"
 					>
 						<motion.div
@@ -233,7 +235,7 @@ export function ProductoDetalleSpecs({ locale }: { locale: string }) {
 								transition={{ duration: 0.3, ease: BRAND_EASE }}
 								className="font-display text-lg font-black uppercase text-ink"
 							>
-								{t("ingredientes.title")}
+								{t('ingredientes.title')}
 							</motion.h4>
 							<motion.div
 								initial={reduceMotion ? undefined : { opacity: 0 }}
@@ -241,7 +243,13 @@ export function ProductoDetalleSpecs({ locale }: { locale: string }) {
 								transition={{ duration: 0.3, ease: BRAND_EASE, delay: 0.1 }}
 								className="grid grid-cols-1 md:grid-cols-2 gap-4"
 							>
-								{t("ingredientes.items").map((item, index) => (
+								{(
+									t('ingredientes.items') as unknown as {
+										name: string;
+										desc: string;
+										color: string;
+									}[]
+								).map((item, index) => (
 									<motion.div
 										key={index}
 										initial={reduceMotion ? undefined : { opacity: 0, y: 16 }}
@@ -253,10 +261,10 @@ export function ProductoDetalleSpecs({ locale }: { locale: string }) {
 											className={`text-xs font-black uppercase text-ink flex items-center gap-1.5`}
 										>
 											{index === 0 && (
-												<WaterDrop aria-hidden="true" className={`h-4 w-4 ${item.color}`} />
+												<Droplets aria-hidden="true" className={`h-4 w-4 ${item.color}`} />
 											)}
 											{index === 1 && (
-												<Spa aria-hidden="true" className={`h-4 w-4 ${item.color}`} />
+												<Droplets aria-hidden="true" className={`h-4 w-4 ${item.color}`} />
 											)}
 											{item.name}
 										</span>

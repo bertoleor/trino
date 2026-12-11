@@ -20,7 +20,11 @@ export async function generateMetadata({
 	};
 }
 
-export default async function RecoveryStep1Page({ params }: { params: Promise<{ locale: string }> }) {
+export default async function RecoveryStep1Page({
+	params,
+}: {
+	params: Promise<{ locale: string }>;
+}) {
 	const { locale } = await params;
 	return <RecoveryStep1Form locale={locale} />;
 }

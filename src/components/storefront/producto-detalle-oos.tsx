@@ -1,12 +1,11 @@
-"use client";
-
-import type { StorefrontProductDetail } from "@/components/storefront/storefront-product";
-import { ProductoDetalleAlternatives } from "./producto-detalle-alternatives";
-import { ProductoDetalleBreadcrumbOOS } from "./producto-detalle-breadcrumb-oos";
-import { ProductoDetalleGalleryOOS } from "./producto-detalle-gallery-oos";
-import { ProductoDetalleMarquee } from "./producto-detalle-marquee";
-import { ProductoDetallePurchaseOOS } from "./producto-detalle-purchase-oos";
-import { ProductoDetalleSpecs } from "./producto-detalle-specs";
+'use client';
+import { ProductoDetalleAlternatives } from './producto-detalle-alternatives';
+import { ProductoDetalleBreadcrumbOOS } from './producto-detalle-breadcrumb-oos';
+import { ProductoDetalleGalleryOOS } from './producto-detalle-gallery-oos';
+import { ProductoDetalleMarquee } from './producto-detalle-marquee';
+import { ProductoDetallePurchaseOOS } from './producto-detalle-purchase-oos';
+import { ProductoDetalleSpecs } from './producto-detalle-specs';
+import type { StorefrontProductDetail } from '@/components/storefront/storefront-product';
 
 export function ProductoDetalleOOS({
 	locale,

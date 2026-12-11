@@ -1,9 +1,9 @@
-"use client";
+'use client';
+import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 
-import { motion, useReducedMotion } from "motion/react";
-import { useTranslations } from "next-intl";
-import { CatalogEditorialBanner } from "./catalog-editorial-banner";
-import { CatalogProductCard } from "./catalog-product-card";
+import { CatalogEditorialBanner } from './catalog-editorial-banner';
+import { CatalogProductCard } from './catalog-product-card';
+import { useTranslations } from 'next-intl';
 
 interface Product {
 	id: string;
@@ -25,18 +25,18 @@ interface CatalogProductGridProps {
 }
 
 const EDITORIAL_BANNERS = [
-	{ id: "ar-tryon", type: "arTryon", afterIndex: 2 },
-	{ id: "brand-bundle", type: "brandBundle", afterIndex: 5 },
+	{ id: 'ar-tryon', type: 'arTryon', afterIndex: 2 },
+	{ id: 'brand-bundle', type: 'brandBundle', afterIndex: 5 },
 ];
 
 export function CatalogProductGrid({ locale, products, gridCols }: CatalogProductGridProps) {
-	const t = useTranslations("catalog");
+	const t = useTranslations('catalog');
 	const reduceMotion = useReducedMotion() ?? false;
 
 	return (
 		<div
 			id="catalog-grid"
-			className={`grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 ${gridCols === 4 ? "xl:grid-cols-4" : ""}`}
+			className={`grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 ${gridCols === 4 ? 'xl:grid-cols-4' : ''}`}
 		>
 			{products.map((product, index) => {
 				const banner = EDITORIAL_BANNERS.find((b) => b.afterIndex === index);
@@ -47,16 +47,21 @@ export function CatalogProductGrid({ locale, products, gridCols }: CatalogProduc
 						animate={{ opacity: 1, y: 0 }}
 						transition={{
 							duration: 0.4,
-							ease: "cubic-bezier(0.2, 0.8, 0.2, 1)",
+							ease: cubicBezier(0.2, 0.8, 0.2, 1),
 							delay: index * 0.06,
 						}}
 					>
-						<CatalogProductCard locale={locale} product={product} />
+						<CatalogProductCard
+							locale={locale}
+							product={product as any}
+							badge=""
+							viewLabel="Ver producto"
+						/>
 						{banner && (
 							<CatalogEditorialBanner
 								key={banner.id}
 								locale={locale}
-								type={banner.type}
+								type={banner.type as 'arTryon' | 'brandBundle'}
 								gridCols={gridCols}
 							/>
 						)}

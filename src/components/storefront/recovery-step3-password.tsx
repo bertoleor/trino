@@ -1,12 +1,22 @@
 'use client';
+import {
+	AlertCircle,
+	ArrowLeft,
+	ArrowRight,
+	Check,
+	Eye,
+	EyeOff,
+	Key,
+	Lock,
+	RotateCcw,
+} from 'lucide-react';
+import { cubicBezier, motion, useReducedMotion } from 'motion/react';
+import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
-import { motion, useReducedMotion } from 'motion/react';
-import { Key, Check, Eye, EyeOff, Lock, AlertCircle, RotateCcw, ArrowLeft, ArrowRight } from 'lucide-react';
-import { useTranslations } from 'next-intl';
-import { getSceneTransition, getFeedbackTransition } from '@/lib/motion-constants';
 import { cn } from '@/lib/utils';
+import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 const FEEDBACK_DURATION = 0.16;
 
 export function RecoveryStep3Password({ locale }: { locale: string }) {
@@ -266,7 +276,7 @@ export function RecoveryStep3Password({ locale }: { locale: string }) {
 									initial={reduceMotion ? undefined : { opacity: 0, scale: 0 }}
 									animate={{ opacity: 1, scale: 1 }}
 									transition={getFeedbackTransition(reduceMotion)}
-									className="material-symbols-outlined h-4 w-4 text-ink/40"
+									className=" h-4 w-4 text-ink/40"
 								>
 									radio_button_unchecked
 								</motion.span>
@@ -289,7 +299,7 @@ export function RecoveryStep3Password({ locale }: { locale: string }) {
 									initial={reduceMotion ? undefined : { opacity: 0, scale: 0 }}
 									animate={{ opacity: 1, scale: 1 }}
 									transition={getFeedbackTransition(reduceMotion)}
-									className="material-symbols-outlined h-4 w-4 text-ink/40"
+									className=" h-4 w-4 text-ink/40"
 								>
 									radio_button_unchecked
 								</motion.span>
@@ -312,7 +322,7 @@ export function RecoveryStep3Password({ locale }: { locale: string }) {
 									initial={reduceMotion ? undefined : { opacity: 0, scale: 0 }}
 									animate={{ opacity: 1, scale: 1 }}
 									transition={getFeedbackTransition(reduceMotion)}
-									className="material-symbols-outlined h-4 w-4 text-ink/40"
+									className=" h-4 w-4 text-ink/40"
 								>
 									radio_button_unchecked
 								</motion.span>
@@ -394,7 +404,11 @@ export function RecoveryStep3Password({ locale }: { locale: string }) {
 						transition={getSceneTransition(reduceMotion)}
 						className="flex items-start gap-3.5 cursor-pointer select-none bg-cream p-4 border-ink border-[2px] shadow-pop-sm hover:bg-lemon/30 transition-colors"
 					>
-						<input checked type="checkbox" className="mt-0.5 w-5 h-5 accent-ink cursor-pointer rounded-none border-ink border-[2px]" />
+						<input
+							checked
+							type="checkbox"
+							className="mt-0.5 w-5 h-5 accent-ink cursor-pointer rounded-none border-ink border-[2px]"
+						/>
 						<motion.div
 							initial={reduceMotion ? undefined : { opacity: 0, x: 8 }}
 							animate={{ opacity: 1, x: 0 }}
@@ -543,7 +557,7 @@ export function RecoveryStep3Password({ locale }: { locale: string }) {
 									initial={reduceMotion ? undefined : { scale: 0 }}
 									animate={{ scale: 1 }}
 									transition={getFeedbackTransition(reduceMotion)}
-									className="material-symbols-outlined h-6 w-6 text-aqua font-black"
+									className=" h-6 w-6 text-aqua font-black"
 								>
 									verified
 								</motion.span>
@@ -571,7 +585,9 @@ export function RecoveryStep3Password({ locale }: { locale: string }) {
 								transition={{ ...getSceneTransition(reduceMotion), delay: 0.2 }}
 								className="bg-lemon text-ink p-4 flex flex-col justify-between border-ink border-[2px] shadow-pop-sm"
 							>
-								<span className="font-label text-[11px] uppercase tracking-wider font-black">NIVEL BEAUTY</span>
+								<span className="font-label text-[11px] uppercase tracking-wider font-black">
+									NIVEL BEAUTY
+								</span>
 								<motion.div
 									initial={reduceMotion ? undefined : { opacity: 0, y: 4 }}
 									animate={{ opacity: 1, y: 0 }}
@@ -610,7 +626,9 @@ export function RecoveryStep3Password({ locale }: { locale: string }) {
 								transition={{ ...getSceneTransition(reduceMotion), delay: 0.25 }}
 								className="bg-pink text-cream p-4 flex flex-col justify-between border-ink border-[2px] shadow-pop-sm"
 							>
-								<span className="font-label text-[11px] uppercase tracking-wider font-black text-ink">PUNTOS TRINO</span>
+								<span className="font-label text-[11px] uppercase tracking-wider font-black text-ink">
+									PUNTOS TRINO
+								</span>
 								<motion.div
 									initial={reduceMotion ? undefined : { opacity: 0, y: 4 }}
 									animate={{ opacity: 1, y: 0 }}
@@ -669,7 +687,7 @@ export function RecoveryStep3Password({ locale }: { locale: string }) {
 									initial={reduceMotion ? undefined : { scale: 0 }}
 									animate={{ scale: 1 }}
 									transition={getFeedbackTransition(reduceMotion)}
-									className="material-symbols-outlined h-6 w-6 text-tangerine font-black"
+									className=" h-6 w-6 text-tangerine font-black"
 								>
 									lightbulb
 								</motion.span>
@@ -790,7 +808,7 @@ function evaluatePasswordStrength(val: string) {
 	let score = 0;
 	const hasLength = val.length >= 8;
 	const hasCases = /[A-Z]/.test(val) && /[a-z]/.test(val);
-	const hasSymbols = /[0-9]/.test(val) || /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(val);
+	const hasSymbols = /[0-9]/.test(val) || /[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(val);
 
 	updateRuleState('rule-length', hasLength);
 	updateRuleState('rule-cases', hasCases);
@@ -807,35 +825,46 @@ function evaluatePasswordStrength(val: string) {
 	const b3 = document.getElementById('bar-3');
 	const b4 = document.getElementById('bar-4');
 
-	[b1, b2, b3, b4].forEach(b => {
+	[b1, b2, b3, b4].forEach((b) => {
 		if (b) b.className = 'h-full bg-cream border-ink border-[2px] transition-all duration-200';
 	});
 
 	if (val.length === 0) {
 		if (strengthText) strengthText.textContent = 'Escribí tu clave';
-		if (strengthText) strengthText.className = 'text-xs font-black uppercase tracking-wide text-ink/70 bg-cream px-2 py-0.5 border-ink border-[2px]';
+		if (strengthText)
+			strengthText.className =
+				'text-xs font-black uppercase tracking-wide text-ink/70 bg-cream px-2 py-0.5 border-ink border-[2px]';
 		evaluateMatch();
 		return;
 	}
 
 	if (score <= 1) {
 		if (strengthText) strengthText.textContent = 'Débil · Agregá caracteres';
-		if (strengthText) strengthText.className = 'text-xs font-black uppercase tracking-wide text-cream bg-tangerine px-2 py-0.5 border-ink border-[2px]';
-		if (b1) b1.className = 'h-full bg-tangerine border-ink border-[2px] transition-all duration-200';
+		if (strengthText)
+			strengthText.className =
+				'text-xs font-black uppercase tracking-wide text-cream bg-tangerine px-2 py-0.5 border-ink border-[2px]';
+		if (b1)
+			b1.className = 'h-full bg-tangerine border-ink border-[2px] transition-all duration-200';
 	} else if (score === 2) {
 		if (strengthText) strengthText.textContent = 'Regular · Sumá símbolos';
-		if (strengthText) strengthText.className = 'text-xs font-black uppercase tracking-wide text-ink bg-lemon px-2 py-0.5 border-ink border-[2px]';
+		if (strengthText)
+			strengthText.className =
+				'text-xs font-black uppercase tracking-wide text-ink bg-lemon px-2 py-0.5 border-ink border-[2px]';
 		if (b1) b1.className = 'h-full bg-lemon border-ink border-[2px] transition-all duration-200';
 		if (b2) b2.className = 'h-full bg-lemon border-ink border-[2px] transition-all duration-200';
 	} else if (score === 3) {
 		if (strengthText) strengthText.textContent = 'Buena · Nivel recomendado';
-		if (strengthText) strengthText.className = 'text-xs font-black uppercase tracking-wide text-cream bg-aqua px-2 py-0.5 border-ink border-[2px]';
+		if (strengthText)
+			strengthText.className =
+				'text-xs font-black uppercase tracking-wide text-cream bg-aqua px-2 py-0.5 border-ink border-[2px]';
 		if (b1) b1.className = 'h-full bg-aqua border-ink border-[2px] transition-all duration-200';
 		if (b2) b2.className = 'h-full bg-aqua border-ink border-[2px] transition-all duration-200';
 		if (b3) b3.className = 'h-full bg-aqua border-ink border-[2px] transition-all duration-200';
 	} else if (score >= 4) {
 		if (strengthText) strengthText.textContent = 'Muy segura ★ Máxima protección';
-		if (strengthText) strengthText.className = 'text-xs font-black uppercase tracking-wide text-cream bg-cobalt px-2 py-0.5 border-ink border-[2px]';
+		if (strengthText)
+			strengthText.className =
+				'text-xs font-black uppercase tracking-wide text-cream bg-cobalt px-2 py-0.5 border-ink border-[2px]';
 		if (b1) b1.className = 'h-full bg-cobalt border-ink border-[2px] transition-all duration-200';
 		if (b2) b2.className = 'h-full bg-cobalt border-ink border-[2px] transition-all duration-200';
 		if (b3) b3.className = 'h-full bg-cobalt border-ink border-[2px] transition-all duration-200';
@@ -848,19 +877,21 @@ function evaluatePasswordStrength(val: string) {
 function updateRuleState(elemId: string, isValid: boolean) {
 	const el = document.getElementById(elemId);
 	if (!el) return;
-	const icon = el.querySelector('.material-symbols-outlined');
+	const icon = el.querySelector('.');
 	if (isValid) {
 		if (icon) {
 			icon.textContent = 'check_circle';
-			icon.className = 'material-symbols-outlined h-4 w-4 text-aqua font-black';
+			icon.className = ' h-4 w-4 text-aqua font-black';
 		}
-		el.className = 'flex items-center gap-2 font-body text-xs font-black text-ink bg-cream p-2.5 border-ink border-[2px] shadow-pop-sm transition-all';
+		el.className =
+			'flex items-center gap-2 font-body text-xs font-black text-ink bg-cream p-2.5 border-ink border-[2px] shadow-pop-sm transition-all';
 	} else {
 		if (icon) {
 			icon.textContent = 'radio_button_unchecked';
-			icon.className = 'material-symbols-outlined h-4 w-4 text-ink/40';
+			icon.className = ' h-4 w-4 text-ink/40';
 		}
-		el.className = 'flex items-center gap-2 font-body text-xs font-bold text-ink/80 bg-cream p-2.5 border-ink border-[2px] transition-all';
+		el.className =
+			'flex items-center gap-2 font-body text-xs font-bold text-ink/80 bg-cream p-2.5 border-ink border-[2px] transition-all';
 	}
 }
 
@@ -878,9 +909,13 @@ function evaluateMatch() {
 
 	if (pass === confirm && pass.length >= 8) {
 		if (matchStatus) matchStatus.textContent = 'Las contraseñas coinciden ✓';
-		if (matchStatus) matchStatus.className = 'text-xs font-black uppercase bg-aqua text-cream px-2 py-0.5 border-ink border-[2px] transition-all';
+		if (matchStatus)
+			matchStatus.className =
+				'text-xs font-black uppercase bg-aqua text-cream px-2 py-0.5 border-ink border-[2px] transition-all';
 	} else {
 		if (matchStatus) matchStatus.textContent = 'Las claves no coinciden todavía';
-		if (matchStatus) matchStatus.className = 'text-xs font-black uppercase bg-tangerine text-cream px-2 py-0.5 border-ink border-[2px] transition-all';
+		if (matchStatus)
+			matchStatus.className =
+				'text-xs font-black uppercase bg-tangerine text-cream px-2 py-0.5 border-ink border-[2px] transition-all';
 	}
 }

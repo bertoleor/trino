@@ -1,13 +1,13 @@
-"use client";
+'use client';
+import { ArrowRight, ShoppingCart } from 'lucide-react';
+import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 
-import { ArrowRight, ShoppingCart } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
-import Image from "next/image";
-import { useTranslations } from "next-intl";
-import { formatPriceARS } from "@/lib/money/format-price-ars";
-import { productoDetalleCopy } from "./producto-detalle-copy";
+import Image from 'next/image';
+import { formatPriceARS } from '@/lib/money/format-price-ars';
+import { productoDetalleCopy } from './producto-detalle-copy';
+import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 const FEEDBACK_DURATION = 0.16;
 
 function getFeedbackTransition(reduceMotion: boolean) {
@@ -31,51 +31,51 @@ interface AltProduct {
 
 const ALTERNATIVES: AltProduct[] = [
 	{
-		id: "summerfridays-berry",
-		name: "LIP BUTTER BALM · BERRY DEW",
-		brand: "SUMMER FRIDAYS",
-		imageUrl: "/images/oos/summerfridays-berry.webp",
+		id: 'summerfridays-berry',
+		name: 'LIP BUTTER BALM · BERRY DEW',
+		brand: 'SUMMER FRIDAYS',
+		imageUrl: '/images/oos/summerfridays-berry.webp',
 		priceCents: 1_950_00,
 		installments: 3,
-		tag: "STOCK LISTO",
-		tagBg: "bg-aqua",
-		tagText: "text-ink",
-		desc: "Bálsamo manteca con tinte frambuesa y brillo ultra reflectivo.",
-		ctaBg: "bg-pink",
-		ctaHover: "bg-lemon",
+		tag: 'STOCK LISTO',
+		tagBg: 'bg-aqua',
+		tagText: 'text-ink',
+		desc: 'Bálsamo manteca con tinte frambuesa y brillo ultra reflectivo.',
+		ctaBg: 'bg-pink',
+		ctaHover: 'bg-lemon',
 	},
 	{
-		id: "rhode-guava",
-		name: "PEPTIDE LIP TINT · GUAVA SPRITZ",
-		brand: "RHODE SKIN",
-		imageUrl: "/images/oos/rhode-guava.webp",
+		id: 'rhode-guava',
+		name: 'PEPTIDE LIP TINT · GUAVA SPRITZ',
+		brand: 'RHODE SKIN',
+		imageUrl: '/images/oos/rhode-guava.webp',
 		priceCents: 1_720_00,
 		installments: 3,
-		tag: "ÚLTIMAS 4",
-		tagBg: "bg-lemon",
-		tagText: "text-ink",
-		desc: "Glaze reparador de péptidos con tono coral durazno cálido.",
-		ctaBg: "bg-aqua",
-		ctaHover: "bg-lemon",
+		tag: 'ÚLTIMAS 4',
+		tagBg: 'bg-lemon',
+		tagText: 'text-ink',
+		desc: 'Glaze reparador de péptidos con tono coral durazno cálido.',
+		ctaBg: 'bg-aqua',
+		ctaHover: 'bg-lemon',
 	},
 	{
-		id: "rarebeauty-happy",
-		name: "SOFT PINCH TINT OIL · HAPPY",
-		brand: "RARE BEAUTY",
-		imageUrl: "/images/oos/rarebeauty-happy.webp",
+		id: 'rarebeauty-happy',
+		name: 'SOFT PINCH TINT OIL · HAPPY',
+		brand: 'RARE BEAUTY',
+		imageUrl: '/images/oos/rarebeauty-happy.webp',
 		priceCents: 1_800_00,
 		installments: 3,
-		tag: "STOCK LISTO",
-		tagBg: "bg-aqua",
-		tagText: "text-ink",
-		desc: "Tinte labial en gelée que transmuta en aceite satinado.",
-		ctaBg: "bg-pink",
-		ctaHover: "bg-lemon",
+		tag: 'STOCK LISTO',
+		tagBg: 'bg-aqua',
+		tagText: 'text-ink',
+		desc: 'Tinte labial en gelée que transmuta en aceite satinado.',
+		ctaBg: 'bg-pink',
+		ctaHover: 'bg-lemon',
 	},
 ];
 
 export function ProductoDetalleAlternatives({ locale }: { locale: string }) {
-	const t = useTranslations("productOOS.alternatives");
+	const t = useTranslations('productOOS.alternatives');
 	const reduceMotion = useReducedMotion() ?? false;
 	const feedbackTransition = getFeedbackTransition(reduceMotion);
 
@@ -90,7 +90,7 @@ export function ProductoDetalleAlternatives({ locale }: { locale: string }) {
 				>
 					<div>
 						<span className="bg-aqua text-ink font-display uppercase text-xs font-black px-3 py-1 border-2 border-cream shadow-pop-sm">
-							{t("badge")}
+							{t('badge')}
 						</span>
 						<motion.h2
 							initial={reduceMotion ? undefined : { opacity: 0, x: -16 }}
@@ -98,7 +98,7 @@ export function ProductoDetalleAlternatives({ locale }: { locale: string }) {
 							transition={{ duration: 0.3, ease: BRAND_EASE, delay: 0.1 }}
 							className="font-display text-2xl md:text-4xl font-black uppercase text-cream mt-2"
 						>
-							{t("title")}
+							{t('title')}
 						</motion.h2>
 						<motion.p
 							initial={reduceMotion ? undefined : { opacity: 0, x: -16 }}
@@ -106,7 +106,7 @@ export function ProductoDetalleAlternatives({ locale }: { locale: string }) {
 							transition={{ duration: 0.3, ease: BRAND_EASE, delay: 0.2 }}
 							className="text-xs md:text-sm text-lemon font-bold mt-1"
 						>
-							{t("body")}
+							{t('body')}
 						</motion.p>
 					</div>
 					<motion.a
@@ -115,7 +115,7 @@ export function ProductoDetalleAlternatives({ locale }: { locale: string }) {
 						transition={feedbackTransition}
 						className="text-xs uppercase font-bold text-pink hover:underline flex items-center gap-1 shrink-0"
 					>
-						{t("cta")}
+						{t('cta')}
 						<ArrowRight aria-hidden="true" className="h-4 w-4" />
 					</motion.a>
 				</motion.div>
@@ -169,10 +169,10 @@ export function ProductoDetalleAlternatives({ locale }: { locale: string }) {
 										{formatPriceARS(product.priceCents / 100, locale)} ARS
 									</p>
 									<p className="text-[10px] font-bold text-zinc-600">
-										{product.installments} cuotas de{" "}
+										{product.installments} cuotas de{' '}
 										{formatPriceARS(
 											Math.round(product.priceCents / product.installments / 100),
-											locale,
+											locale
 										)}
 									</p>
 								</div>

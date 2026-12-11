@@ -1,43 +1,43 @@
-"use client";
+'use client';
 
-import { Package2, ShoppingBag, Sparkles, Truck } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
-import { useTranslations } from "next-intl";
+import { Package2, ShoppingBag, Sparkles, Truck } from 'lucide-react';
+import { cubicBezier, motion, useReducedMotion } from 'motion/react';
+import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 
 export function CatalogTrustPillars({ locale }: { locale: string }) {
-	const t = useTranslations("catalog.trustPillars");
+	const t = useTranslations('catalog.trustPillars');
 	const reduceMotion = useReducedMotion() ?? false;
 
 	const pillars = [
 		{
 			icon: Sparkles,
-			bgColor: "bg-lemon",
-			textColor: "text-ink",
-			title: t("viralSelection.title"),
-			body: t("viralSelection.body"),
+			bgColor: 'bg-lemon',
+			textColor: 'text-ink',
+			title: t('viralSelection.title'),
+			body: t('viralSelection.body'),
 		},
 		{
 			icon: ShoppingBag,
-			bgColor: "bg-pink",
-			textColor: "text-ink",
-			title: t("securePurchase.title"),
-			body: t("securePurchase.body"),
+			bgColor: 'bg-pink',
+			textColor: 'text-ink',
+			title: t('securePurchase.title'),
+			body: t('securePurchase.body'),
 		},
 		{
 			icon: Truck,
-			bgColor: "bg-aqua",
-			textColor: "text-ink",
-			title: t("immediateDispatch.title"),
-			body: t("immediateDispatch.body"),
+			bgColor: 'bg-aqua',
+			textColor: 'text-ink',
+			title: t('immediateDispatch.title'),
+			body: t('immediateDispatch.body'),
 		},
 		{
 			icon: Package2,
-			bgColor: "bg-orange",
-			textColor: "text-cream",
-			title: t("protectedPackaging.title"),
-			body: t("protectedPackaging.body"),
+			bgColor: 'bg-orange',
+			textColor: 'text-cream',
+			title: t('protectedPackaging.title'),
+			body: t('protectedPackaging.body'),
 		},
 	];
 

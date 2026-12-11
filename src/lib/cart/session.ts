@@ -14,19 +14,19 @@ const CART_SESSION_MAX_AGE = 60 * 60 * 24 * 180; // 180d — horizonte del carri
  * response y la devuelve — el caller nunca elige su session id.
  */
 export async function getOrCreateCartSessionId(): Promise<string> {
-  const cookieStore = await cookies();
-  const existing = cookieStore.get(CART_SESSION_COOKIE)?.value;
-  if (existing && existing.length > 0) return existing;
+	const cookieStore = await cookies();
+	const existing = cookieStore.get(CART_SESSION_COOKIE)?.value;
+	if (existing && existing.length > 0) return existing;
 
-  const sid = crypto.randomUUID();
-  cookieStore.set(CART_SESSION_COOKIE, sid, {
-    httpOnly: true,
-    sameSite: 'lax',
-    path: '/',
-    secure: process.env.NODE_ENV === 'production',
-    maxAge: CART_SESSION_MAX_AGE,
-  });
-  return sid;
+	const sid = crypto.randomUUID();
+	cookieStore.set(CART_SESSION_COOKIE, sid, {
+		httpOnly: true,
+		sameSite: 'lax',
+		path: '/',
+		secure: process.env.NODE_ENV === 'production',
+		maxAge: CART_SESSION_MAX_AGE,
+	});
+	return sid;
 }
 
 /**
@@ -35,7 +35,7 @@ export async function getOrCreateCartSessionId(): Promise<string> {
  * Devuelve null si el caller no tiene cookie — nunca inventa identidad.
  */
 export async function readCartSessionId(): Promise<string | null> {
-  const cookieStore = await cookies();
-  const value = cookieStore.get(CART_SESSION_COOKIE)?.value;
-  return value && value.length > 0 ? value : null;
+	const cookieStore = await cookies();
+	const value = cookieStore.get(CART_SESSION_COOKIE)?.value;
+	return value && value.length > 0 ? value : null;
 }

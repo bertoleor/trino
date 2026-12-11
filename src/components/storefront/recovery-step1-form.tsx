@@ -1,12 +1,12 @@
 'use client';
+import { AlertCircle, ArrowLeft, Check, KeyRound, Mail, MessageSquare } from 'lucide-react';
+import { cubicBezier, motion, useReducedMotion } from 'motion/react';
+import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
-import { motion, useReducedMotion } from 'motion/react';
-import { Mail, KeyRound, ArrowLeft, AlertCircle, Check, MessageSquare } from 'lucide-react';
-import { useTranslations } from 'next-intl';
-import { getSceneTransition, getFeedbackTransition } from '@/lib/motion-constants';
 import { cn } from '@/lib/utils';
+import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 const FEEDBACK_DURATION = 0.16;
 
 export function RecoveryStep1Form({ locale }: { locale: string }) {
@@ -35,7 +35,9 @@ export function RecoveryStep1Form({ locale }: { locale: string }) {
 					className="inline-flex items-center gap-2 bg-lemon text-ink border-ink border-[2.5px] px-3.5 py-1 shadow-pop-sm"
 				>
 					<KeyRound aria-hidden="true" className="h-5 w-5" />
-					<span className="font-label text-xs font-bold uppercase tracking-wider">{t('badge')}</span>
+					<span className="font-label text-xs font-bold uppercase tracking-wider">
+						{t('badge')}
+					</span>
 				</motion.div>
 
 				{/* Progress Bar */}
@@ -69,7 +71,10 @@ export function RecoveryStep1Form({ locale }: { locale: string }) {
 					transition={getSceneTransition(reduceMotion)}
 					className="font-display text-3xl sm:text-4xl font-black text-ink leading-none mb-3"
 				>
-					{t('title')} <span className="bg-pink text-ink px-2 py-0.5 border-ink border-[2px] -rotate-1">{t('titleAccent')}</span>
+					{t('title')}{' '}
+					<span className="bg-pink text-ink px-2 py-0.5 border-ink border-[2px] -rotate-1">
+						{t('titleAccent')}
+					</span>
 				</motion.h1>
 				<motion.p
 					initial={reduceMotion ? undefined : { opacity: 0, y: 4 }}
@@ -114,7 +119,10 @@ export function RecoveryStep1Form({ locale }: { locale: string }) {
 						transition={getSceneTransition(reduceMotion)}
 						className="relative flex items-center"
 					>
-						<Mail aria-hidden="true" className="absolute left-3.5 h-5 w-5 text-ink/60 pointer-events-none" />
+						<Mail
+							aria-hidden="true"
+							className="absolute left-3.5 h-5 w-5 text-ink/60 pointer-events-none"
+						/>
 						<motion.input
 							id="email-input"
 							type="email"
@@ -168,8 +176,12 @@ export function RecoveryStep1Form({ locale }: { locale: string }) {
 						transition={getSceneTransition(reduceMotion)}
 						className="flex flex-col"
 					>
-						<span className="font-label text-sm uppercase text-ink">Enviar también código por SMS</span>
-						<span className="font-body text-xs text-ink/80 font-mono mt-0.5">Al celular registrado</span>
+						<span className="font-label text-sm uppercase text-ink">
+							Enviar también código por SMS
+						</span>
+						<span className="font-body text-xs text-ink/80 font-mono mt-0.5">
+							Al celular registrado
+						</span>
 					</motion.div>
 				</motion.label>
 

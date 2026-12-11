@@ -46,6 +46,7 @@ const eslintConfig = defineConfig([
   },
   globalIgnores([
     '.worktrees/**',
+    'quality-toolkit/**',
     'components/**',
     'jscpd-report/**',
     'test.cjs',

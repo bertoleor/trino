@@ -1,12 +1,21 @@
 'use client';
+import {
+	ArrowUpRight,
+	Clock,
+	CreditCard,
+	Hash,
+	MapPin,
+	Package,
+	RotateCcw,
+	Truck,
+} from 'lucide-react';
+import { cubicBezier, motion, useReducedMotion } from 'motion/react';
+import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
-import { motion, useReducedMotion } from 'motion/react';
-import { Truck, Package, MapPin, Clock, CreditCard, Hash, ArrowUpRight, RotateCcw } from 'lucide-react';
-import { useTranslations } from 'next-intl';
-import { getSceneTransition, getFeedbackTransition } from '@/lib/motion-constants';
 import { cn } from '@/lib/utils';
+import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 const FEEDBACK_DURATION = 0.16;
 
 interface OrderItem {
@@ -47,7 +56,11 @@ export function CheckoutConfirmationDetails({
 	const feedbackTransition = getFeedbackTransition(reduceMotion);
 
 	const formatPrice = (cents: number) => {
-		return new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', minimumFractionDigits: 0 }).format(cents / 100);
+		return new Intl.NumberFormat('es-AR', {
+			style: 'currency',
+			currency: 'ARS',
+			minimumFractionDigits: 0,
+		}).format(cents / 100);
 	};
 
 	const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
@@ -85,7 +98,11 @@ export function CheckoutConfirmationDetails({
 									>
 										<div className="border-ink bg-cream relative h-16 w-16 shrink-0 overflow-hidden border-2">
 											{item.imageUrl ? (
-												<img src={item.imageUrl} alt={item.name} className="w-full h-full object-cover" />
+												<img
+													src={item.imageUrl}
+													alt={item.name}
+													className="w-full h-full object-cover"
+												/>
 											) : (
 												<div className="w-full h-full bg-ink/10 flex items-center justify-center">
 													<Hash aria-hidden="true" className="h-8 w-8 text-ink/30" />
@@ -93,16 +110,25 @@ export function CheckoutConfirmationDetails({
 											)}
 										</div>
 										<div className="min-w-0 flex-1">
-											<p className="font-display truncate text-sm font-semibold text-ink">{item.name}</p>
+											<p className="font-display truncate text-sm font-semibold text-ink">
+												{item.name}
+											</p>
 											{item.variant && (
-												<p className="font-label text-ink truncate text-[11px] font-bold uppercase">{item.variant}</p>
+												<p className="font-label text-ink truncate text-[11px] font-bold uppercase">
+													{item.variant}
+												</p>
 											)}
 											{item.brand && (
-												<p className="font-body text-[11px] text-zinc-500 font-medium">{item.brand}</p>
+												<p className="font-body text-[11px] text-zinc-500 font-medium">
+													{item.brand}
+												</p>
 											)}
 											<div className="font-label mt-1 flex items-center justify-between gap-2 text-[11px] font-bold">
 												<span>{t('details.quantity', { quantity: item.quantity })}</span>
-												<data value={(item.price * item.quantity) / 100} className="font-display text-sm">
+												<data
+													value={(item.price * item.quantity) / 100}
+													className="font-display text-sm"
+												>
 													{formatPrice(item.price * item.quantity)}
 												</data>
 											</div>
@@ -125,8 +151,12 @@ export function CheckoutConfirmationDetails({
 										<MapPin aria-hidden="true" className="h-5 w-5 text-aqua" />
 									</div>
 									<div>
-										<p className="font-label text-xs uppercase tracking-wide font-black text-ink">{t('delivery.address')}</p>
-										<p className="font-body text-sm text-zinc-700 font-semibold">{deliveryAddress}</p>
+										<p className="font-label text-xs uppercase tracking-wide font-black text-ink">
+											{t('delivery.address')}
+										</p>
+										<p className="font-body text-sm text-zinc-700 font-semibold">
+											{deliveryAddress}
+										</p>
 									</div>
 								</div>
 
@@ -135,8 +165,12 @@ export function CheckoutConfirmationDetails({
 										<Truck aria-hidden="true" className="h-5 w-5 text-tangerine" />
 									</div>
 									<div>
-										<p className="font-label text-xs uppercase tracking-wide font-black text-ink">{t('delivery.method')}</p>
-										<p className="font-body text-sm text-zinc-700 font-semibold">{deliveryMethod}</p>
+										<p className="font-label text-xs uppercase tracking-wide font-black text-ink">
+											{t('delivery.method')}
+										</p>
+										<p className="font-body text-sm text-zinc-700 font-semibold">
+											{deliveryMethod}
+										</p>
 									</div>
 								</div>
 
@@ -145,7 +179,9 @@ export function CheckoutConfirmationDetails({
 										<Clock aria-hidden="true" className="h-5 w-5 text-pink" />
 									</div>
 									<div>
-										<p className="font-label text-xs uppercase tracking-wide font-black text-ink">{t('delivery.estimatedDate')}</p>
+										<p className="font-label text-xs uppercase tracking-wide font-black text-ink">
+											{t('delivery.estimatedDate')}
+										</p>
 										<p className="font-body text-sm text-zinc-700 font-semibold">{deliveryDate}</p>
 									</div>
 								</div>
@@ -156,9 +192,13 @@ export function CheckoutConfirmationDetails({
 											<Hash aria-hidden="true" className="h-5 w-5 text-cobalt" />
 										</div>
 										<div>
-											<p className="font-label text-xs uppercase tracking-wide font-black text-ink">{t('delivery.tracking')}</p>
+											<p className="font-label text-xs uppercase tracking-wide font-black text-ink">
+												{t('delivery.tracking')}
+											</p>
 											<div className="flex items-center gap-2">
-												<code className="font-mono text-sm font-bold text-ink bg-cream border-ink border-[2px] px-3 py-1.5">{trackingNumber}</code>
+												<code className="font-mono text-sm font-bold text-ink bg-cream border-ink border-[2px] px-3 py-1.5">
+													{trackingNumber}
+												</code>
 												<button
 													type="button"
 													className="text-xs font-label text-tangerine hover:underline flex items-center gap-1"
@@ -191,7 +231,9 @@ export function CheckoutConfirmationDetails({
 									</div>
 								)}
 								<div className="flex justify-between pt-2 border-t-ink border-[2px]">
-									<p className="font-label text-xs uppercase tracking-wide font-black text-ink">{t('payment.totalPaid')}</p>
+									<p className="font-label text-xs uppercase tracking-wide font-black text-ink">
+										{t('payment.totalPaid')}
+									</p>
 									<p className="font-display text-xl font-bold text-ink">{formatPrice(total)}</p>
 								</div>
 							</div>
@@ -238,5 +280,9 @@ export function CheckoutConfirmationDetails({
 }
 
 function formatPrice(cents: number): string {
-	return new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS', minimumFractionDigits: 0 }).format(cents / 100);
+	return new Intl.NumberFormat('es-AR', {
+		style: 'currency',
+		currency: 'ARS',
+		minimumFractionDigits: 0,
+	}).format(cents / 100);
 }

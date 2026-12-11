@@ -1,7 +1,7 @@
-import { CheckoutShell } from '@/components/storefront/checkout-shell';
-import { CheckoutConfirmationHero } from '@/components/storefront/checkout-confirmation-hero';
 import { CheckoutConfirmationDetails } from '@/components/storefront/checkout-confirmation-details';
+import { CheckoutConfirmationHero } from '@/components/storefront/checkout-confirmation-hero';
 import { CheckoutConfirmationMockData } from '@/components/storefront/checkout-confirmation-mock';
+import { CheckoutShell } from '@/components/storefront/checkout-shell';
 import type { Metadata } from 'next';
 import { getTranslations } from 'next-intl/server';
 import { localizedUrl } from '@/lib/seo/site';
@@ -64,17 +64,23 @@ export default async function CheckoutConfirmacionPage({
 			<footer className="w-full border-t-ink border-[3px] bg-cream mt-12">
 				<div className="max-w-7xl mx-auto px-4 py-8 flex flex-wrap items-center justify-center gap-6 text-xs font-bold uppercase text-zinc-500">
 					<div className="flex items-center gap-1">
-						<svg className="h-4 w-4 text-aqua" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+						<svg
+							className="h-4 w-4 text-aqua"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							strokeWidth="2"
+						>
 							<rect x="2" y="5" width="20" height="14" rx="2" />
 							<line x1="2" x2="22" y1="10" y2="10" />
 							<circle cx="7" cy="15" r="1.5" fill="currentColor" />
 						</svg>
-						Encriptación SSL 256 bits
+						Encriptación segura 256 bits
 					</div>
 					<span>•</span>
-					<div>Factura Electrónica AFIP Tipo B / A</div>
+					<div>Factura Electrónica Tipo B / A</div>
 					<span>•</span>
-					<div>Stock Viral Reservado</div>
+					<div>Cupo Viral Disponible</div>
 				</div>
 			</footer>
 		</CheckoutShell>

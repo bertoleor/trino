@@ -1,12 +1,12 @@
-import { HomeBiosecurity } from "./home-biosecurity";
-import { HomeBrands } from "./home-brands";
-import { HomeDrops } from "./home-drops";
-import { HomeFooter } from "./home-footer";
-import { HomeHero } from "./home-hero";
-import { HomeMarquee } from "./home-marquee";
-import { HomeReviews } from "./home-reviews";
-import { HomeToneTest } from "./home-tone-test";
-import { HomeUGC } from "./home-ugc";
+import { HomeBiosecurity } from './home-biosecurity';
+import { HomeBrands } from './home-brands';
+import { HomeDrops } from './home-drops';
+import { HomeFooter } from './home-footer';
+import { HomeHero } from './home-hero';
+import { HomeMarquee } from './home-marquee';
+import { HomeReviews } from './home-reviews';
+import { HomeToneTest } from './home-tone-test';
+import { HomeUGC } from './home-ugc';
 
 export function HomePage({ locale }: { locale: string }) {
 	return (

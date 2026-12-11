@@ -1,12 +1,12 @@
 'use client';
+import { Check, Download, Hash, MessageSquare, PartyPopper, Truck } from 'lucide-react';
+import { cubicBezier, motion, useReducedMotion } from 'motion/react';
+import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
-import { motion, useReducedMotion } from 'motion/react';
-import { Truck, Check, Download, MessageSquare, PartyPopper, Hash } from 'lucide-react';
-import { useTranslations } from 'next-intl';
-import { getSceneTransition, getFeedbackTransition } from '@/lib/motion-constants';
 import { cn } from '@/lib/utils';
+import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 const FEEDBACK_DURATION = 0.16;
 
 interface CheckoutConfirmationHeroProps {
@@ -54,7 +54,10 @@ export function CheckoutConfirmationHero({
 							className="inline-block w-2.5 h-2.5 rounded-full bg-tangerine animate-pulse border border-ink"
 						/>
 						<p className="font-body text-sm font-bold text-ink">
-							<strong className="font-black uppercase tracking-wide">¡Gracias por tu compra, {customerName}!</strong> Ya enviamos el comprobante fiscal y el detalle del drop a tu casilla:{' '}
+							<strong className="font-black uppercase tracking-wide">
+								¡Gracias por tu compra, {customerName}!
+							</strong>{' '}
+							Ya enviamos el comprobante fiscal y el detalle del drop a tu casilla:{' '}
 							<strong className="bg-cream px-1.5 py-0.5 border border-ink">{customerEmail}</strong>.
 						</p>
 					</div>
@@ -65,7 +68,9 @@ export function CheckoutConfirmationHero({
 							transition={getFeedbackTransition(reduceMotion)}
 							className="inline-block w-2.5 h-2.5 rounded-full bg-aqua animate-pulse border border-ink"
 						/>
-						<span className="font-label text-xs font-black uppercase text-ink">Tu pedido está en packing</span>
+						<span className="font-label text-xs font-black uppercase text-ink">
+							Tu pedido está en packing
+						</span>
 					</div>
 				</div>
 			</motion.div>
@@ -98,10 +103,12 @@ export function CheckoutConfirmationHero({
 								)}
 							>
 								<div className="flex items-center gap-3">
-									<div className={cn(
-										'w-9 h-9 rounded-full border-2 border-ink flex items-center justify-center font-black',
-										step.completed ? 'bg-aqua text-ink' : 'bg-cream text-ink'
-									)}>
+									<div
+										className={cn(
+											'w-9 h-9 rounded-full border-2 border-ink flex items-center justify-center font-black',
+											step.completed ? 'bg-aqua text-ink' : 'bg-cream text-ink'
+										)}
+									>
 										{step.completed ? (
 											<motion.svg
 												initial={reduceMotion ? undefined : { rotate: -90, scale: 0 }}
@@ -129,7 +136,9 @@ export function CheckoutConfirmationHero({
 										)}
 									</div>
 									<div>
-										<p className="font-label text-xs uppercase text-ink font-black tracking-wider">{step.number}. {step.label}</p>
+										<p className="font-label text-xs uppercase text-ink font-black tracking-wider">
+											{step.number}. {step.label}
+										</p>
 									</div>
 								</div>
 								{step.completed ? (
@@ -182,7 +191,9 @@ export function CheckoutConfirmationHero({
 								className="inline-flex items-center gap-2 bg-aqua text-ink px-3.5 py-1.5 border-2 border-ink shadow-pop"
 							>
 								<PartyPopper aria-hidden="true" className="h-5 w-5" />
-								<span className="font-label text-lg uppercase tracking-wide">{t('hero.approved')}</span>
+								<span className="font-label text-lg uppercase tracking-wide">
+									{t('hero.approved')}
+								</span>
 							</motion.div>
 
 							<motion.h1
@@ -233,7 +244,9 @@ export function CheckoutConfirmationHero({
 								transition={getSceneTransition(reduceMotion)}
 								className="font-body text-lg text-zinc-700 pt-2 leading-relaxed max-w-2xl"
 							>
-								{t('hero.thanks', { name: `<strong class="underline decoration-tangerine decoration-4">${customerName}</strong>` })}
+								{t('hero.thanks', {
+									name: `<strong class="underline decoration-tangerine decoration-4">${customerName}</strong>`,
+								})}
 							</motion.p>
 
 							{/* Action Buttons */}

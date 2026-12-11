@@ -30,9 +30,9 @@
   --focus-ring: #a98af5;
 
   /* Tipografía y movimiento */
-  --font-display: var(--font-fredoka, 'Fredoka'), sans-serif;
-  --font-body: var(--font-plus-jakarta-sans, 'Plus Jakarta Sans'), sans-serif;
-  --font-label: var(--font-rubik, 'Rubik'), sans-serif;
+  --font-display: var(--font-fredoka, "Fredoka"), sans-serif;
+  --font-body: var(--font-plus-jakarta-sans, "Plus Jakarta Sans"), sans-serif;
+  --font-label: var(--font-rubik, "Rubik"), sans-serif;
 
   /* Neo-Pop: geometría y sombras duras (docs/brand/trino-tokens.json) */
   --border-width: 2px;

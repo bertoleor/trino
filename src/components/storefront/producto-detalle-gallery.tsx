@@ -1,14 +1,14 @@
-"use client";
+'use client';
+import { Search, X } from 'lucide-react';
 
-import { Search, X } from "lucide-react";
-import Image from "next/image";
-import { useTranslations } from "next-intl";
-import { useState } from "react";
-import type { StorefrontProductDetail } from "@/components/storefront/storefront-product";
-import { productoDetalleCopy } from "./producto-detalle-copy";
+import Image from 'next/image';
+import type { StorefrontProductDetail } from '@/components/storefront/storefront-product';
+import { productoDetalleCopy } from './producto-detalle-copy';
+import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 
 interface Thumbnail {
-	key: "pack" | "swatch" | "texture" | "seal";
+	key: 'pack' | 'swatch' | 'texture' | 'seal';
 	url: string;
 	alt: string;
 	label: string;
@@ -23,43 +23,43 @@ export function ProductoDetalleGallery({
 	locale: string;
 	product: StorefrontProductDetail;
 }) {
-	const t = useTranslations("productDetail");
-	const copy = productoDetalleCopy(locale).gallery;
-	const [mainImage, setMainImage] = useState(product.image_url ?? "");
+	const t = useTranslations('productDetail');
+	const copy = productoDetalleCopy(locale).gallery ?? {};
+	const [mainImage, setMainImage] = useState(product.image_url ?? '');
 	const [isModalOpen, setIsModalOpen] = useState(false);
 
 	const thumbnails: Thumbnail[] = [
 		{
-			key: "pack",
-			url: product.image_url ?? "",
+			key: 'pack',
+			url: product.image_url ?? '',
 			alt: `${copy.thumbnails.pack}: ${product.name}`,
-			label: t("gallery.thumbnails.pack"),
-			bgColor: "bg-cream",
-			borderColor: "border-cobalt",
+			label: t('gallery.thumbnails.pack'),
+			bgColor: 'bg-cream',
+			borderColor: 'border-cobalt',
 		},
 		{
-			key: "swatch",
-			url: product.swatch_url ?? product.image_url ?? "",
+			key: 'swatch',
+			url: product.swatch_url ?? product.image_url ?? '',
 			alt: `${copy.thumbnails.swatch}: ${product.name}`,
-			label: t("gallery.thumbnails.swatch"),
-			bgColor: "bg-pink/20",
-			borderColor: "border-ink",
+			label: t('gallery.thumbnails.swatch'),
+			bgColor: 'bg-pink/20',
+			borderColor: 'border-ink',
 		},
 		{
-			key: "texture",
-			url: product.texture_url ?? product.image_url ?? "",
+			key: 'texture',
+			url: product.texture_url ?? product.image_url ?? '',
 			alt: `${copy.thumbnails.texture}: ${product.name}`,
-			label: t("gallery.thumbnails.texture"),
-			bgColor: "bg-lemon/20",
-			borderColor: "border-ink",
+			label: t('gallery.thumbnails.texture'),
+			bgColor: 'bg-lemon/20',
+			borderColor: 'border-ink',
 		},
 		{
-			key: "seal",
-			url: product.seal_url ?? product.image_url ?? "",
+			key: 'seal',
+			url: product.seal_url ?? product.image_url ?? '',
 			alt: `${copy.thumbnails.seal}: ${product.name}`,
-			label: t("gallery.thumbnails.seal"),
-			bgColor: "bg-aqua/20",
-			borderColor: "border-ink",
+			label: t('gallery.thumbnails.seal'),
+			bgColor: 'bg-aqua/20',
+			borderColor: 'border-ink',
 		},
 	];
 
@@ -74,14 +74,14 @@ export function ProductoDetalleGallery({
 							className="w-2.5 h-2.5 bg-orange inline-block border-ink border-[1.5px]"
 							aria-hidden="true"
 						/>
-						{t("metadata.restockBadge")}
+						{t('metadata.restockBadge')}
 					</span>
 					<div className="flex items-center gap-2">
 						<span className="bg-pink font-label text-xs font-bold uppercase px-2 py-0.5 border-ink border-[2px] shadow-pop-sm">
-							{t("pills.brandCurated", { brand: product.brand ?? "TOWER 28 BEAUTY" })}
+							{t('pills.brandCurated', { brand: product.brand ?? 'TOWER 28 BEAUTY' })}
 						</span>
 						<span className="bg-lemon font-label text-xs font-bold uppercase px-2 py-0.5 border-ink border-[2px] shadow-pop-sm hidden sm:inline-block">
-							{t("pills.hotDrop", { number: product.hot_drop_number ?? "42" })}
+							{t('pills.hotDrop', { number: product.hot_drop_number ?? '42' })}
 						</span>
 					</div>
 				</div>
@@ -98,7 +98,7 @@ export function ProductoDetalleGallery({
 					/>
 
 					<Image
-						src={mainImage || product.image_url}
+						src={(mainImage || product.image_url) as string}
 						alt={`${copy.altPrefix}: ${product.name}`}
 						fill
 						sizes="(max-width: 1024px) 100vw, 50vw"
@@ -118,7 +118,7 @@ export function ProductoDetalleGallery({
 					{/* Zoom Button */}
 					<button
 						type="button"
-						aria-label={t("gallery.zoomLabel")}
+						aria-label={t('gallery.zoomLabel')}
 						onClick={() => setIsModalOpen(true)}
 						className="absolute bottom-4 right-4 z-20 w-11 h-11 bg-cream border-ink border-[3px] shadow-pop flex items-center justify-center hover:bg-lemon active:translate-x-0.5 active:translate-y-0.5 transition-colors"
 					>
@@ -159,35 +159,35 @@ export function ProductoDetalleGallery({
 						aria-hidden="true"
 					/>
 					<p className="font-body text-sm text-ink font-bold">
-						{t("gallery.socialProof.delivered", {
-							count: product.units_delivered_month ?? "1.280",
+						{t('gallery.socialProof.delivered', {
+							count: product.units_delivered_month ?? '1.280',
 						})}
 					</p>
 				</div>
 				<span className="font-label text-xs text-cobalt uppercase">
-					{t("gallery.socialProof.hashtag")}
+					{t('gallery.socialProof.hashtag')}
 				</span>
 			</div>
 
 			{/* Zoom Modal */}
 			{isModalOpen && (
 				<div
-					className="fixed inset-0 z-50 bg-ink/80 backdrop-blur-sm flex items-center justify-center p-4"
+					className="fixed inset-0 z-50 bg-ink/80  flex items-center justify-center p-4"
 					role="dialog"
 					aria-modal="true"
-					aria-label={t("gallery.zoomLabel")}
+					aria-label={t('gallery.zoomLabel')}
 				>
 					<button
 						type="button"
 						onClick={() => setIsModalOpen(false)}
 						className="absolute top-4 right-4 z-60 w-12 h-12 bg-cream border-ink border-[3px] shadow-pop flex items-center justify-center hover:bg-lemon transition-colors"
-						aria-label={t("gallery.zoomLabel")}
+						aria-label={t('gallery.zoomLabel')}
 					>
 						<X aria-hidden="true" className="h-6 w-6 text-ink" />
 					</button>
 					<div className="relative max-w-4xl max-h-[90vh]">
 						<Image
-							src={mainImage || product.image_url}
+							src={(mainImage || product.image_url) as string}
 							alt={`${copy.altPrefix}: ${product.name}`}
 							width={1200}
 							height={1500}

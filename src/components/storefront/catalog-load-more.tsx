@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import { ChevronLeft, ChevronRight, RefreshCw } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
-import { useTranslations } from "next-intl";
+import { ChevronLeft, ChevronRight, RefreshCw } from 'lucide-react';
+import { cubicBezier, motion, useReducedMotion } from 'motion/react';
+import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 const FEEDBACK_DURATION = 0.16;
 
 function getFeedbackTransition(reduceMotion: boolean) {
@@ -20,7 +20,7 @@ export function CatalogLoadMore({
 	shown: number;
 	total: number;
 }) {
-	const t = useTranslations("catalog.loadMore");
+	const t = useTranslations('catalog.loadMore');
 	const reduceMotion = useReducedMotion() ?? false;
 	const feedbackTransition = getFeedbackTransition(reduceMotion);
 
@@ -40,7 +40,7 @@ export function CatalogLoadMore({
 				className="w-full md:w-auto px-8 py-3.5 rounded-full bg-lemon text-ink font-label text-base font-bold uppercase border-ink border-[2px] shadow-pop hover:translate-x-1 hover:translate-y-1 hover:shadow-pop-sm transition-all flex items-center justify-center gap-2"
 			>
 				<RefreshCw aria-hidden="true" className="h-5 w-5" />
-				{t("cta", { shown, total })}
+				{t('cta', { shown, total })}
 			</motion.button>
 
 			{/* Pop Numeric Pagination */}
@@ -56,7 +56,7 @@ export function CatalogLoadMore({
 					whileTap={reduceMotion ? undefined : { scale: 0.95 }}
 					transition={feedbackTransition}
 					className="w-10 h-10 rounded-xl bg-white border-ink border-[2px] flex items-center justify-center text-ink shadow-pop-sm hover:bg-lemon transition-all"
-					title={t("prev")}
+					title={t('prev')}
 				>
 					<ChevronLeft aria-hidden="true" className="h-5 w-5" />
 				</motion.button>
@@ -109,7 +109,7 @@ export function CatalogLoadMore({
 					whileTap={reduceMotion ? undefined : { scale: 0.95 }}
 					transition={feedbackTransition}
 					className="w-10 h-10 rounded-xl bg-orange text-white border-ink border-[2px] flex items-center justify-center shadow-pop-sm hover:translate-x-0.5 hover:translate-y-0.5 transition-all"
-					title={t("next")}
+					title={t('next')}
 				>
 					<ChevronRight aria-hidden="true" className="h-5 w-5" />
 				</motion.button>

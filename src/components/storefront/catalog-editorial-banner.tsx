@@ -1,17 +1,17 @@
-"use client";
+'use client';
 
-import { BookOpen, Sparkles, Truck, Videocam } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
-import { useTranslations } from "next-intl";
+import { BookOpen, Sparkles, Truck, Video } from 'lucide-react';
+import { cubicBezier, motion, useReducedMotion } from 'motion/react';
+import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 const FEEDBACK_DURATION = 0.16;
 
 function getFeedbackTransition(reduceMotion: boolean) {
 	return reduceMotion ? { duration: 0.01 } : { duration: FEEDBACK_DURATION, ease: BRAND_EASE };
 }
 
-type BannerType = "arTryon" | "brandBundle";
+type BannerType = 'arTryon' | 'brandBundle';
 
 interface Props {
 	locale: string;
@@ -20,15 +20,16 @@ interface Props {
 }
 
 export function CatalogEditorialBanner({ locale, type, gridCols }: Props) {
-	const t = useTranslations("catalog.editorialBanners");
+	const t = useTranslations('catalog.editorialBanners');
 	const reduceMotion = useReducedMotion() ?? false;
 	const feedbackTransition = getFeedbackTransition(reduceMotion);
-	const banner = t[type];
+	const banner = (t as unknown as Record<string, unknown>)[type];
+	const tAny = t as any;
 
-	const colSpan = gridCols === 4 ? "xl:col-span-4" : "xl:col-span-3";
-	const mdColSpan = gridCols === 4 ? "md:col-span-2" : "md:col-span-2";
+	const colSpan = gridCols === 4 ? 'xl:col-span-4' : 'xl:col-span-3';
+	const mdColSpan = gridCols === 4 ? 'md:col-span-2' : 'md:col-span-2';
 
-	if (type === "arTryon") {
+	if (type === 'arTryon') {
 		return (
 			<motion.div
 				initial={reduceMotion ? undefined : { opacity: 0, y: 16 }}
@@ -50,7 +51,7 @@ export function CatalogEditorialBanner({ locale, type, gridCols }: Props) {
 						transition={{ duration: 0.3, ease: BRAND_EASE, delay: 0.2 }}
 						className="px-3 py-1 rounded-full bg-white border-ink border font-label text-xs font-bold uppercase inline-block mb-3 shadow-pop-sm"
 					>
-						{t.arTryon.badge}
+						{tAny.arTryon.badge}
 					</motion.span>
 					<motion.h2
 						initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
@@ -58,7 +59,7 @@ export function CatalogEditorialBanner({ locale, type, gridCols }: Props) {
 						transition={{ duration: 0.3, ease: BRAND_EASE, delay: 0.3 }}
 						className="font-display text-2xl md:text-3xl font-bold text-ink leading-tight"
 					>
-						{t.arTryon.title}
+						{tAny.arTryon.title}
 					</motion.h2>
 					<motion.p
 						initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
@@ -66,7 +67,7 @@ export function CatalogEditorialBanner({ locale, type, gridCols }: Props) {
 						transition={{ duration: 0.3, ease: BRAND_EASE, delay: 0.4 }}
 						className="font-body text-base text-zinc-600 mt-2"
 					>
-						{t.arTryon.body}
+						{tAny.arTryon.body}
 					</motion.p>
 				</div>
 				<motion.div
@@ -82,8 +83,8 @@ export function CatalogEditorialBanner({ locale, type, gridCols }: Props) {
 						transition={feedbackTransition}
 						className="px-6 py-3.5 rounded-full bg-ink text-cream font-label text-sm font-bold uppercase border-ink border-[2px] shadow-pop hover:translate-x-1 hover:translate-y-1 transition-all flex items-center justify-center gap-2"
 					>
-						<Videocam aria-hidden="true" className="h-5 w-5" />
-						{t.arTryon.ctaPrimary}
+						<Video aria-hidden="true" className="h-5 w-5" />
+						{tAny.arTryon.ctaPrimary}
 					</motion.button>
 					<motion.button
 						type="button"
@@ -93,7 +94,7 @@ export function CatalogEditorialBanner({ locale, type, gridCols }: Props) {
 						className="px-6 py-3.5 rounded-full bg-white text-ink font-label text-sm font-bold uppercase border-ink border-[2px] shadow-pop-sm hover:bg-cream transition-all flex items-center justify-center"
 					>
 						<BookOpen aria-hidden="true" className="h-5 w-5 mr-2" />
-						{t.arTryon.ctaSecondary}
+						{tAny.arTryon.ctaSecondary}
 					</motion.button>
 				</motion.div>
 			</motion.div>
@@ -127,7 +128,7 @@ export function CatalogEditorialBanner({ locale, type, gridCols }: Props) {
 						transition={{ duration: 0.3, ease: BRAND_EASE, delay: 0.2 }}
 						className="px-3 py-0.5 rounded-full bg-cream border-ink border font-label text-xs font-bold uppercase inline-block mb-1"
 					>
-						{t.brandBundle.badge}
+						{tAny.brandBundle.badge}
 					</motion.span>
 					<motion.h3
 						initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
@@ -135,7 +136,7 @@ export function CatalogEditorialBanner({ locale, type, gridCols }: Props) {
 						transition={{ duration: 0.3, ease: BRAND_EASE, delay: 0.3 }}
 						className="font-title text-lg font-bold text-ink"
 					>
-						{t.brandBundle.title}
+						{tAny.brandBundle.title}
 					</motion.h3>
 					<motion.p
 						initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
@@ -143,7 +144,7 @@ export function CatalogEditorialBanner({ locale, type, gridCols }: Props) {
 						transition={{ duration: 0.3, ease: BRAND_EASE, delay: 0.4 }}
 						className="font-body text-base text-zinc-600 mt-1"
 					>
-						{t.brandBundle.body}
+						{tAny.brandBundle.body}
 					</motion.p>
 				</div>
 			</motion.div>
@@ -161,7 +162,7 @@ export function CatalogEditorialBanner({ locale, type, gridCols }: Props) {
 					transition={feedbackTransition}
 					className="px-8 py-4 rounded-full bg-ink text-cream font-label text-sm font-bold uppercase border-ink border-[2px] shadow-pop hover:translate-x-1 hover:translate-y-1 transition-all"
 				>
-					{t.brandBundle.cta}
+					{tAny.brandBundle.cta}
 				</motion.button>
 			</motion.div>
 		</motion.div>

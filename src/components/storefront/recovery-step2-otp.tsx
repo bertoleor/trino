@@ -1,12 +1,12 @@
 'use client';
+import { ArrowLeft, KeyRound, Mail, MessageSquare, RotateCcw, Shield } from 'lucide-react';
+import { cubicBezier, motion, useReducedMotion } from 'motion/react';
+import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
-import { motion, useReducedMotion } from 'motion/react';
-import { Mail, MessageSquare, Shield, ArrowLeft, RotateCcw, KeyRound } from 'lucide-react';
-import { useTranslations } from 'next-intl';
-import { getSceneTransition, getFeedbackTransition } from '@/lib/motion-constants';
 import { cn } from '@/lib/utils';
+import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 const FEEDBACK_DURATION = 0.16;
 
 export function RecoveryStep2OTP({ locale }: { locale: string }) {
@@ -35,7 +35,9 @@ export function RecoveryStep2OTP({ locale }: { locale: string }) {
 					className="bg-aqua text-ink text-xs font-black px-3.5 py-1.5 border-ink border-[2.5px] shadow-pop-sm flex items-center gap-2"
 				>
 					<KeyRound aria-hidden="true" className="h-4 w-4" />
-					<span className="font-label text-xs font-bold uppercase tracking-wider">{t('badge')}</span>
+					<span className="font-label text-xs font-bold uppercase tracking-wider">
+						{t('badge')}
+					</span>
 				</motion.div>
 				<motion.div
 					initial={reduceMotion ? undefined : { scale: 0 }}
@@ -66,7 +68,11 @@ export function RecoveryStep2OTP({ locale }: { locale: string }) {
 					transition={getSceneTransition(reduceMotion)}
 					className="font-body text-sm md:text-base text-ink/80 font-medium leading-relaxed mb-3"
 				>
-					Te mandamos un código temporal de seguridad a <span className="font-bold text-ink underline decoration-tangerine decoration-2">sofi.martinez@gmail.com</span> y por SMS al celular terminado en <span className="font-bold text-ink">8821</span>.
+					Te mandamos un código temporal de seguridad a{' '}
+					<span className="font-bold text-ink underline decoration-tangerine decoration-2">
+						sofi.martinez@gmail.com
+					</span>{' '}
+					y por SMS al celular terminado en <span className="font-bold text-ink">8821</span>.
 				</motion.p>
 				{/* Change contact button */}
 				<motion.div

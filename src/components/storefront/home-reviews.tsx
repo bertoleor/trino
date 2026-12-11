@@ -1,10 +1,10 @@
-"use client";
+'use client';
+import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 
-import { Star } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
-import { useTranslations } from "next-intl";
+import { Star } from 'lucide-react';
+import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 
 interface Review {
 	quote: string;
@@ -15,26 +15,26 @@ interface Review {
 const REVIEWS: Review[] = [
 	{
 		quote:
-			"Compré a las 14:00 hs y a las 17:15 hs ya lo tenía en mi depto de Colegiales por moto. Llegó con precinto original intacto. El tono Hope de Rare es una locura total.",
-		author: "Martina G.",
-		meta: "CABA · Verificada",
+			'Compré a las 14:00 hs y a las 17:15 hs ya lo tenía en mi depto de Colegiales por moto. Llegó con precinto original intacto. El tono Hope de Rare es una locura total.',
+		author: 'Martina G.',
+		meta: 'CABA · Verificada',
 	},
 	{
 		quote:
-			"Tenía mil dudas con mi subtono y el test online me recomendó el JuiceBalm de Tower 28. Clavó el tono perfecto. Pagué en 3 cuotas sin interés sin problemas.",
-		author: "Julieta B.",
-		meta: "Córdoba Capital",
+			'Tenía mil dudas con mi subtono y el test online me recomendó el JuiceBalm de Tower 28. Clavó el tono perfecto. Pagué en 3 cuotas sin interés sin problemas.',
+		author: 'Julieta B.',
+		meta: 'Córdoba Capital',
 	},
 	{
 		quote:
-			"Fui al Showroom en Palermo a retirar personalmente y las chicas tienen la mejor onda. Me mostraron los sellos y el packaging antes de llevarlo.",
-		author: "Agustina M.",
-		meta: "Rosario · Retiro Soho",
+			'Fui al Showroom en Palermo a retirar personalmente y las chicas tienen la mejor onda. Me mostraron los sellos y el packaging antes de llevarlo.',
+		author: 'Agustina M.',
+		meta: 'Rosario · Retiro Soho',
 	},
 ];
 
 export function HomeReviews({ locale }: { locale: string }) {
-	const t = useTranslations("home.reviews");
+	const t = useTranslations('home.reviews');
 	const reduceMotion = useReducedMotion() ?? false;
 
 	return (
@@ -49,14 +49,14 @@ export function HomeReviews({ locale }: { locale: string }) {
 				>
 					<div className="flex items-center gap-4">
 						<div className="w-16 h-16 rounded-full bg-ink text-cream flex items-center justify-center font-black text-2xl border-ink border-[2px]">
-							{t("rating")}
+							{t('rating')}
 						</div>
 						<div>
 							<div className="flex items-center gap-1 text-ink">
 								{[1, 2, 3, 4, 5].map((n) => (
 									<span
 										key={n}
-										className="material-symbols-outlined text-[20px]"
+										className=" text-[20px]"
 										style={{ fontVariationSettings: "'FILL' 1" }}
 									>
 										star
@@ -64,11 +64,11 @@ export function HomeReviews({ locale }: { locale: string }) {
 								))}
 							</div>
 							<h3 className="font-title text-base uppercase font-extrabold text-ink">
-								{t("reviewsCount")}
+								{t('reviewsCount')}
 							</h3>
 						</div>
 					</div>
-					<div className="font-body text-base text-ink font-bold">{t("subtitle")}</div>
+					<div className="font-body text-base text-ink font-bold">{t('subtitle')}</div>
 				</motion.div>
 
 				{/* Reviews Grid */}
@@ -91,7 +91,7 @@ export function HomeReviews({ locale }: { locale: string }) {
 									{[1, 2, 3, 4, 5].map((n) => (
 										<span
 											key={n}
-											className="material-symbols-outlined text-[18px]"
+											className=" text-[18px]"
 											style={{ fontVariationSettings: "'FILL' 1" }}
 										>
 											star

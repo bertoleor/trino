@@ -1,11 +1,11 @@
-"use client";
+'use client';
+import { ChevronDown, Grid, Layout } from 'lucide-react';
+import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 
-import { ChevronDown, Grid, Layout } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
-import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 const FEEDBACK_DURATION = 0.16;
 
 function getFeedbackTransition(reduceMotion: boolean) {
@@ -27,7 +27,7 @@ export function CatalogControls({
 	totalCount: number;
 	activeBrand: string;
 }) {
-	const t = useTranslations("catalog.controls");
+	const t = useTranslations('catalog.controls');
 	const reduceMotion = useReducedMotion() ?? false;
 	const [sortOpen, setSortOpen] = useState(false);
 	const feedbackTransition = getFeedbackTransition(reduceMotion);
@@ -44,17 +44,17 @@ export function CatalogControls({
 				>
 					<span className="font-display text-lg font-bold text-ink">{resultCount}</span>
 					<span className="font-body text-base text-zinc-600">
-						{t("results", { count: resultCount, brand: activeBrand, total: totalCount })}
+						{t('results', { count: resultCount, brand: activeBrand, total: totalCount })}
 					</span>
 					<span
 						className="hidden sm:inline-block w-1.5 h-1.5 rounded-full bg-ink"
 						aria-hidden="true"
 					/>
 					<span className="hidden sm:inline-flex items-center gap-1 font-label text-sm text-orange font-bold">
-						<span className="material-symbols-outlined text-sm" aria-hidden="true">
+						<span className=" text-sm" aria-hidden="true">
 							bolt
 						</span>
-						{t("fastShipping")}
+						{t('fastShipping')}
 					</span>
 				</motion.div>
 
@@ -75,13 +75,13 @@ export function CatalogControls({
 							className="appearance-none h-10 pl-4 pr-10 rounded-full bg-white border-ink border-[2px] font-label text-sm font-bold uppercase tracking-wider text-ink shadow-pop-sm cursor-pointer focus:outline-none hover:bg-cream transition-all"
 							onClick={() => setSortOpen(!sortOpen)}
 						>
-							{t("sortOptions").map((opt, i) => (
+							{(t('sortOptions') as unknown as string[]).map((opt, i) => (
 								<option key={i}>{opt}</option>
 							))}
 						</select>
 						<ChevronDown
 							aria-hidden="true"
-							className={`absolute right-3 top-1/2 -translate-y-1/2 text-ink pointer-events-none text-[20px] ${sortOpen ? "rotate-180" : ""}`}
+							className={`absolute right-3 top-1/2 -translate-y-1/2 text-ink pointer-events-none text-[20px] ${sortOpen ? 'rotate-180' : ''}`}
 							style={{ fontVariationSettings: "'FILL' 1" }}
 						/>
 					</motion.div>
@@ -100,9 +100,9 @@ export function CatalogControls({
 							whileTap={reduceMotion ? undefined : { scale: 0.95 }}
 							transition={feedbackTransition}
 							className={`w-9 h-9 rounded-full flex items-center justify-center transition-all ${
-								gridCols === 3 ? "bg-lemon text-ink border-ink border" : "text-ink hover:bg-cream"
+								gridCols === 3 ? 'bg-lemon text-ink border-ink border' : 'text-ink hover:bg-cream'
 							}`}
-							title={t("grid3")}
+							title={t('grid3')}
 						>
 							<Grid aria-hidden="true" className="h-5 w-5" />
 						</motion.button>
@@ -113,9 +113,9 @@ export function CatalogControls({
 							whileTap={reduceMotion ? undefined : { scale: 0.95 }}
 							transition={feedbackTransition}
 							className={`w-9 h-9 rounded-full flex items-center justify-center transition-all ${
-								gridCols === 4 ? "bg-lemon text-ink border-ink border" : "text-ink hover:bg-cream"
+								gridCols === 4 ? 'bg-lemon text-ink border-ink border' : 'text-ink hover:bg-cream'
 							}`}
-							title={t("grid4")}
+							title={t('grid4')}
 						>
 							<Layout aria-hidden="true" className="h-5 w-5" />
 						</motion.button>

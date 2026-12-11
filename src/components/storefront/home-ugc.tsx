@@ -1,10 +1,10 @@
-"use client";
+'use client';
 
-import { motion, useReducedMotion } from "motion/react";
-import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { cubicBezier, motion, useReducedMotion } from 'motion/react';
+import Image from 'next/image';
+import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 const FEEDBACK_DURATION = 0.16;
 
 function getFeedbackTransition(reduceMotion: boolean) {
@@ -22,45 +22,45 @@ interface UGCItem {
 
 const UGC_ITEMS: UGCItem[] = [
 	{
-		handle: "@valen.soho",
-		location: "Palermo",
-		locationColor: "text-orange",
-		bg: "bg-pink/20",
-		imageUrl: "/images/home/ugc-1.webp",
+		handle: '@valen.soho',
+		location: 'Palermo',
+		locationColor: 'text-orange',
+		bg: 'bg-pink/20',
+		imageUrl: '/images/home/ugc-1.webp',
 		imageAlt:
-			"Close up portrait of a young Latin woman smiling with luminous natural skin wearing Soft Pinch liquid blush on cheeks and glossy lips in daylight outdoors in Buenos Aires cafe.",
+			'Close up portrait of a young Latin woman smiling with luminous natural skin wearing Soft Pinch liquid blush on cheeks and glossy lips in daylight outdoors in Buenos Aires cafe.',
 	},
 	{
-		handle: "@sofia_makeup",
-		location: "Recoleta",
-		locationColor: "text-aqua",
-		bg: "bg-lemon/20",
-		imageUrl: "/images/home/ugc-2.webp",
+		handle: '@sofia_makeup',
+		location: 'Recoleta',
+		locationColor: 'text-aqua',
+		bg: 'bg-lemon/20',
+		imageUrl: '/images/home/ugc-2.webp',
 		imageAlt:
-			"Authentic casual selfie of a chic young Argentine girl applying tinted lip oil with natural glossy finish and minimal clean makeup aesthetic.",
+			'Authentic casual selfie of a chic young Argentine girl applying tinted lip oil with natural glossy finish and minimal clean makeup aesthetic.',
 	},
 	{
-		handle: "@camila.v",
-		location: "Belgrano",
-		locationColor: "text-cobalt",
-		bg: "bg-aqua/20",
-		imageUrl: "/images/home/ugc-3.webp",
+		handle: '@camila.v',
+		location: 'Belgrano',
+		locationColor: 'text-cobalt',
+		bg: 'bg-aqua/20',
+		imageUrl: '/images/home/ugc-3.webp',
 		imageAlt:
-			"Golden hour aesthetic photograph of stylish girl with sun-kissed skin holding a Summer Fridays lip butter balm tube by an outdoor table in afternoon sunshine.",
+			'Golden hour aesthetic photograph of stylish girl with sun-kissed skin holding a Summer Fridays lip butter balm tube by an outdoor table in afternoon sunshine.',
 	},
 	{
-		handle: "@lulilook",
-		location: "Córdoba",
-		locationColor: "text-pink",
-		bg: "bg-pink/20",
-		imageUrl: "/images/home/ugc-4.webp",
+		handle: '@lulilook',
+		location: 'Córdoba',
+		locationColor: 'text-pink',
+		bg: 'bg-pink/20',
+		imageUrl: '/images/home/ugc-4.webp',
 		imageAlt:
-			"TikTok screenshot style shot of trendy young girl showing dewy cheekbones highlighted with liquid gel makeup in natural room light.",
+			'TikTok screenshot style shot of trendy young girl showing dewy cheekbones highlighted with liquid gel makeup in natural room light.',
 	},
 ];
 
 export function HomeUGC({ locale }: { locale: string }) {
-	const t = useTranslations("home.ugc");
+	const t = useTranslations('home.ugc');
 	const reduceMotion = useReducedMotion() ?? false;
 	const feedbackTransition = getFeedbackTransition(reduceMotion);
 
@@ -76,7 +76,7 @@ export function HomeUGC({ locale }: { locale: string }) {
 				>
 					<div>
 						<span className="font-label text-xs font-bold uppercase px-3 py-1 bg-pink border-ink border-[2px] shadow-pop-sm text-ink">
-							{t("eyebrow")}
+							{t('eyebrow')}
 						</span>
 						<motion.h2
 							initial={reduceMotion ? undefined : { opacity: 0, x: -16 }}
@@ -84,7 +84,7 @@ export function HomeUGC({ locale }: { locale: string }) {
 							transition={{ duration: 0.3, ease: BRAND_EASE, delay: 0.1 }}
 							className="font-display text-3xl md:text-4xl font-bold uppercase tracking-tight text-ink mt-2"
 						>
-							{t("title")}
+							{t('title')}
 							<span className="text-orange">.</span>
 						</motion.h2>
 					</div>
@@ -94,7 +94,7 @@ export function HomeUGC({ locale }: { locale: string }) {
 						transition={{ duration: 0.3, ease: BRAND_EASE, delay: 0.2 }}
 						className="font-body text-sm text-ink/80 max-w-sm"
 					>
-						{t("body")}
+						{t('body')}
 					</motion.p>
 				</motion.div>
 
@@ -110,9 +110,11 @@ export function HomeUGC({ locale }: { locale: string }) {
 							key={item.handle}
 							initial={reduceMotion ? undefined : { opacity: 0, y: 16 }}
 							animate={{ opacity: 1, y: 0 }}
-							transition={{ duration: 0.4, ease: BRAND_EASE, delay: 0.3 + index * 0.06 }}
+							transition={{
+								...(reduceMotion ? { duration: 0.01 } : { duration: 0.16, ease: BRAND_EASE }),
+								delay: 0.3 + index * 0.06,
+							}}
 							whileHover={reduceMotion ? undefined : { scale: 1.02 }}
-							transition={reduceMotion ? { duration: 0.01 } : { duration: 0.16, ease: BRAND_EASE }}
 							className="relative bg-cream border-ink border-[3px] rounded-[16px] shadow-pop overflow-hidden group"
 						>
 							<div className={`aspect-square w-full ${item.bg} overflow-hidden`}>
@@ -136,7 +138,7 @@ export function HomeUGC({ locale }: { locale: string }) {
 									transition={feedbackTransition}
 									className="w-full py-2 bg-lemon text-ink border-ink border-[2px] rounded-full text-center font-label text-sm font-bold uppercase font-extrabold shadow-pop-sm hover:bg-pink transition-colors"
 								>
-									{t("cta")}
+									{t('cta')}
 								</motion.a>
 							</div>
 						</motion.article>

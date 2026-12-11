@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { motion, useReducedMotion } from "motion/react";
-import { useTranslations } from "next-intl";
+import { cubicBezier, motion, useReducedMotion } from 'motion/react';
+import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 
 export function CatalogMarquee({
 	locale,
@@ -12,7 +12,7 @@ export function CatalogMarquee({
 	locale: string;
 	totalProducts: number;
 }) {
-	const t = useTranslations("catalog.marquee");
+	const t = useTranslations('catalog.marquee');
 	const reduceMotion = useReducedMotion() ?? false;
 
 	return (
@@ -28,19 +28,19 @@ export function CatalogMarquee({
 						className="inline-flex items-center justify-center w-2.5 h-2.5 rounded-full bg-ink"
 						aria-hidden="true"
 					/>
-					<span>{t("inStock", { count: totalProducts })}</span>
+					<span>{t('inStock', { count: totalProducts })}</span>
 					<span>•</span>
 					<span className="bg-cream px-3 py-0.5 rounded-full border-ink border shadow-pop-sm font-bold">
-						<span className="material-symbols-outlined text-sm" aria-hidden="true">
+						<span className=" text-sm" aria-hidden="true">
 							bolt
 						</span>
-						{t("fastShipping")}
+						{t('fastShipping')}
 					</span>
 				</div>
 				<div className="hidden md:flex items-center gap-4">
-					<span>{t("nationwide")}</span>
+					<span>{t('nationwide')}</span>
 					<span className="text-orange">✦</span>
-					<span>{t("drops2025")}</span>
+					<span>{t('drops2025')}</span>
 				</div>
 			</div>
 		</section>

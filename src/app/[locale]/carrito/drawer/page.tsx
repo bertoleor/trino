@@ -10,35 +10,35 @@ import { localizedUrl } from '@/lib/seo/site';
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
-  params,
+	params,
 }: {
-  params: Promise<{ locale: string }>;
+	params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'storefrontExtra.meta.carritoDrawer' });
-  return {
-    title: t('title'),
-    description: t('description'),
-    alternates: { canonical: localizedUrl(locale, 'carrito/drawer') },
-  };
+	const { locale } = await params;
+	const t = await getTranslations({ locale, namespace: 'storefrontExtra.meta.carritoDrawer' });
+	return {
+		title: t('title'),
+		description: t('description'),
+		alternates: { canonical: localizedUrl(locale, 'carrito/drawer') },
+	};
 }
 
 export default async function CarritoDrawerPage({
-  params,
+	params,
 }: {
-  params: Promise<{ locale: string }>;
+	params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
-  const view = await getCartView();
+	const { locale } = await params;
+	const view = await getCartView();
 
-  return (
-    <StitchShell
-      shellType="web_standard"
-      header={<StorefrontHeader locale={locale} active="shop" />}
-      footer={<StorefrontFooter locale={locale} />}
-      contentClassName="grid grid-cols-12 gap-6 px-6 py-10"
-    >
-      <CarritoDrawerGlow locale={locale} view={view} />
-    </StitchShell>
-  );
+	return (
+		<StitchShell
+			shellType="web_standard"
+			header={<StorefrontHeader locale={locale} active="shop" />}
+			footer={<StorefrontFooter locale={locale} />}
+			contentClassName="grid grid-cols-12 gap-6 px-6 py-10"
+		>
+			<CarritoDrawerGlow locale={locale} view={view} />
+		</StitchShell>
+	);
 }

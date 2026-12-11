@@ -1,11 +1,11 @@
-"use client";
+'use client';
+import { ChevronDown, Filter, Heart, Search, X } from 'lucide-react';
+import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 
-import { ChevronDown, Favorite, Filter, Search, X } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
-import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 
 interface BrandFilter {
 	id: string;
@@ -40,19 +40,19 @@ export function CatalogSidebar({
 	selectedCategories,
 	onCategoryToggle,
 }: SidebarProps) {
-	const t = useTranslations("catalog.sidebar");
+	const t = useTranslations('catalog.sidebar');
 	const reduceMotion = useReducedMotion() ?? false;
 	const [openSections, setOpenSections] = useState<string[]>([
-		"brands",
-		"category",
-		"availability",
-		"origin",
-		"price",
+		'brands',
+		'category',
+		'availability',
+		'origin',
+		'price',
 	]);
 
 	const toggleSection = (section: string) => {
 		setOpenSections((prev) =>
-			prev.includes(section) ? prev.filter((s) => s !== section) : [...prev, section],
+			prev.includes(section) ? prev.filter((s) => s !== section) : [...prev, section]
 		);
 	};
 
@@ -68,14 +68,14 @@ export function CatalogSidebar({
 				<div className="flex items-center gap-2">
 					<Filter aria-hidden="true" className="h-5 w-5 text-orange" />
 					<h2 className="font-title text-lg font-bold uppercase tracking-wider text-ink">
-						{t("title")}
+						{t('title')}
 					</h2>
 				</div>
 				<button
 					type="button"
 					className="font-label text-sm text-orange uppercase font-bold hover:underline"
 				>
-					{t("clearAll")}
+					{t('clearAll')}
 				</button>
 			</motion.div>
 
@@ -88,7 +88,7 @@ export function CatalogSidebar({
 					className="space-y-2"
 				>
 					<span className="font-label text-xs uppercase tracking-wider text-zinc-500 block">
-						{t("activeFilters")}
+						{t('activeFilters')}
 					</span>
 					<div className="flex flex-wrap gap-2">
 						{selectedBrands.map((brandId) => {
@@ -106,7 +106,7 @@ export function CatalogSidebar({
 										type="button"
 										onClick={() => onBrandToggle(brand.id)}
 										className="w-5 h-5 rounded-full bg-ink text-white hover:bg-orange transition-colors flex items-center justify-center ml-0.5"
-										title={t("clearBrand")}
+										title={t('clearBrand')}
 									>
 										<X aria-hidden="true" className="h-3 w-3" />
 									</button>
@@ -122,7 +122,7 @@ export function CatalogSidebar({
 							className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-white border-ink border-[2px] font-label text-xs font-bold text-orange shadow-pop-sm hover:bg-cream transition-all"
 						>
 							<X aria-hidden="true" className="h-3 w-3" />
-							{t("clearBrand")}
+							{t('clearBrand')}
 						</motion.button>
 					</div>
 				</motion.div>
@@ -133,31 +133,31 @@ export function CatalogSidebar({
 				initial={reduceMotion ? undefined : { opacity: 0 }}
 				animate={{ opacity: 1 }}
 				transition={{ duration: 0.3, ease: BRAND_EASE, delay: 0.2 }}
-				className={`space-y-3 border-t-ink border-[2px] pt-5 ${openSections.includes("brands") ? "" : "hidden"}`}
+				className={`space-y-3 border-t-ink border-[2px] pt-5 ${openSections.includes('brands') ? '' : 'hidden'}`}
 			>
 				<button
 					type="button"
-					onClick={() => toggleSection("brands")}
+					onClick={() => toggleSection('brands')}
 					className="flex items-center justify-between w-full"
 				>
 					<div className="flex items-center gap-2">
 						<h3 className="font-title text-base uppercase tracking-wider font-bold text-ink">
-							{t("sections.brands")}
+							{t('sections.brands')}
 						</h3>
 						<span className="px-2 py-0.5 rounded-full bg-aqua border-ink border text-[10px] font-bold uppercase text-ink">
-							{t("popular")}
+							{t('popular')}
 						</span>
 					</div>
-					<Favorite aria-hidden="true" className="h-5 w-5 text-orange" />
+					<Heart aria-hidden="true" className="h-5 w-5 text-orange" />
 				</button>
 
-				{openSections.includes("brands") && (
+				{openSections.includes('brands') && (
 					<>
 						{/* Quick Brand Search */}
 						<div className="relative mt-3">
 							<input
 								type="text"
-								placeholder={t("brandSearchPlaceholder")}
+								placeholder={t('brandSearchPlaceholder')}
 								className="w-full h-9 pl-8 pr-3 rounded-xl bg-cream border-ink border-[2px] font-body text-sm text-ink placeholder-zinc-500 focus:bg-white focus:outline-none shadow-pop-sm"
 							/>
 							<Search
@@ -178,7 +178,7 @@ export function CatalogSidebar({
 										ease: BRAND_EASE,
 										delay: brands.indexOf(brand) * 0.02,
 									}}
-									className={`flex items-center justify-between cursor-pointer p-1.5 rounded-lg border-ink border ${brand.selected ? "bg-lemon/30 font-bold" : "hover:bg-cream transition-colors"}`}
+									className={`flex items-center justify-between cursor-pointer p-1.5 rounded-lg border-ink border ${brand.selected ? 'bg-lemon/30 font-bold' : 'hover:bg-cream transition-colors'}`}
 								>
 									<span className="flex items-center gap-2 text-ink">
 										<input
@@ -190,7 +190,7 @@ export function CatalogSidebar({
 										<span>{brand.name}</span>
 									</span>
 									<span
-										className={`text-xs font-bold px-2 py-0.5 rounded-full border-ink border ${brand.selected ? "bg-lemon text-ink" : "bg-cream text-zinc-500"}`}
+										className={`text-xs font-bold px-2 py-0.5 rounded-full border-ink border ${brand.selected ? 'bg-lemon text-ink' : 'bg-cream text-zinc-500'}`}
 									>
 										{brand.count}
 									</span>
@@ -202,7 +202,7 @@ export function CatalogSidebar({
 							type="button"
 							className="w-full text-center py-1.5 text-xs font-bold text-orange uppercase tracking-wider hover:underline flex items-center justify-center gap-1 mt-2"
 						>
-							<span>{t("viewAllBrands")}</span>
+							<span>{t('viewAllBrands')}</span>
 							<ChevronDown
 								aria-hidden="true"
 								className="h-4 w-4"
@@ -218,34 +218,34 @@ export function CatalogSidebar({
 				initial={reduceMotion ? undefined : { opacity: 0 }}
 				animate={{ opacity: 1 }}
 				transition={{ duration: 0.3, ease: BRAND_EASE, delay: 0.3 }}
-				className={`space-y-3 border-t-ink border-[2px] pt-5 ${openSections.includes("category") ? "" : "hidden"}`}
+				className={`space-y-3 border-t-ink border-[2px] pt-5 ${openSections.includes('category') ? '' : 'hidden'}`}
 			>
 				<button
 					type="button"
-					onClick={() => toggleSection("category")}
+					onClick={() => toggleSection('category')}
 					className="flex items-center justify-between w-full"
 				>
 					<h3 className="font-title text-base uppercase tracking-wider font-bold text-ink">
-						{t("sections.category")}
+						{t('sections.category')}
 					</h3>
 					<ChevronDown
 						aria-hidden="true"
-						className={`h-5 w-5 ${openSections.includes("category") ? "rotate-180" : ""}`}
-						style={{ fontVariationSettings: "'FILL' 1", transition: "transform 0.2s" }}
+						className={`h-5 w-5 ${openSections.includes('category') ? 'rotate-180' : ''}`}
+						style={{ fontVariationSettings: "'FILL' 1", transition: 'transform 0.2s' }}
 					/>
 				</button>
 
-				{openSections.includes("category") && (
+				{openSections.includes('category') && (
 					<motion.div
 						initial={reduceMotion ? undefined : { height: 0, opacity: 0 }}
-						animate={{ height: "auto", opacity: 1 }}
+						animate={{ height: 'auto', opacity: 1 }}
 						transition={{ duration: 0.28, ease: BRAND_EASE }}
 						className="space-y-2.5 font-body text-sm overflow-hidden"
 					>
 						{categories.map((cat) => (
 							<label
 								key={cat.id}
-								className={`flex items-center justify-between cursor-pointer group ${cat.selected ? "font-bold" : ""}`}
+								className={`flex items-center justify-between cursor-pointer group ${cat.selected ? 'font-bold' : ''}`}
 							>
 								<span className="flex items-center gap-2.5 text-ink">
 									<input
@@ -270,42 +270,42 @@ export function CatalogSidebar({
 				initial={reduceMotion ? undefined : { opacity: 0 }}
 				animate={{ opacity: 1 }}
 				transition={{ duration: 0.3, ease: BRAND_EASE, delay: 0.4 }}
-				className={`space-y-3 border-t-ink border-[2px] pt-5 ${openSections.includes("availability") ? "" : "hidden"}`}
+				className={`space-y-3 border-t-ink border-[2px] pt-5 ${openSections.includes('availability') ? '' : 'hidden'}`}
 			>
 				<button
 					type="button"
-					onClick={() => toggleSection("availability")}
+					onClick={() => toggleSection('availability')}
 					className="flex items-center justify-between w-full"
 				>
 					<h3 className="font-title text-base uppercase tracking-wider font-bold text-ink">
-						{t("sections.availability")}
+						{t('sections.availability')}
 					</h3>
 					<ChevronDown
 						aria-hidden="true"
-						className={`h-5 w-5 ${openSections.includes("availability") ? "rotate-180" : ""}`}
-						style={{ fontVariationSettings: "'FILL' 1", transition: "transform 0.2s" }}
+						className={`h-5 w-5 ${openSections.includes('availability') ? 'rotate-180' : ''}`}
+						style={{ fontVariationSettings: "'FILL' 1", transition: 'transform 0.2s' }}
 					/>
 				</button>
 
-				{openSections.includes("availability") && (
+				{openSections.includes('availability') && (
 					<motion.div
 						initial={reduceMotion ? undefined : { height: 0, opacity: 0 }}
-						animate={{ height: "auto", opacity: 1 }}
+						animate={{ height: 'auto', opacity: 1 }}
 						transition={{ duration: 0.28, ease: BRAND_EASE }}
 						className="space-y-2 font-body text-sm"
 					>
-						{Object.entries(t("availabilityOptions")).map(([key, label]) => (
+						{Object.entries(t('availabilityOptions')).map(([key, label]) => (
 							<label key={key} className="flex items-center gap-2.5 cursor-pointer">
 								<input
 									type="checkbox"
 									className="w-4 h-4 rounded border-ink border-[2px] accent-orange"
-									defaultChecked={key === "physicalStock" || key === "immediateDispatch"}
+									defaultChecked={key === 'physicalStock' || key === 'immediateDispatch'}
 								/>
 								<span
 									className={
-										key === "physicalStock" || key === "immediateDispatch"
-											? "font-bold text-ink"
-											: ""
+										key === 'physicalStock' || key === 'immediateDispatch'
+											? 'font-bold text-ink'
+											: ''
 									}
 								>
 									{label}
@@ -321,32 +321,32 @@ export function CatalogSidebar({
 				initial={reduceMotion ? undefined : { opacity: 0 }}
 				animate={{ opacity: 1 }}
 				transition={{ duration: 0.3, ease: BRAND_EASE, delay: 0.5 }}
-				className={`space-y-3 border-t-ink border-[2px] pt-5 ${openSections.includes("origin") ? "" : "hidden"}`}
+				className={`space-y-3 border-t-ink border-[2px] pt-5 ${openSections.includes('origin') ? '' : 'hidden'}`}
 			>
-				<button type="button" onClick={() => toggleSection("origin")} className="w-full">
+				<button type="button" onClick={() => toggleSection('origin')} className="w-full">
 					<h3 className="font-title text-base uppercase tracking-wider font-bold text-ink">
-						{t("sections.origin")}
+						{t('sections.origin')}
 					</h3>
 				</button>
 
 				<motion.div
 					initial={reduceMotion ? undefined : { height: 0, opacity: 0 }}
-					animate={{ height: "auto", opacity: 1 }}
+					animate={{ height: 'auto', opacity: 1 }}
 					transition={{ duration: 0.28, ease: BRAND_EASE }}
 					className="space-y-2 font-body text-sm"
 				>
-					{Object.entries(t("originOptions")).map(([key, label]) => (
+					{Object.entries(t('originOptions')).map(([key, label]) => (
 						<label key={key} className="flex items-center gap-2.5 cursor-pointer">
 							<input
 								type="checkbox"
 								className="w-4 h-4 rounded border-ink border-[2px] accent-orange"
-								defaultChecked={key === "officialDistribution" || key === "warehouseStock"}
+								defaultChecked={key === 'officialDistribution' || key === 'warehouseStock'}
 							/>
 							<span
 								className={
-									key === "officialDistribution" || key === "warehouseStock"
-										? "font-bold text-ink"
-										: ""
+									key === 'officialDistribution' || key === 'warehouseStock'
+										? 'font-bold text-ink'
+										: ''
 								}
 							>
 								{label}
@@ -361,25 +361,25 @@ export function CatalogSidebar({
 				initial={reduceMotion ? undefined : { opacity: 0 }}
 				animate={{ opacity: 1 }}
 				transition={{ duration: 0.3, ease: BRAND_EASE, delay: 0.6 }}
-				className={`space-y-3 border-t-ink border-[2px] pt-5 ${openSections.includes("price") ? "" : "hidden"}`}
+				className={`space-y-3 border-t-ink border-[2px] pt-5 ${openSections.includes('price') ? '' : 'hidden'}`}
 			>
 				<button
 					type="button"
-					onClick={() => toggleSection("price")}
+					onClick={() => toggleSection('price')}
 					className="flex items-center justify-between w-full"
 				>
 					<h3 className="font-title text-base uppercase tracking-wider font-bold text-ink">
-						{t("sections.priceRange")}
+						{t('sections.priceRange')}
 					</h3>
 					<span className="font-label text-sm font-bold text-orange">
-						{t("priceRange.min")} - {t("priceRange.max")}
+						{t('priceRange.min')} - {t('priceRange.max')}
 					</span>
 				</button>
 
-				{openSections.includes("price") && (
+				{openSections.includes('price') && (
 					<motion.div
 						initial={reduceMotion ? undefined : { height: 0, opacity: 0 }}
-						animate={{ height: "auto", opacity: 1 }}
+						animate={{ height: 'auto', opacity: 1 }}
 						transition={{ duration: 0.28, ease: BRAND_EASE }}
 						className="space-y-2"
 					>
@@ -412,13 +412,13 @@ export function CatalogSidebar({
 				transition={{ duration: 0.4, ease: BRAND_EASE, delay: 0.7 }}
 				className="p-4 rounded-xl bg-lemon border-ink border-[2px] shadow-pop-sm text-center space-y-2"
 			>
-				<span className="font-title text-base font-bold block">{t("curatedOnDemand.title")}</span>
-				<p className="font-body text-sm text-ink">{t("curatedOnDemand.body")}</p>
+				<span className="font-title text-base font-bold block">{t('curatedOnDemand.title')}</span>
+				<p className="font-body text-sm text-ink">{t('curatedOnDemand.body')}</p>
 				<button
 					type="button"
 					className="w-full py-2 px-3 rounded-full bg-ink text-white font-label text-sm font-bold uppercase hover:bg-orange transition-colors flex items-center justify-center gap-1 mx-auto"
 				>
-					{t("curatedOnDemand.cta")}
+					{t('curatedOnDemand.cta')}
 				</button>
 			</motion.div>
 		</aside>

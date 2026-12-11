@@ -1,12 +1,12 @@
 'use client';
+import { AlertCircle, ArrowLeft, CreditCard, Landmark, RotateCcw, Wallet } from 'lucide-react';
+import { cubicBezier, motion, useReducedMotion } from 'motion/react';
+import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
-import { motion, useReducedMotion } from 'motion/react';
-import { CreditCard, Landmark, Wallet, AlertCircle, RotateCcw, ArrowLeft } from 'lucide-react';
-import { useTranslations } from 'next-intl';
-import { getSceneTransition, getFeedbackTransition } from '@/lib/motion-constants';
 import { cn } from '@/lib/utils';
+import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = 'cubic-bezier(0.2, 0.8, 0.2, 1)';
+const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 const FEEDBACK_DURATION = 0.16;
 
 interface CheckoutStep3HeroProps {
@@ -16,7 +16,12 @@ interface CheckoutStep3HeroProps {
 	reservationMinutes?: number;
 }
 
-export function CheckoutStep3Hero({ locale, state = 'payment', activeStep = 3, reservationMinutes = 12 }: CheckoutStep3HeroProps) {
+export function CheckoutStep3Hero({
+	locale,
+	state = 'payment',
+	activeStep = 3,
+	reservationMinutes = 12,
+}: CheckoutStep3HeroProps) {
 	const t = useTranslations('checkout.payment');
 	const reduceMotion = useReducedMotion() ?? false;
 	const feedbackTransition = getFeedbackTransition(reduceMotion);
@@ -40,8 +45,12 @@ export function CheckoutStep3Hero({ locale, state = 'payment', activeStep = 3, r
 						<div className="flex items-center gap-2">
 							<AlertCircle aria-hidden="true" className="text-xl text-ink animate-pulse" />
 							<p className="font-body text-sm font-bold text-ink">
-								<strong className="font-black uppercase tracking-wide">¡Tranquila!</strong> Tu pedido sigue reservado en Palermo Soho por{' '}
-								<span className="bg-ink text-cream px-2 py-0.5 font-label text-sm border-2 border-ink tracking-widest" id="checkout-timer">
+								<strong className="font-black uppercase tracking-wide">¡Tranquila!</strong> Tu
+								pedido sigue reservado en Palermo Soho por{' '}
+								<span
+									className="bg-ink text-cream px-2 py-0.5 font-label text-sm border-2 border-ink tracking-widest"
+									id="checkout-timer"
+								>
 									{reservationMinutes}:00
 								</span>{' '}
 								minutos. No perdiste tus productos.
@@ -49,7 +58,9 @@ export function CheckoutStep3Hero({ locale, state = 'payment', activeStep = 3, r
 						</div>
 						<div className="flex items-center gap-2">
 							<span className="inline-block w-2.5 h-2.5 rounded-full bg-aqua border border-ink animate-pulse" />
-							<span className="font-label text-xs font-black uppercase text-ink">Unidades congeladas temporalmente</span>
+							<span className="font-label text-xs font-black uppercase text-ink">
+								Unidades congeladas temporalmente
+							</span>
 						</div>
 					</div>
 				</motion.div>
@@ -76,10 +87,16 @@ export function CheckoutStep3Hero({ locale, state = 'payment', activeStep = 3, r
 								)}
 							>
 								<div className="flex items-center gap-3">
-									<div className={cn(
-										'w-9 h-9 rounded-full border-2 border-ink flex items-center justify-center font-black',
-										step.completed ? 'bg-aqua text-ink' : step.current ? 'bg-ink text-cream' : 'bg-cream text-ink'
-									)}>
+									<div
+										className={cn(
+											'w-9 h-9 rounded-full border-2 border-ink flex items-center justify-center font-black',
+											step.completed
+												? 'bg-aqua text-ink'
+												: step.current
+													? 'bg-ink text-cream'
+													: 'bg-cream text-ink'
+										)}
+									>
 										{step.completed ? (
 											<motion.svg
 												initial={reduceMotion ? undefined : { rotate: -90, scale: 0 }}
@@ -116,7 +133,9 @@ export function CheckoutStep3Hero({ locale, state = 'payment', activeStep = 3, r
 										)}
 									</div>
 									<div>
-										<p className="font-label text-xs uppercase text-ink font-black tracking-wider">{step.number}. {step.label}</p>
+										<p className="font-label text-xs uppercase text-ink font-black tracking-wider">
+											{step.number}. {step.label}
+										</p>
 									</div>
 								</div>
 								{step.current ? (
@@ -152,7 +171,9 @@ export function CheckoutStep3Hero({ locale, state = 'payment', activeStep = 3, r
 							className="mt-8"
 						>
 							<fieldset className="border-ink bg-cream shadow-pop border-[3px] p-6">
-								<legend className="font-label text-ink mb-4 text-xs font-bold uppercase">{t('methods.legend')}</legend>
+								<legend className="font-label text-ink mb-4 text-xs font-bold uppercase">
+									{t('methods.legend')}
+								</legend>
 								<div className="grid gap-3 sm:grid-cols-3">
 									<PaymentMethodTab
 										id="card"

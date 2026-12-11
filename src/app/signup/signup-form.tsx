@@ -1,22 +1,22 @@
-"use client";
+'use client';
+import { type AuthState, signup } from '@/app/auth/actions';
+import { useActionState, useState } from 'react';
 
-import { ArrowRight } from "lucide-react";
-import Link from "next/link";
-import { useActionState, useState } from "react";
-import { type AuthState, signup } from "@/app/auth/actions";
-import { TurnstileWidget } from "@/components/auth/turnstile-widget";
-import { AuthScreenFrame } from "@/components/storefront/auth-screen-frame";
+import { ArrowRight } from 'lucide-react';
+import { AuthScreenFrame } from '@/components/storefront/auth-screen-frame';
+import Link from 'next/link';
+import { TurnstileWidget } from '@/components/auth/turnstile-widget';
 
 export function SignupForm() {
 	const [state, formAction, pending] = useActionState<AuthState, FormData>(signup, {});
 	// A-01: same fail-closed turnstile flow as login — see login-form.tsx.
-	const [token, setToken] = useState("");
+	const [token, setToken] = useState('');
 	const [widgetKey, setWidgetKey] = useState(0);
 	const [lastErrorHandled, setLastErrorHandled] = useState<string | null>(null);
 
 	if (state.error && state.error !== lastErrorHandled) {
 		setLastErrorHandled(state.error);
-		setToken("");
+		setToken('');
 		setWidgetKey((k) => k + 1);
 	}
 
@@ -94,8 +94,8 @@ export function SignupForm() {
 					<TurnstileWidget
 						key={widgetKey}
 						onVerify={setToken}
-						onExpire={() => setToken("")}
-						onError={() => setToken("")}
+						onExpire={() => setToken('')}
+						onError={() => setToken('')}
 					/>
 
 					{state.error ? (
@@ -112,13 +112,13 @@ export function SignupForm() {
 						disabled={pending || !token}
 						className="bg-ink text-cream border-ink font-label flex h-14 items-center justify-center gap-3 rounded-none border-2 text-xs font-bold tracking-wider uppercase transition-colors hover:bg-[var(--ink)]/90 focus-visible:ring-2 focus-visible:ring-[var(--focus-ring)] focus-visible:ring-offset-2 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60"
 					>
-						{pending ? "Creando…" : "Crear mi cuenta"}
+						{pending ? 'Creando…' : 'Crear mi cuenta'}
 						<ArrowRight aria-hidden="true" className="size-5" />
 					</button>
 				</form>
 
 				<p className="font-body text-ink/70 mt-8 border-t-2 pt-4 text-center text-sm">
-					¿Ya tenés cuenta?{" "}
+					¿Ya tenés cuenta?{' '}
 					<Link href="/login" className="text-ink hover:text-pink font-bold underline decoration-2">
 						Iniciá sesión
 					</Link>

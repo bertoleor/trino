@@ -1,12 +1,12 @@
-"use client";
+'use client';
+import { ArrowRight, Star } from 'lucide-react';
+import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 
-import { ArrowRight, Star } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
-import Image from "next/image";
-import { useTranslations } from "next-intl";
-import { productoDetalleCopy } from "./producto-detalle-copy";
+import Image from 'next/image';
+import { productoDetalleCopy } from './producto-detalle-copy';
+import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 
 interface Review {
 	id: string;
@@ -24,48 +24,48 @@ interface Review {
 
 const REVIEWS: Review[] = [
 	{
-		id: "cande-v",
-		author: "Cande V.",
-		location: "Colegiales",
-		timeAgo: "Hace 3 días",
+		id: 'cande-v',
+		author: 'Cande V.',
+		location: 'Colegiales',
+		timeAgo: 'Hace 3 días',
 		rating: 5,
 		title: '"Cero pegajoso, el mejor brillo que probé"',
-		body: "Llegó en moto a Colegiales en menos de 3 horas súper bien embalado con precinto intacto. Deja una textura acuosa hiper cómoda.",
-		imageUrl: "/images/reviews/cande-v.webp",
-		imageAlt: "Swatch real tono Chill en luz solar, labios brillantes naturales",
-		conditionLabel: "EN LUZ SOLAR",
-		conditionBg: "bg-ink",
+		body: 'Llegó en moto a Colegiales en menos de 3 horas súper bien embalado con precinto intacto. Deja una textura acuosa hiper cómoda.',
+		imageUrl: '/images/reviews/cande-v.webp',
+		imageAlt: 'Swatch real tono Chill en luz solar, labios brillantes naturales',
+		conditionLabel: 'EN LUZ SOLAR',
+		conditionBg: 'bg-ink',
 	},
 	{
-		id: "martina-f",
-		author: "Martina F.",
-		location: "Palermo",
-		timeAgo: "Hace 1 semana",
+		id: 'martina-f',
+		author: 'Martina F.',
+		location: 'Palermo',
+		timeAgo: 'Hace 1 semana',
 		rating: 5,
 		title: '"Fui a retirarlo a Palermo Soho y me enamoré"',
-		body: "Tenía dudas con el tono Sesame pero en el Showroom las chicas me ayudaron a compararlo en mano. El descuento por transferencia es un golazo.",
-		imageUrl: "/images/reviews/martina-f.webp",
-		imageAlt: "Clienta con tono Sesame en Showroom, selfie espejo",
-		conditionLabel: "EN SHOWROOM",
-		conditionBg: "bg-ink",
+		body: 'Tenía dudas con el tono Sesame pero en el Showroom las chicas me ayudaron a compararlo en mano. El descuento por transferencia es un golazo.',
+		imageUrl: '/images/reviews/martina-f.webp',
+		imageAlt: 'Clienta con tono Sesame en Showroom, selfie espejo',
+		conditionLabel: 'EN SHOWROOM',
+		conditionBg: 'bg-ink',
 	},
 	{
-		id: "julieta-r",
-		author: "Julieta R.",
-		location: "San Isidro",
-		timeAgo: "Hace 2 semanas",
+		id: 'julieta-r',
+		author: 'Julieta R.',
+		location: 'San Isidro',
+		timeAgo: 'Hace 2 semanas',
 		rating: 5,
 		title: '"Se nota que es 100% original de USA"',
-		body: "Había probado imitaciones y nada que ver. Este es el genuino, empaque con sello de fábrica y olor sutil delicioso a damasco.",
-		imageUrl: "/images/reviews/julieta-r.webp",
-		imageAlt: "Unboxing original con packaging trino, sticker pack, tarjeta de agradecimiento",
-		conditionLabel: "UNBOXING ORIGINAL",
-		conditionBg: "bg-ink",
+		body: 'Había probado imitaciones y nada que ver. Este es el genuino, empaque con sello de fábrica y olor sutil delicioso a damasco.',
+		imageUrl: '/images/reviews/julieta-r.webp',
+		imageAlt: 'Unboxing original con packaging trino, sticker pack, tarjeta de agradecimiento',
+		conditionLabel: 'UNBOXING ORIGINAL',
+		conditionBg: 'bg-ink',
 	},
 ];
 
 export function ProductoDetalleReviews({ locale }: { locale: string }) {
-	const t = useTranslations("productDetail");
+	const t = useTranslations('productDetail');
 	const copy = productoDetalleCopy(locale).reviews;
 	const reduceMotion = useReducedMotion() ?? false;
 
@@ -80,16 +80,16 @@ export function ProductoDetalleReviews({ locale }: { locale: string }) {
 					<div>
 						<div className="flex items-center gap-2 mb-1">
 							<span className="font-label text-[10px] font-bold uppercase px-2.5 py-0.5 bg-pink border-ink border-[1.5px]">
-								{t("reviews.eyebrow")}
+								{t('reviews.eyebrow')}
 							</span>
 							<span className="font-label text-xs font-bold text-cobalt">
-								{t("reviews.hashtag")}
+								{t('reviews.hashtag')}
 							</span>
 						</div>
 						<h3 className="font-display text-3xl md:text-4xl leading-tight font-bold text-ink">
-							{t("reviews.title")}
+							{t('reviews.title')}
 						</h3>
-						<p className="font-body mt-2 max-w-2xl text-ink/80">{t("reviews.body")}</p>
+						<p className="font-body mt-2 max-w-2xl text-ink/80">{t('reviews.body')}</p>
 					</div>
 					<motion.button
 						type="button"
@@ -98,7 +98,7 @@ export function ProductoDetalleReviews({ locale }: { locale: string }) {
 						transition={{ duration: 0.16, ease: BRAND_EASE }}
 						className="h-12 px-6 bg-lemon border-ink border-[2.5px] shadow-pop font-label text-lg font-bold uppercase hover:bg-ink hover:text-cream transition-all shrink-0"
 					>
-						{t("reviews.writeReview")}
+						{t('reviews.writeReview')}
 					</motion.button>
 				</div>
 
@@ -125,7 +125,7 @@ export function ProductoDetalleReviews({ locale }: { locale: string }) {
 									{review.conditionLabel}
 								</div>
 								<div className="absolute bottom-2 right-2 bg-aqua px-2 py-0.5 border-ink border-[1.5px] font-label text-[10px] font-black">
-									{t("reviews.verified")}
+									{t('reviews.verified')}
 								</div>
 							</div>
 
@@ -139,7 +139,7 @@ export function ProductoDetalleReviews({ locale }: { locale: string }) {
 										{Array.from({ length: 5 }).map((_, i) => (
 											<span
 												key={i}
-												className="material-symbols-outlined text-[16px]"
+												className=" text-[16px]"
 												style={{ fontVariationSettings: "'FILL' 1" }}
 											>
 												star

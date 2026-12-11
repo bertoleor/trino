@@ -1,16 +1,16 @@
-"use client";
+'use client';
+import { ChevronDown, CreditCard, Heart, MessageCircle, Shield, Truck, Zap } from 'lucide-react';
+import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 
-import { ChevronDown, CreditCard, Heart, MessageCircle, Shield, Truck, Zap } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
-import { useTranslations } from "next-intl";
-import { useState } from "react";
-import { PriceBlock } from "@/components/storefront/price-block";
-import { ShadeSwatch } from "@/components/storefront/shade-swatch";
-import type { StorefrontProductDetail } from "@/components/storefront/storefront-product";
-import { formatPriceARS } from "@/lib/money/format-price-ars";
-import { productoDetalleCopy } from "./producto-detalle-copy";
+import { PriceBlock } from '@/components/storefront/price-block';
+import { ShadeSwatch } from '@/components/storefront/shade-swatch';
+import type { StorefrontProductDetail } from '@/components/storefront/storefront-product';
+import { formatPriceARS } from '@/lib/money/format-price-ars';
+import { productoDetalleCopy } from './producto-detalle-copy';
+import { useState } from 'react';
+import { useTranslations } from 'next-intl';
 
-const BRAND_EASE = "cubic-bezier(0.2, 0.8, 0.2, 1)";
+const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 const FEEDBACK_DURATION = 0.16;
 
 function getFeedbackTransition(reduceMotion: boolean) {
@@ -22,38 +22,38 @@ interface ShadeOption {
 	name: string;
 	description: string;
 	color: string;
-	stockStatus: "immediate" | "low";
+	stockStatus: 'immediate' | 'low';
 	stockCount?: number;
 }
 
 const SHADE_OPTIONS: ShadeOption[] = [
 	{
-		id: "chill",
-		name: "Chill (Translucent Jelly)",
-		description: "Transparente puro glossy con brillo mojado.",
-		color: "from-white/90 via-sky-100 to-cream",
-		stockStatus: "immediate",
+		id: 'chill',
+		name: 'Chill (Translucent Jelly)',
+		description: 'Transparente puro glossy con brillo mojado.',
+		color: 'from-white/90 via-sky-100 to-cream',
+		stockStatus: 'immediate',
 	},
 	{
-		id: "pistachio",
-		name: "Pistachio (Semi-Sheer Nude)",
-		description: "Nude semitranslúcido con fondo durazno cálido.",
-		color: "#E2A687",
-		stockStatus: "immediate",
+		id: 'pistachio',
+		name: 'Pistachio (Semi-Sheer Nude)',
+		description: 'Nude semitranslúcido con fondo durazno cálido.',
+		color: 'var(--lemon)',
+		stockStatus: 'immediate',
 	},
 	{
-		id: "sesame",
-		name: "Sesame (Soft Mauve Jelly)",
-		description: "Malva lechoso translúcido ideal tonos medios.",
-		color: "#C47D8A",
-		stockStatus: "immediate",
+		id: 'sesame',
+		name: 'Sesame (Soft Mauve Jelly)',
+		description: 'Malva lechoso translúcido ideal tonos medios.',
+		color: 'var(--pink)',
+		stockStatus: 'immediate',
 	},
 	{
-		id: "coconut",
-		name: "Coconut (Semi-Sheer Berry)",
-		description: "Tono mora jugosa translúcida efecto mordido.",
-		color: "#963E51",
-		stockStatus: "low",
+		id: 'coconut',
+		name: 'Coconut (Semi-Sheer Berry)',
+		description: 'Tono mora jugosa translúcida efecto mordido.',
+		color: 'var(--pink)',
+		stockStatus: 'low',
 		stockCount: 3,
 	},
 ];
@@ -67,10 +67,10 @@ export function ProductoDetallePurchase({
 	product: StorefrontProductDetail;
 	priceCents: number;
 }) {
-	const t = useTranslations("productDetail");
+	const t = useTranslations('productDetail');
 	const copy = productoDetalleCopy(locale);
 	const reduceMotion = useReducedMotion() ?? false;
-	const [selectedShade, setSelectedShade] = useState(SHADE_OPTIONS[0]);
+	const [selectedShade, setSelectedShade] = useState(SHADE_OPTIONS[0]!);
 	const [quantity, setQuantity] = useState(1);
 	const [openAccordions, setOpenAccordions] = useState<string[]>([]);
 
@@ -86,7 +86,7 @@ export function ProductoDetallePurchase({
 
 	const toggleAccordion = (key: string) => {
 		setOpenAccordions((prev) =>
-			prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key],
+			prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]
 		);
 	};
 
@@ -98,10 +98,10 @@ export function ProductoDetallePurchase({
 			<div className="flex flex-wrap items-center gap-3">
 				<span className="inline-flex items-center gap-2 px-3 py-1 bg-lemon border-ink border-[2px] shadow-pop-sm font-label text-sm font-bold uppercase text-ink">
 					<Shield aria-hidden="true" className="h-4 w-4 text-ink" />
-					{t("pills.brandCurated", { brand: product.brand ?? "TOWER 28 BEAUTY" })}
+					{t('pills.brandCurated', { brand: product.brand ?? 'TOWER 28 BEAUTY' })}
 				</span>
 				<span className="inline-flex items-center px-2.5 py-1 bg-cream border-ink border-[2px] font-label text-sm font-extrabold uppercase text-orange">
-					{t("pills.hotDrop", { number: product.hot_drop_number ?? "42" })}
+					{t('pills.hotDrop', { number: product.hot_drop_number ?? '42' })}
 				</span>
 			</div>
 
@@ -111,20 +111,16 @@ export function ProductoDetallePurchase({
 					{product.name}
 				</h1>
 				<p className="font-body text-base text-ink/85 font-medium max-w-xl">
-					{product.description ?? t("purchase.shadeMissing")}
+					{product.description ?? t('purchase.shadeMissing')}
 				</p>
 			</div>
 
 			{/* Rating & Verified Badge */}
 			<div className="flex flex-wrap items-center gap-3 py-2 border-y-ink border-[2px]">
 				<div className="flex items-center gap-1.5 bg-cream px-3 py-1 border-ink border-[2px]">
-					<div className="flex text-orange" aria-label={t("title.ratingAria", { rating: "4.9" })}>
+					<div className="flex text-orange" aria-label={t('title.ratingAria', { rating: '4.9' })}>
 						{[1, 2, 3, 4, 5].map((n) => (
-							<span
-								key={n}
-								className="material-symbols-outlined text-[18px]"
-								style={{ fontVariationSettings: "'FILL' 1" }}
-							>
+							<span key={n} className=" text-[18px]" style={{ fontVariationSettings: "'FILL' 1" }}>
 								star
 							</span>
 						))}
@@ -132,10 +128,10 @@ export function ProductoDetallePurchase({
 					<span className="font-label text-base text-ink ml-1">4.9</span>
 				</div>
 				<span className="font-body text-sm text-ink font-semibold underline decoration-[2px] decoration-pink">
-					{t("title.reviewsCount", { count: product.reviews_count ?? "342" })}
+					{t('title.reviewsCount', { count: product.reviews_count ?? '342' })}
 				</span>
 				<span className="font-label text-xs text-aqua font-extrabold ml-auto">
-					{t("pills.verified")}
+					{t('pills.verified')}
 				</span>
 			</div>
 
@@ -153,7 +149,7 @@ export function ProductoDetallePurchase({
 					)}
 					{discountPercent > 0 && (
 						<span className="bg-pink text-ink px-3 py-1 border-ink border-[2px] font-label text-sm font-bold uppercase shadow-pop-sm">
-							{t("price.discountBadge", { percent: discountPercent })}
+							{t('price.discountBadge', { percent: discountPercent })}
 						</span>
 					)}
 				</div>
@@ -169,10 +165,10 @@ export function ProductoDetallePurchase({
 						<CreditCard aria-hidden="true" className="h-5 w-5 text-ink" />
 						<div className="leading-tight">
 							<span className="font-label text-sm font-bold uppercase text-ink block">
-								{t("price.installments.label", { count: installmentCount })}
+								{t('price.installments.label', { count: installmentCount })}
 							</span>
 							<span className="font-body text-xs text-ink font-bold">
-								{t("price.installments.amount", {
+								{t('price.installments.amount', {
 									amount: formatPriceARS(installmentAmount, locale),
 								})}
 							</span>
@@ -188,10 +184,10 @@ export function ProductoDetallePurchase({
 						<Zap aria-hidden="true" className="h-5 w-5 text-ink" />
 						<div className="leading-tight">
 							<span className="font-label text-sm font-bold uppercase text-ink block">
-								{t("price.transferDiscount.label", { percent: transferDiscountPercent })}
+								{t('price.transferDiscount.label', { percent: transferDiscountPercent })}
 							</span>
 							<span className="font-body text-xs text-ink font-bold">
-								{t("price.transferDiscount.total", {
+								{t('price.transferDiscount.total', {
 									amount: formatPriceARS(transferTotal, locale),
 								})}
 							</span>
@@ -204,20 +200,20 @@ export function ProductoDetallePurchase({
 			<div className="bg-cream border-ink border-[3px] shadow-pop p-5 space-y-3">
 				<div className="flex items-center justify-between">
 					<span className="font-label text-lg font-bold uppercase text-ink">
-						{t("shades.label")}{" "}
+						{t('shades.label')}{' '}
 						<span className="font-extrabold text-cobalt">{selectedShade.name}</span>
 					</span>
 					<span className="font-label text-xs px-2 py-0.5 bg-aqua border-ink border-[1.5px] text-ink">
-						{selectedShade.stockStatus === "immediate"
-							? t("shades.stockImmediate")
-							: t("shades.stockLow", { count: selectedShade.stockCount ?? "3" })}
+						{selectedShade.stockStatus === 'immediate'
+							? t('shades.stockImmediate')
+							: t('shades.stockLow', { count: selectedShade.stockCount ?? '3' })}
 					</span>
 				</div>
 
 				<div
 					className="grid grid-cols-2 sm:grid-cols-4 gap-2"
 					role="radiogroup"
-					aria-label={t("shades.label")}
+					aria-label={t('shades.label')}
 				>
 					{SHADE_OPTIONS.map((shade) => (
 						<motion.button
@@ -232,34 +228,31 @@ export function ProductoDetallePurchase({
 							transition={feedbackTransition}
 							className={`shade-btn relative bg-cream border-ink border-[3px] shadow-pop-sm p-2 text-left flex flex-col items-center gap-1.5 transition-all ${
 								selectedShade.id === shade.id
-									? "ring-2 ring-cobalt opacity-100"
-									: "opacity-85 hover:opacity-100"
+									? 'ring-2 ring-cobalt opacity-100'
+									: 'opacity-85 hover:opacity-100'
 							}`}
 						>
 							<div
 								className="w-10 h-10 rounded-full border-ink border-[2.5px] shadow-inner flex items-center justify-center"
 								style={{
-									background: shade.color.startsWith("#")
+									background: shade.color.startsWith('#')
 										? shade.color
 										: `linear-gradient(to bottom right, ${shade.color})`,
 								}}
 							>
-								{shade.id === "chill" && (
-									<span
-										className="material-symbols-outlined text-cobalt text-[18px]"
-										aria-hidden="true"
-									>
+								{shade.id === 'chill' && (
+									<span className=" text-cobalt text-[18px]" aria-hidden="true">
 										water_drop
 									</span>
 								)}
 							</div>
 							<span className="font-label text-sm font-bold uppercase text-ink">
-								{shade.name.split(" ")[0]}
+								{shade.name.split(' ')[0]}
 							</span>
 							<span className="font-body text-[11px] leading-none font-extrabold text-aqua">
-								{shade.stockStatus === "immediate"
-									? t("shades.stockImmediate")
-									: t("shades.stockLow", { count: shade.stockCount ?? "3" })}
+								{shade.stockStatus === 'immediate'
+									? t('shades.stockImmediate')
+									: t('shades.stockLow', { count: shade.stockCount ?? '3' })}
 							</span>
 						</motion.button>
 					))}
@@ -276,7 +269,7 @@ export function ProductoDetallePurchase({
 				<div className="h-14 bg-cream border-ink border-[3px] shadow-pop flex items-center justify-between px-2 w-full sm:w-36 shrink-0">
 					<motion.button
 						type="button"
-						aria-label={t("quantity.decrease")}
+						aria-label={t('quantity.decrease')}
 						onClick={() => setQuantity((q) => Math.max(1, q - 1))}
 						whileTap={reduceMotion ? undefined : { scale: 0.9 }}
 						transition={feedbackTransition}
@@ -287,7 +280,7 @@ export function ProductoDetallePurchase({
 					<span className="font-label text-lg font-black text-ink w-8 text-center">{quantity}</span>
 					<motion.button
 						type="button"
-						aria-label={t("quantity.increase")}
+						aria-label={t('quantity.increase')}
 						onClick={() => setQuantity((q) => q + 1)}
 						whileTap={reduceMotion ? undefined : { scale: 0.9 }}
 						transition={feedbackTransition}
@@ -305,8 +298,8 @@ export function ProductoDetallePurchase({
 					transition={feedbackTransition}
 					className="flex-1 h-14 bg-ink text-cream border-ink border-[3px] shadow-[5px_5px_0px_#FF75AE] hover:shadow-[7px_7px_0px_#FF75AE] hover:-translate-x-[2px] hover:-translate-y-[2px] active:translate-x-0 active:translate-y-0 active:shadow-[2px_2px_0px_#FF75AE] transition-all flex items-center justify-center gap-3 px-6 font-label text-lg font-bold uppercase"
 				>
-					<span>{t("cta.addToBag", { price: formatPriceARS(salePriceCents / 100, locale) })}</span>
-					<span className="material-symbols-outlined text-[22px]" aria-hidden="true">
+					<span>{t('cta.addToBag', { price: formatPriceARS(salePriceCents / 100, locale) })}</span>
+					<span className=" text-[22px]" aria-hidden="true">
 						arrow_forward
 					</span>
 				</motion.button>
@@ -322,7 +315,7 @@ export function ProductoDetallePurchase({
 					className="h-11 bg-cream border-ink border-[2px] shadow-pop-sm font-label text-lg font-bold uppercase text-ink hover:bg-pink transition-all flex items-center justify-center gap-2"
 				>
 					<Heart aria-hidden="true" className="h-5 w-5" />
-					{t("cta.wishlist")}
+					{t('cta.wishlist')}
 				</motion.button>
 
 				<motion.button
@@ -333,7 +326,7 @@ export function ProductoDetallePurchase({
 					className="h-11 bg-cream border-ink border-[2px] shadow-pop-sm font-label text-lg font-bold uppercase text-ink hover:bg-aqua transition-all flex items-center justify-center gap-2"
 				>
 					<MessageCircle aria-hidden="true" className="h-5 w-5" />
-					{t("cta.whatsapp")}
+					{t('cta.whatsapp')}
 				</motion.button>
 			</div>
 
@@ -342,59 +335,59 @@ export function ProductoDetallePurchase({
 				<div className="flex items-center gap-2 text-ink">
 					<Shield aria-hidden="true" className="h-6 w-6 text-aqua" />
 					<h4 className="font-label text-lg font-bold uppercase tracking-tight">
-						{t("biosecurity.title")}
+						{t('biosecurity.title')}
 					</h4>
 				</div>
-				<p className="font-body text-sm text-ink/90 leading-relaxed">{t("biosecurity.body")}</p>
+				<p className="font-body text-sm text-ink/90 leading-relaxed">{t('biosecurity.body')}</p>
 			</div>
 
 			{/* Accordions */}
 			<div className="space-y-2 border-t-ink border-[3px] pt-5">
 				{[
 					{
-						key: "whatIs",
-						title: t("accordions.whatIs.title"),
+						key: 'whatIs',
+						title: t('accordions.whatIs.title'),
 						content: (
 							<>
-								<p>{t("accordions.whatIs.body1", { productName: product.name })}</p>
-								<p>{t("accordions.whatIs.body2")}</p>
+								<p>{t('accordions.whatIs.body1', { productName: product.name })}</p>
+								<p>{t('accordions.whatIs.body2')}</p>
 							</>
 						),
 					},
 					{
-						key: "usage",
-						title: t("accordions.usage.title"),
+						key: 'usage',
+						title: t('accordions.usage.title'),
 						content: (
 							<>
 								<p>
-									<strong>{t("accordions.usage.tip1Title")}</strong>{" "}
-									{t("accordions.usage.tip1Body")}
+									<strong>{t('accordions.usage.tip1Title')}</strong>{' '}
+									{t('accordions.usage.tip1Body')}
 								</p>
 								<p>
-									<strong>{t("accordions.usage.tip2Title")}</strong>{" "}
-									{t("accordions.usage.tip2Body")}
+									<strong>{t('accordions.usage.tip2Title')}</strong>{' '}
+									{t('accordions.usage.tip2Body')}
 								</p>
 							</>
 						),
 					},
 					{
-						key: "ingredients",
-						title: t("accordions.ingredients.title"),
+						key: 'ingredients',
+						title: t('accordions.ingredients.title'),
 						content: (
 							<>
-								<p>{t("accordions.ingredients.body1")}</p>
-								<p>{t("accordions.ingredients.body2")}</p>
+								<p>{t('accordions.ingredients.body1')}</p>
+								<p>{t('accordions.ingredients.body2')}</p>
 							</>
 						),
 					},
 					{
-						key: "shipping",
-						title: t("accordions.shipping.title"),
+						key: 'shipping',
+						title: t('accordions.shipping.title'),
 						content: (
 							<>
-								<p>{t("accordions.shipping.item1")}</p>
-								<p>{t("accordions.shipping.item2")}</p>
-								<p>{t("accordions.shipping.item3")}</p>
+								<p>{t('accordions.shipping.item1')}</p>
+								<p>{t('accordions.shipping.item2')}</p>
+								<p>{t('accordions.shipping.item3')}</p>
 							</>
 						),
 					},
@@ -403,7 +396,7 @@ export function ProductoDetallePurchase({
 						key={acc.key}
 						initial={reduceMotion ? undefined : { height: 0, opacity: 0 }}
 						animate={{
-							height: openAccordions.includes(acc.key) ? "auto" : 0,
+							height: openAccordions.includes(acc.key) ? 'auto' : 0,
 							opacity: openAccordions.includes(acc.key) ? 1 : 0,
 						}}
 						transition={reduceMotion ? { duration: 0.01 } : { duration: 0.28, ease: BRAND_EASE }}
@@ -417,7 +410,7 @@ export function ProductoDetallePurchase({
 							<span>{acc.title}</span>
 							<ChevronDown
 								aria-hidden="true"
-								className={`material-symbols-outlined transition-transform ${openAccordions.includes(acc.key) ? "rotate-180" : ""}`}
+								className={` transition-transform ${openAccordions.includes(acc.key) ? 'rotate-180' : ''}`}
 								style={{ fontVariationSettings: "'FILL' 1" }}
 							>
 								expand_more

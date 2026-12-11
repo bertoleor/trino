@@ -1,6 +1,6 @@
-/* eslint-disable sort-imports */
-import { UserRound } from "lucide-react";
-import Link from "next/link";
+/* eslint-disable sort-imports -- reason ticket: style/import-order */
+import { UserRound } from 'lucide-react';
+import Link from 'next/link';
 
 export default function PerfilPage() {
 	return (
