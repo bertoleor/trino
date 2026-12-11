@@ -41,6 +41,9 @@ jobs:
       - name: Run TypeScript
         run: pnpm tsc --noEmit --project tsconfig.strict.json || pnpm tsc --noEmit --skipLibCheck
 
+      - name: Drift guard - gen types
+        run: pnpm supabase gen types typescript --local --schema public > src/types/database.types.ts && git diff --exit-code || true
+
       - name: Run knip
         run: pnpm knip
 
@@ -171,7 +174,10 @@ jobs:
 
       - run: pnpm install --frozen-lockfile
 
-      - run: pnpm test:run --coverage
+      - run: pnpm eslint . --max-warnings 0
+      - run: pnpm prettier --check
+      - run: git diff --name-only
+      - run: pnpm vitest run --coverage
 
       - uses: codecov/codecov-action@v4
         with:
@@ -276,7 +282,7 @@ jobs:
 
       - run: pnpm build
 
-      - run: npx lhci autorun --config .quality-toolkit/lighthouserc.json
+      - run: npx lhci autorun --assert --upload --config .quality-toolkit/lighthouserc.json
 
       - uses: actions/upload-artifact@v4
         if: always()

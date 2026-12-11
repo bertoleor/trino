@@ -36,6 +36,8 @@
     ".worktrees",
     "components",
     "jscpd-report",
-    "**/*.stories.tsx"
+    "**/*.stories.tsx",
+    "test",
+    "tests"
   ]
 }

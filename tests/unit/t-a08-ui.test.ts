@@ -27,9 +27,11 @@ describe('T-A08 ui Bauhaus 44px pill', () => {
   });
 
   it('ui components export and are accessible', async () => {
-    const { Button } = await import('@/components/ui/button');
+    const buttonMod = await import('@/components/ui/button');
+    const Button = buttonMod.Button || buttonMod.default;
     expect(typeof Button).toBe('function');
-    const { Badge } = await import('@/components/ui/badge');
+    const badgeMod = await import('@/components/ui/badge');
+    const Badge = badgeMod.Badge || badgeMod.default;
     expect(typeof Badge).toBe('function');
   });
 });

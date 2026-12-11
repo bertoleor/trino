@@ -1,5 +1,6 @@
-import React from 'react';
 import type { Decorator } from '@storybook/react';
+import React from 'react';
+
 
 const LOCALES = {
   'es-AR': { label: 'Español (AR)', dir: 'ltr', lang: 'es-AR' },

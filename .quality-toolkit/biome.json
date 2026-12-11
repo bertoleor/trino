@@ -1,5 +1,6 @@
 {
-  "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
+  "root": false,
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
   "vcs": {
     "enabled": true,
     "clientKind": "git",
@@ -7,18 +8,19 @@
   },
   "files": {
     "ignoreUnknown": false,
-    "ignore": [
-      "node_modules/**",
-      "dist/**",
-      "build/**",
-      ".next/**",
-      ".vercel/**",
-      "coverage/**",
-      "*.min.js",
-      "*.min.css",
-      "*.map",
-      ".turbo/**",
-      ".cache/**"
+    "includes": [
+      "**",
+      "!**/node_modules/**",
+      "!**/dist/**",
+      "!**/build/**",
+      "!**/.next/**",
+      "!**/.vercel/**",
+      "!**/coverage/**",
+      "!**/*.min.js",
+      "!**/*.min.css",
+      "!**/*.map",
+      "!**/.turbo/**",
+      "!**/.cache/**"
     ]
   },
   "formatter": {
@@ -32,7 +34,7 @@
   "linter": {
     "enabled": true,
     "rules": {
-      "recommended": true,
+      "preset": "recommended",
       "correctness": {
         "noUnusedVariables": "error",
         "noUnusedImports": "error",
@@ -45,17 +47,15 @@
         "noUndeclaredVariables": "error",
         "noGlobalObjectCalls": "error",
         "noInvalidBuiltinInstantiation": "error",
-        "noNewSymbol": "error",
         "noPrecisionLoss": "error",
-        "noSelfCompare": "error",
         "noUnreachable": "error",
         "noUnsafeFinally": "error",
         "noUnusedPrivateClassMembers": "error",
-        "noUnusedRestParameters": "error"
+        "noUnusedRestParameters": "error",
+        "noUnsafeOptionalChaining": "error"
       },
       "style": {
         "noNegationElse": "error",
-        "noVar": "error",
         "useConst": "error",
         "useBlockStatements": "error",
         "useDefaultParameterLast": "error",
@@ -73,10 +73,10 @@
       },
       "complexity": {
         "noExcessiveCognitiveComplexity": "error",
-        "noMultipleSpacesInRegularExpressionLiterals": "error",
         "noUselessCatch": "error",
         "noUselessTypeConstraint": "error",
-        "noWithStatement": "error"
+        "noWithStatement": "error",
+        "noAdjacentSpacesInRegex": "error"
       },
       "suspicious": {
         "noAsyncPromiseExecutor": "error",
@@ -94,8 +94,8 @@
         "noShadowRestrictedNames": "error",
         "noThenProperty": "error",
         "noUnsafeNegation": "error",
-        "noUnsafeOptionalChaining": "error",
-        "noUnsafeFinally": "error"
+        "noSelfCompare": "error",
+        "noVar": "error"
       },
       "performance": {
         "noDelete": "warn",
