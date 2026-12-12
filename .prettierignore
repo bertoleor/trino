@@ -50,3 +50,5 @@ src/**
 test/**
 tests/**
 scripts/**
+.strix.yml
+.trufflehog.yml
