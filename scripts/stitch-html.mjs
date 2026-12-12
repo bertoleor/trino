@@ -67,6 +67,22 @@ export function styleSignals(html) {
 		legacy: LEGACY_SIGNAL.test(html),
 		neoPop: NEOPOP_SIGNAL.test(html),
 		blur: /backdrop-blur|filter:\s*blur/i.test(html),
-		tailwindCdn: html.includes('https://cdn.tailwindcss.com/'),
+		tailwindCdn: hasHost(html, 'cdn.tailwindcss.com'),
 	};
+}
+
+/**
+ * Detects whether the document references any URL on the exact host,
+ * using URL parsing (CodeQL: substring checks on URLs are incomplete
+ * sanitization).
+ */
+export function hasHost(html, host) {
+	for (const match of html.matchAll(/https:\/\/[^\s"'<>]+/gi)) {
+		try {
+			if (new URL(match[0]).hostname === host) return true;
+		} catch {
+			// skip malformed URLs found in markup
+		}
+	}
+	return false;
 }
