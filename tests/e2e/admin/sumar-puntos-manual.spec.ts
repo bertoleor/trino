@@ -2,8 +2,11 @@ import { expect, test } from '@playwright/test';
 
 const MODAL_URL = '/es-AR/admin/modal-sumar-puntos-manual-camila-navarro-desktop';
 const ADMIN_URL = '/es-AR/admin';
-// El proxy RBAC redirige a /login (ruta canónica, sin locale) conservando el destino.
+// El proxy RBAC redirige las rutas admin a /staff/login (staff login, sin locale)
+// conservando el destino sin su prefijo de locale.
 const LOGIN_URL = '/login';
+const ADMIN_PATH = (p: string) => p.replace(/^\/es-AR/, '');
+const STAFF_LOGIN_URL = (p: string) => `/staff/login?redirect=${encodeURIComponent(ADMIN_PATH(p))}`;
 
 // El rate limiter de auth (5 req/15m por IP) es acumulativo entre tests del mismo
 // host: una IP única por invocación de test (incluye retries) aísla cada cubo.
@@ -17,8 +20,8 @@ test.describe('admin modal "Sumar Puntos Manual" — protección de ruta (RBAC)'
 		const response = await page.goto(MODAL_URL);
 		expect(response?.status()).toBe(200);
 
-		// El AdminLayout redirige a /login cuando no hay usuario autenticado con rol admin
-		await expect(page).toHaveURL(`/login?redirect=${encodeURIComponent(MODAL_URL)}`);
+		// El proxy redirige a /staff/login cuando no hay usuario autenticado con rol admin
+		await expect(page).toHaveURL(STAFF_LOGIN_URL(MODAL_URL));
 		await expect(page.locator('input[id="login-email"]')).toBeVisible();
 		await expect(page.locator('input[id="login-password"]')).toBeVisible();
 	});
@@ -26,7 +29,7 @@ test.describe('admin modal "Sumar Puntos Manual" — protección de ruta (RBAC)'
 	test('sin sesión de admin, acceder al panel redirige a login', async ({ page }) => {
 		const response = await page.goto(ADMIN_URL);
 		expect(response?.status()).toBe(200);
-		await expect(page).toHaveURL(`/login?redirect=${encodeURIComponent(ADMIN_URL)}`);
+		await expect(page).toHaveURL(STAFF_LOGIN_URL(ADMIN_URL));
 	});
 
 	test('el login requiere verificación de captcha (turnstile), no se puede saltar', async ({
