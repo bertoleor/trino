@@ -43,7 +43,7 @@ export const _createOrder = http.post('http://localhost:3000/api/orders', async 
  * POST /api/orders/confirm - Confirm order (POST /purchase/confirm)
  * Critical security test: "user cannot skip checkout steps to auto-confirm"
  */
-export const _confirmOrder = http.post(
+export const confirmOrder = http.post(
 	'http://localhost:3000/api/orders/confirm',
 	async ({ request }) => {
 		const body = await request.json();
@@ -88,7 +88,7 @@ export const _getOrder = http.get('http://localhost:3000/api/orders/:id', ({ par
  * PATCH /api/orders/:id - Update order status
  * Critical RLS test: buyer cannot modify, seller can modify
  */
-export const _updateOrderStatus = http.patch(
+export const updateOrderStatus = http.patch(
 	'http://localhost:3000/api/orders/:id',
 	async ({ request, params }) => {
 		const { id } = params;
@@ -117,7 +117,7 @@ export const _updateOrderStatus = http.patch(
  * POST /api/webhooks/stripe - Stripe webhook endpoint
  * Critical for webhook security and idempotency testing
  */
-export const _stripeWebhook = http.post(
+export const stripeWebhook = http.post(
 	'http://localhost:3000/api/webhooks/stripe',
 	async ({ request }) => {
 		const body = await request.json();

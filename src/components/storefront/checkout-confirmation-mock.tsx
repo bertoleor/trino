@@ -32,7 +32,7 @@ export function CheckoutConfirmationMockData(locale: string): CheckoutConfirmati
 
 	// Use translation keys for mock data to avoid hardcoded identifiers
 	const formatDate = (date: Date, locale: string) => {
-		return date.toLocaleDateString(locale.replace('-', '-'), {
+		return date.toLocaleDateString(locale, {
 			day: '2-digit',
 			month: 'long',
 			year: 'numeric',

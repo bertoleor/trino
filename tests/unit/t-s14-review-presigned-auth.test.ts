@@ -28,7 +28,7 @@ describe('S-14 getPresignedReviewImageUrl auth/ownership/sanitización (CWE-639/
 		const fn = c.slice(c.indexOf('getPresignedReviewImageUrl'));
 		expect(fn).toMatch(/randomUUID/);
 		expect(fn).toMatch(/reviews\/\$\{user\.id\}/);
-		expect(fn).not.toMatch(/storage\.example\.com/);
+		expect(fn).not.toContain('storage.example.com');
 		// CWE-22: el nombre de archivo del cliente no viaja al storage path
 		expect(fn).not.toMatch(/reviews\/\$\{filename\}/);
 	});

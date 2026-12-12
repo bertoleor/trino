@@ -3,12 +3,12 @@ import { LEGACY_SIGNAL, NEOPOP_SIGNAL } from './stitch-rules.mjs';
 export function decodeEntities(value) {
 	return value
 		.replace(/&nbsp;/gi, ' ')
-		.replace(/&amp;/gi, '&')
 		.replace(/&lt;/gi, '<')
 		.replace(/&gt;/gi, '>')
 		.replace(/&quot;/gi, '"')
 		.replace(/&#0?39;/gi, "'")
-		.replace(/&#x27;/gi, "'");
+		.replace(/&#x27;/gi, "'")
+		.replace(/&amp;/gi, '&');
 }
 
 export function visibleText(html) {
@@ -47,7 +47,7 @@ export function collectImages(html) {
 			src,
 			alt: decodeEntities(tag[0].match(/\balt="([^"]*)"/i)?.[1] ?? ''),
 			external: /^https?:\/\//i.test(src),
-			googleusercontent: /googleusercontent\.com/i.test(src),
+			googleusercontent: /^https?:\/\/[\w.-]*googleusercontent\.com(\/|$)/i.test(src),
 		});
 	}
 	return images;
@@ -67,6 +67,6 @@ export function styleSignals(html) {
 		legacy: LEGACY_SIGNAL.test(html),
 		neoPop: NEOPOP_SIGNAL.test(html),
 		blur: /backdrop-blur|filter:\s*blur/i.test(html),
-		tailwindCdn: /cdn\.tailwindcss\.com/i.test(html),
+		tailwindCdn: /https?:\/\/cdn\.tailwindcss\.com\//i.test(html),
 	};
 }

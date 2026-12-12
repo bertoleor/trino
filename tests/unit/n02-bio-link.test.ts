@@ -24,10 +24,10 @@ describe('N-02 bio link mobile + desktop', () => {
 	it('uses only the verified links supplied by the owner', () => {
 		const page = read('src/app/[locale]/bio/page.tsx');
 		expect(page).toMatch(/https:\/\/wa\.link\/lf1o1e/);
-		expect(page).toMatch(/https:\/\/chat\.whatsapp\.com\/B73GiMAFrdwEbSU7vhwfqS/);
-		expect(page).toMatch(/https:\/\/www\.instagram\.com\/trinopunto\//);
-		expect(page).toMatch(/https:\/\/www\.tiktok\.com\/@puntotrino/);
-		expect(page).toMatch(/https:\/\/www\.facebook\.com\/trinopunto/);
+		expect(page).toContain('https://chat.whatsapp.com/B73GiMAFrdwEbSU7vhwfqS');
+		expect(page).toContain('https://www.instagram.com/trinopunto/');
+		expect(page).toContain('https://www.tiktok.com/@puntotrino');
+		expect(page).toContain('https://www.facebook.com/trinopunto');
 		expect(page).not.toMatch(
 			/wa\.me\/|chat\.whatsapp\.com(?!\/B73GiMAFrdwEbSU7vhwfqS)|aida-public/i
 		);
