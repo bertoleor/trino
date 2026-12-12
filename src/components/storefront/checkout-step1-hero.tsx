@@ -1,9 +1,10 @@
-'use client';
-import {  Heart, Search } from 'lucide-react';
+'use client';import {  Heart, Search } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
+import Link from 'next/link';
 import { useTranslations } from 'next-intl';
+
 
 const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 
@@ -69,26 +70,26 @@ export function CheckoutStep1Hero({ locale: _locale }: { locale: string }) {
 			<header className="h-20 border-b-ink border-[3px] bg-cream sticky top-0 z-30">
 				<div className="w-full max-w-7xl mx-auto px-4 lg:px-12 h-full flex items-center justify-between gap-6">
 					<div className="flex items-center gap-8">
-						<a
+						<Link
 							className="text-3xl md:text-4xl font-display font-black tracking-tight text-ink flex items-baseline hover:opacity-90 transition-opacity"
 							href="/"
 						>
 							trino<span className="text-pink text-4xl font-black">.</span>
-						</a>
+						</Link>
 						<nav className="hidden xl:flex items-center gap-3 font-label">
-							<a
+							<Link
 								className="font-bold text-xs uppercase px-3 py-1.5 border-2 border-transparent hover:border-ink hover:bg-lemon text-ink transition-all rounded-none"
 								href="/tienda"
 							>
 								Catálogo
-							</a>
-							<a
+							</Link>
+							<Link
 								className="font-bold text-xs uppercase px-3 py-1.5 border-2 border-transparent hover:border-ink hover:bg-lemon text-ink transition-all rounded-none"
 								href="/marcas"
 							>
 								Marcas
-							</a>
-							<a
+							</Link>
+							<Link
 								className="font-bold text-xs uppercase px-3 py-1.5 border-2 border-transparent hover:border-ink hover:bg-lemon text-ink transition-all rounded-none flex items-center gap-1"
 								href="/drops"
 							>
@@ -96,13 +97,13 @@ export function CheckoutStep1Hero({ locale: _locale }: { locale: string }) {
 								<span className="bg-pink text-[10px] text-white px-1.5 py-0.2 border border-ink rounded-none">
 									HOT
 								</span>
-							</a>
-							<a
+							</Link>
+							<Link
 								className="font-bold text-xs uppercase px-3 py-1.5 border-2 border-transparent hover:border-ink hover:bg-lemon text-ink transition-all rounded-none flex items-center gap-1"
 								href="/test-de-tono"
 							>
 								<span className=" text-[16px]">auto_awesome</span> Test de Tono MUA
-							</a>
+							</Link>
 						</nav>
 					</div>
 					<div className="flex-1 max-w-md hidden md:block">
@@ -121,14 +122,14 @@ export function CheckoutStep1Hero({ locale: _locale }: { locale: string }) {
 						</div>
 					</div>
 					<div className="flex items-center gap-4">
-						<a
+						<Link
 							className="w-10 h-10 rounded-full bg-white border-ink border-[3px] flex items-center justify-center shadow-pop-sm hover:bg-lemon transition-colors"
 							href="/wishlist"
 							title="Guardados"
 						>
 							<Heart aria-hidden="true" className="h-5 w-5 text-ink" />
-						</a>
-						<a
+						</Link>
+						<Link
 							className="relative w-10 h-10 rounded-full bg-lemon border-ink border-[3px] flex items-center justify-center shadow-pop-sm hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none transition-all"
 							href="/bolsa"
 							title="Bolsa de compras"
@@ -137,7 +138,7 @@ export function CheckoutStep1Hero({ locale: _locale }: { locale: string }) {
 							<span className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-orange border-ink border-[3px] text-white font-display text-[10px] font-bold flex items-center justify-center">
 								2
 							</span>
-						</a>
+						</Link>
 						<div className="flex items-center gap-2 pl-2">
 							<div className="w-10 h-10 rounded-full bg-pink border-ink border-[3px] overflow-hidden shadow-pop-sm">
 								<img

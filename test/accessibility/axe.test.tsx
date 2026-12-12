@@ -15,6 +15,7 @@
 
 import { beforeEach, describe, expect, it } from 'vitest'
 import { cleanup, render } from '@testing-library/react'
+import Link from 'next/link';
 
 
 describe('WCAG 2.2 Accessibility Structural Tests', () => {
@@ -99,8 +100,8 @@ function MainApp() {
     <div>
       <nav aria-label="Primary navigation">
         <ul>
-          <li><a href="/">Home</a></li>
-          <li><a href="/products">Products</a></li>
+          <li><Link href="/">Home</Link></li>
+          <li><Link href="/products">Products</Link></li>
         </ul>
       </nav>
       <main>
@@ -115,9 +116,9 @@ function NavigationBar() {
   return (
     <nav aria-label="Primary navigation">
       <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/products">Products</a></li>
-        <li><a href="/cart">Cart</a></li>
+        <li><Link href="/">Home</Link></li>
+        <li><Link href="/products">Products</Link></li>
+        <li><Link href="/cart">Cart</Link></li>
       </ul>
     </nav>
   )
@@ -144,7 +145,7 @@ function Sidebar() {
     <nav aria-label="Secondary navigation">
       <ul>
         <li><a href="#" aria-hidden="true">Skip link</a></li>
-        <li><a href="/settings">Settings</a></li>
+        <li><Link href="/settings">Settings</Link></li>
       </ul>
     </nav>
   )

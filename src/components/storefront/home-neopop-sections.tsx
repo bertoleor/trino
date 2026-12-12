@@ -1,4 +1,5 @@
 import Image from 'next/image';
+import Link from 'next/link';
 import { homeNeopopCopy } from './home-neopop-copy';
 
 export function HomeNeopopHero({ _locale }: { _locale: string }) {
@@ -35,7 +36,7 @@ export function HomeNeopopHero({ _locale }: { _locale: string }) {
 					</p>
 					{/* Botones CTA */}
 					<div className="flex flex-wrap items-center gap-space-md pt-space-sm w-full sm:w-auto">
-						<a
+						<Link
 							className="px-space-xl py-4 bg-ink text-cream font-label-lg text-label-lg uppercase rounded-none border-[3px] border-ink shadow-pop inline-flex items-center justify-center gap-2"
 							href="/tienda"
 						>
@@ -43,7 +44,7 @@ export function HomeNeopopHero({ _locale }: { _locale: string }) {
 							<span className=" text-[18px]" aria-hidden="true">
 								arrow_forward
 							</span>
-						</a>
+						</Link>
 						<a
 							className="px-space-xl py-4 bg-cream text-ink font-label-lg text-label-lg uppercase rounded-none border-[3px] border-ink shadow-pop hover:bg-lemon hover:-translate-x-0.5 hover:-translate-y-0.5 hover:shadow-pop-lg transition-all flex items-center justify-center gap-2"
 							href="#test-de-tono"
