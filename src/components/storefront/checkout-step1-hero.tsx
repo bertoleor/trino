@@ -1,13 +1,13 @@
-'use client';import {  Heart, Search } from 'lucide-react';
+'use client';
+import { Heart, Search } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
+import Image from 'next/image';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 
-
 const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-
 
 export function CheckoutStep1Hero({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('checkoutStep1.header');
@@ -141,7 +141,10 @@ export function CheckoutStep1Hero({ locale: _locale }: { locale: string }) {
 						</Link>
 						<div className="flex items-center gap-2 pl-2">
 							<div className="w-10 h-10 rounded-full bg-pink border-ink border-[3px] overflow-hidden shadow-pop-sm">
-								<img
+								<Image
+									width={40}
+									height={40}
+									unoptimized
 									alt="Sofía M."
 									className="w-full h-full object-cover"
 									src="https://lh3.googleusercontent.com/aida-public/AB6AXuDn52ZhwVk2HVzyst4rVcnSZw9I9pT-T8vzvVUUXTfYMakBTyuOwzDirAki8265AQn2U6cLN7ASzNpYm8VwbnkMU4pkXuEWzen1bBuDdO0ut7n6UPk5yghR1YJedclhV4OuOZsqX3UKaeabqA3Q1CKWigYQyHjMwa7NaGiGEVnSgPZmf1eyujpsqPgqKQmWe-Nuvcf7IuDMq7creOv14hiaQOvMWgLfMc3-6NfO-Vyo"

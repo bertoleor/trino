@@ -7,7 +7,6 @@ import { useTranslations } from 'next-intl';
 
 const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 
-
 export function CheckoutStep1Footer({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('checkoutStep1.footer');
 	const reduceMotion = useReducedMotion() ?? false;

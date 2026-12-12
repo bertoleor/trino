@@ -2,7 +2,7 @@ import { ChevronDown, MessageCircle } from 'lucide-react';
 import { productoDetalleCopy } from './producto-detalle-copy';
 
 export function ProductoDetalleDetails({ locale }: { locale: string }) {
-	const copy: any = productoDetalleCopy(locale).details ?? {};
+	const copy = productoDetalleCopy(locale).details ?? {};
 
 	return (
 		<section data-purpose="product-details" className="col-span-full px-4 sm:px-6">
@@ -28,7 +28,7 @@ export function ProductoDetalleDetails({ locale }: { locale: string }) {
 }
 
 export function ProductoDetalleCommunity({ locale }: { locale: string }) {
-	const copy: any = productoDetalleCopy(locale).community ?? {};
+	const copy = productoDetalleCopy(locale).community ?? {};
 
 	return (
 		<section

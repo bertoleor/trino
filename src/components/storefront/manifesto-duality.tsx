@@ -5,11 +5,6 @@ import { motion, useReducedMotion } from 'motion/react';
 import { getSceneTransition } from '@/lib/motion-constants';
 import { useTranslations } from 'next-intl';
 
-interface DualityItem {
-	title: string;
-	desc: string;
-}
-
 const SOMOS_ITEMS = [
 	{ title: 'Pop y audaces sin culpa', desc: 'Cosmética viral, dupes amados y tonos para probar.' },
 	{ title: 'Útiles y accesibles', desc: 'Productos versátiles que rinden y cuidan tu bolsillo.' },

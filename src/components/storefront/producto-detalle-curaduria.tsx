@@ -8,7 +8,7 @@ import { priceInCents } from '@/components/storefront/storefront-product';
 import { productoDetalleCopy } from './producto-detalle-copy';
 
 export function ProductoDetalleBundle({ locale }: { locale: string }) {
-	const copy: any = productoDetalleCopy(locale).bundle ?? {};
+	const copy = productoDetalleCopy(locale).bundle ?? {};
 
 	return (
 		<section
@@ -75,8 +75,8 @@ export function ProductoDetalleCompatibles({
 				</div>
 				{products.length === 0 ? (
 					<EmptyState
-						title={copy.emptyTitle}
-						description={copy.emptyBody}
+						title={copy.emptyTitle ?? ''}
+						description={copy.emptyBody ?? ''}
 						icon={<Sparkles aria-hidden="true" />}
 						className="mt-8"
 					/>

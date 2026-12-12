@@ -1,22 +1,11 @@
 'use client';
-import {
-	
-	
-	ArrowRight,
-	Check,
-	Eye,
-	
-	Key,
-	Lock,
-} from 'lucide-react';
+import { ArrowRight, Check, Eye, Key, Lock } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
-
 
 import { useTranslations } from 'next-intl';
 
 const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-
 
 export function RecoveryStep3Password({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('authScreens.password');

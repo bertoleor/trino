@@ -66,7 +66,7 @@ const REVIEWS: Review[] = [
 
 export function ProductoDetalleReviews({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('productDetail');
-	
+
 	const reduceMotion = useReducedMotion() ?? false;
 
 	return (

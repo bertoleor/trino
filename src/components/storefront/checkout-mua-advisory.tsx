@@ -2,6 +2,7 @@
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 import { motion, useReducedMotion } from 'motion/react';
 
+import Image from 'next/image';
 import { MessageSquare } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
@@ -24,7 +25,9 @@ export function CheckoutMuaAdvisory({ locale: _locale }: { locale: string }) {
 				className="flex items-center gap-3 pb-3 border-b-ink border-[2px]"
 			>
 				<div className="w-12 h-12 rounded-full bg-aqua border-ink border-[2px] flex items-center justify-center overflow-hidden">
-					<img
+					<Image
+						width={48}
+						height={48}
 						src="/images/checkout/mua-advisor.webp"
 						alt="MUA Advisor"
 						className="w-full h-full object-cover"

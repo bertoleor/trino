@@ -1,11 +1,9 @@
 'use client';
-import { Download, MessageCircle, PartyPopper,  Truck } from 'lucide-react';
+import { Download, MessageCircle, PartyPopper, Truck } from 'lucide-react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 import { motion, useReducedMotion } from 'motion/react';
 
 import { useTranslations } from 'next-intl';
-
-
 
 interface CheckoutHeroProps {
 	locale: string;
@@ -14,7 +12,12 @@ interface CheckoutHeroProps {
 	customerEmail: string;
 }
 
-export function CheckoutHero({ locale: _locale, orderId: _orderId, customerName: _customerName, customerEmail: _customerEmail }: CheckoutHeroProps) {
+export function CheckoutHero({
+	locale: _locale,
+	orderId: _orderId,
+	customerName: _customerName,
+	customerEmail: _customerEmail,
+}: CheckoutHeroProps) {
 	const _t = useTranslations('checkoutConfirmation.hero');
 	const reduceMotion = useReducedMotion() ?? false;
 	const _feedbackTransition = getFeedbackTransition(reduceMotion);

@@ -1,8 +1,6 @@
 'use client';
-import { ChevronDown, CreditCard, Heart, MessageCircle, Shield,  Zap } from 'lucide-react';
+import { ChevronDown, CreditCard, Heart, MessageCircle, Shield, Zap } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
-
-
 
 import type { StorefrontProductDetail } from '@/components/storefront/storefront-product';
 import { formatPriceARS } from '@/lib/money/format-price-ars';

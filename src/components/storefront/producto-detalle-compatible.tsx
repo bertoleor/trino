@@ -76,7 +76,7 @@ const COMPATIBLE_PRODUCTS: CompatibleProduct[] = [
 
 export function ProductoDetalleCompatible({ locale }: { locale: string }) {
 	const t = useTranslations('productDetail');
-	
+
 	const reduceMotion = useReducedMotion() ?? false;
 
 	return (

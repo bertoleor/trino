@@ -1,5 +1,5 @@
 'use client';
-import { AlertCircle,  CreditCard, Landmark,  Wallet } from 'lucide-react';
+import { AlertCircle, CreditCard, Landmark, Wallet } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
@@ -7,7 +7,6 @@ import { cn } from '@/lib/utils';
 import { useTranslations } from 'next-intl';
 
 const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-
 
 interface CheckoutStep3HeroProps {
 	locale: string;
@@ -24,7 +23,7 @@ export function CheckoutStep3Hero({
 }: CheckoutStep3HeroProps) {
 	const t = useTranslations('checkout.payment');
 	const reduceMotion = useReducedMotion() ?? false;
-	const feedbackTransition = getFeedbackTransition(reduceMotion);
+	const _feedbackTransition = getFeedbackTransition(reduceMotion);
 
 	const steps = [
 		{ number: '01', label: t('steps.contact'), completed: true },
@@ -212,7 +211,13 @@ interface PaymentMethodTabProps {
 	active?: boolean;
 }
 
-function PaymentMethodTab({ id: _id, icon: Icon, label, hint, active = false }: PaymentMethodTabProps) {
+function PaymentMethodTab({
+	id: _id,
+	icon: Icon,
+	label,
+	hint,
+	active = false,
+}: PaymentMethodTabProps) {
 	const reduceMotion = useReducedMotion() ?? false;
 	const feedbackTransition = getFeedbackTransition(reduceMotion);
 

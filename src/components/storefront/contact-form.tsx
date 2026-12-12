@@ -1,5 +1,5 @@
 'use client';
-import {  Send, Shield, Sparkles, Tag } from 'lucide-react';
+import { Send, Shield, Sparkles, Tag } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
@@ -7,7 +7,6 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 
 const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-
 
 interface MotivoOption {
 	value: string;

@@ -3,10 +3,10 @@ import { ArrowDown, ShieldCheck, Sparkles, Zap } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
 const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-
 
 export function ManifestoHero({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('manifesto.hero');
@@ -142,7 +142,9 @@ export function ManifestoHero({ locale: _locale }: { locale: string }) {
 						{/* Main Card Frame */}
 						<div className="relative bg-white p-3 rounded-xl border-ink border-[3px] shadow-pop-xl">
 							<div className="relative aspect-[4/5] w-full overflow-hidden rounded-lg border-ink border-[2px] bg-cream">
-								<img
+								<Image
+									width={800}
+									height={1000}
 									src="/images/manifesto/hero-portrait.webp"
 									alt="Campaña viral trino. beauty"
 									className="w-full h-full object-cover"

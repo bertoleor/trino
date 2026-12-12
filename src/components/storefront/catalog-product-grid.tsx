@@ -53,7 +53,19 @@ export function CatalogProductGrid({ locale, products, gridCols }: CatalogProduc
 					>
 						<CatalogProductCard
 							locale={locale}
-							product={product as any}
+							product={{
+								price: product.priceCents / 100,
+								price_cents: product.priceCents,
+								sale_price_cents: null,
+								id: product.id,
+								name: product.name,
+								slug: product.id,
+								description: null,
+								image_url: product.imageUrl,
+								brand: product.brand,
+								category: '',
+								subcategory: '',
+							}}
 							badge=""
 							viewLabel="Ver producto"
 						/>

@@ -1,5 +1,5 @@
 'use client';
-import {   MapPin,   Shield, Truck } from 'lucide-react';
+import { MapPin, Shield, Truck } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
@@ -8,26 +8,6 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 
 const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-
-
-interface ShippingOption {
-	id: string;
-	name: string;
-	badge: string;
-	description: string;
-	originalPrice: string;
-	discountedPrice: string;
-	freeShippingBadge: string;
-	timeSlots?: {
-		label: string;
-		tarde: { label: string; description: string };
-		vespertina: { label: string; description: string };
-		[_key: string]: { label: string; description: string } | string;
-	};
-	note?: string;
-	price: string;
-	bonusBadge?: string;
-}
 
 const SHIPPING_OPTIONS = [
 	{

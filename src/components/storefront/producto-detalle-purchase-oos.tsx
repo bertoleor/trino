@@ -1,14 +1,5 @@
 'use client';
-import {
-	Blocks,
-	Bolt,
-	CreditCard,
-	
-	
-	Package2,
-	
-	Zap,
-} from 'lucide-react';
+import { Blocks, Bolt, CreditCard, Package2, Zap } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 
 import { formatPriceARS } from '@/lib/money/format-price-ars';

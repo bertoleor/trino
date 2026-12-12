@@ -186,7 +186,10 @@ export async function proxy(request: NextRequest) {
 	}
 	// Locale-less auth pages must bypass next-intl's localePrefix redirect (404).
 	const isLocalelessAuthPage =
-		path === '/login' || path.startsWith('/login/') || path === '/signup' || path.startsWith('/signup/');
+		path === '/login' ||
+		path.startsWith('/login/') ||
+		path === '/signup' ||
+		path.startsWith('/signup/');
 	const intlResponse = isLocalelessAuthPage
 		? undefined
 		: (intlMiddleware(request) as NextResponse | undefined);

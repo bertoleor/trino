@@ -7,7 +7,6 @@ import { useTranslations } from 'next-intl';
 
 const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 
-
 interface Pillar {
 	icon: React.ComponentType<{ className?: string }>;
 	title: string;

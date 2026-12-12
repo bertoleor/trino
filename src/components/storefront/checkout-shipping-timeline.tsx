@@ -1,5 +1,5 @@
 'use client';
-import { Check, Package,  Zap } from 'lucide-react';
+import { Check, Package, Zap } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
 
 import { getSceneTransition } from '@/lib/motion-constants';
@@ -63,8 +63,6 @@ export function CheckoutShippingTimeline({ locale: _locale }: { locale: string }
 				return 'bg-white border-ink border-[2px]';
 		}
 	};
-
-	
 
 	return (
 		<motion.section

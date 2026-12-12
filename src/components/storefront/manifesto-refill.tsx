@@ -5,12 +5,6 @@ import { motion, useReducedMotion } from 'motion/react';
 
 import { useTranslations } from 'next-intl';
 
-interface RefillFeature {
-	icon: React.ComponentType<{ className?: string }>;
-	title: string;
-	desc: string;
-}
-
 const REFILL_FEATURES = [
 	{
 		icon: HardDrive,

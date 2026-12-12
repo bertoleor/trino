@@ -3,7 +3,6 @@ import {
 	ArrowRight,
 	Bolt,
 	CheckCircle,
-	
 	Delete,
 	Gift,
 	Minus,
@@ -19,12 +18,11 @@ import {
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
-
+import Image from 'next/image';
 import { formatPriceARS } from '@/lib/money/format-price-ars';
 import { useTranslations } from 'next-intl';
 
 const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-
 
 interface CartItem {
 	id: string;
@@ -250,7 +248,9 @@ export function CartDrawerGlow({
 									className="bg-white border-ink border-[2px] p-3 rounded-xl flex gap-3 items-center shadow-pop-sm"
 								>
 									<div className="w-20 h-20 rounded-lg overflow-hidden bg-cream border-ink border-[2px] flex-shrink-0">
-										<img
+										<Image
+											width={80}
+											height={80}
 											src={item.imageUrl}
 											alt={item.name}
 											className="w-full h-full object-cover"

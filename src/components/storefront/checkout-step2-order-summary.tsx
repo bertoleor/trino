@@ -1,22 +1,12 @@
-'use client';import { cubicBezier, motion, useReducedMotion } from 'motion/react';
+'use client';
+import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
-import {       Truck } from 'lucide-react';
+import Image from 'next/image';
+import { Truck } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
-
 const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-
-
-interface OrderItem {
-	name: string;
-	price: string;
-	shade: string;
-	qty: string;
-	lot: string;
-	imageUrl: string;
-	bgColor: string;
-}
 
 const ORDER_ITEMS = [
 	{
@@ -98,7 +88,13 @@ export function CheckoutStep2OrderSummary({ locale: _locale }: { locale: string 
 						<div
 							className={`w-20 h-20 ${item.bgColor} border-ink border-[2px] p-1.5 flex-shrink-0`}
 						>
-							<img src={item.imageUrl} alt={item.name} className="w-full h-full object-cover" />
+							<Image
+								width={80}
+								height={80}
+								src={item.imageUrl}
+								alt={item.name}
+								className="w-full h-full object-cover"
+							/>
 						</div>
 						<div className="flex-1 min-w-0">
 							<div className="flex items-baseline justify-between gap-2">

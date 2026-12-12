@@ -12,11 +12,10 @@ import {
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
-
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
 const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-
 
 interface OrderItem {
 	id: string;
@@ -55,7 +54,7 @@ export function CheckoutConfirmationDetails({
 	const reduceMotion = useReducedMotion() ?? false;
 	const _feedbackTransition = getFeedbackTransition(reduceMotion);
 
-	const formatPrice = (cents: number) => {
+	const _formatPrice = (cents: number) => {
 		return new Intl.NumberFormat('es-AR', {
 			style: 'currency',
 			currency: 'ARS',
@@ -98,7 +97,9 @@ export function CheckoutConfirmationDetails({
 									>
 										<div className="border-ink bg-cream relative h-16 w-16 shrink-0 overflow-hidden border-2">
 											{item.imageUrl ? (
-												<img
+												<Image
+													width={64}
+													height={64}
 													src={item.imageUrl}
 													alt={item.name}
 													className="w-full h-full object-cover"

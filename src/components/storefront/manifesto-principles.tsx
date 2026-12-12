@@ -5,19 +5,6 @@ import { motion, useReducedMotion } from 'motion/react';
 
 import { useTranslations } from 'next-intl';
 
-interface Principle {
-	number: string;
-	icon: string;
-	title: string;
-	body: string;
-	tag: string;
-	bg: string;
-	iconBg: string;
-	tagDot: string;
-	textColor?: string;
-	wide?: boolean;
-}
-
 const ICON_MAP: Record<string, React.ComponentType<{ className?: string }>> = {
 	favorite: Heart,
 	biotech: FlaskConical,

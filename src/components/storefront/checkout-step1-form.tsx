@@ -1,34 +1,12 @@
 'use client';
-import {
-	ArrowRight,
-	Gift,
-	
-	Lock,
-	
-	
-	
-	Package,
-	
-	Shield,
-	Sparkles,
-	
-	Ticket,
-} from 'lucide-react';
+import { ArrowRight, Gift, Lock, Package, Shield, Sparkles, Ticket } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 
-
+import Image from 'next/image';
 import { useTranslations } from 'next-intl';
 
 const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-
-
-interface MotivoOption {
-	value: string;
-	label: string;
-}
-
-
 
 export function CheckoutStep1Form({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('checkoutStep1');
@@ -303,7 +281,10 @@ export function CheckoutStep1Form({ locale: _locale }: { locale: string }) {
 							<div className="space-y-4 pb-4 border-b-ink border-[3px]">
 								<div className="flex gap-3">
 									<div className="w-20 h-20 bg-cream border-ink border-[2px] p-1.5 flex-shrink-0 relative overflow-hidden rounded-none">
-										<img
+										<Image
+											width={80}
+											height={80}
+											unoptimized
 											alt="Tower 28 ShineOn Jelly Lip Gloss"
 											src="https://lh3.googleusercontent.com/aida-public/AB6AXuC0Vpdol51ZzqzD8IMhMPQzmGX8W4AFgYZe4df-MjLvu7qdDKO-ovwlMcluerEnnk97ULCisryjp36sXTkmkj7Qh_g5YLFKq09hKpKqnA6ameNZb3NFVItik6GmffhSjGq8DG7PkOBe-Fz7hBu9wFlT3F3hGl3busIzsp12MHHn2jhay9gj_4-zC2G0iRp7GWODxc-9yACe38pfrtM2XjYH9AYSDteuV2p1MY8CXX8J"
 											className="w-full h-full object-cover"
@@ -357,7 +338,10 @@ export function CheckoutStep1Form({ locale: _locale }: { locale: string }) {
 								</div>
 								<div className="flex gap-3">
 									<div className="w-20 h-20 bg-cream border-ink border-[2px] p-1.5 flex-shrink-0 relative overflow-hidden rounded-none">
-										<img
+										<Image
+											width={80}
+											height={80}
+											unoptimized
 											alt="Saie Dew Blush"
 											className="w-full h-full object-cover"
 											src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrzX0gHagQsuG4tZivDeXDdW3_INUtRh0SZ4uipzer0xE2WzBog-IiDdDpBXWD22Y8dC5ZJX1yqPwZurywYonpY2mvxvLH689b_jxrQKc-ncO_RQrlAKkxm15qW5YCC10aaGHUuMBJjgL4DKJ_q2-iGqRtMlBSsmXqj7pwkvJ48se8TBrHrYBJUOGWqkUFJjQ1kTcUD2Y1h7T_uR9TlULgY45i34Ll19gpxlg4-mKP"

@@ -1,12 +1,9 @@
-
-
+import Image from 'next/image';
 import { getTranslations } from 'next-intl/server';
 
 export async function HomeHero({ locale }: { locale: string }) {
 	const _t = await getTranslations({ locale, namespace: 'home' });
 	const _tStore = await getTranslations({ locale, namespace: 'storefront' });
-
-	
 
 	return (
 		<section className="w-full px-margin py-space-xl lg:py-space-2xl bg-cream border-b-[3px] border-ink">
@@ -96,7 +93,10 @@ export async function HomeHero({ locale }: { locale: string }) {
 						</div>
 						{/* Marco Foto Imagen Modelo */}
 						<div className="w-full overflow-hidden rounded-[16px] border-[3px] border-ink bg-cream relative aspect-[3/4]">
-							<img
+							<Image
+								width={768}
+								height={1024}
+								unoptimized
 								alt="Campaña viral trino. beauty drops de primavera"
 								className="w-full h-full object-cover object-top hover:scale-105 transition-transform duration-500"
 								src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4ZKxopcUtuYvPVCVQxQTtQtjJCIdVrjJtwlS1u-JNZYyLqzcB_Z288YPIqGY_XBIBYzoGfQJnnx5cNVCl1ipp8ZOBUD8BRDDDC-AInRCyoMa1QTvyhxbLbaoH2hZGKZqXZfasjQKx-OhOzHWNmL8OJTbUCSfpxanlZ3gNk4AGUc9amIEJPLJEjnBUR0bM6iQxH5NkpsroRrQKQLyr9JI5LDGsRbKQwSk5rU2lKizydAhOEkFPUVgfyQ"

@@ -4,14 +4,6 @@ import { motion, useReducedMotion } from 'motion/react';
 
 import { getSceneTransition } from '@/lib/motion-constants';
 
-
-interface TrustItem {
-	icon: React.ComponentType<{ className?: string }>;
-	bg: string;
-	title: string;
-	desc: string;
-}
-
 const TRUST_ITEMS = [
 	{
 		icon: Building,

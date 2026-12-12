@@ -19,7 +19,13 @@ const STEPS: Step[] = [
 	{ label: 'Paso 3', title: '¡Listo, ya es tuyo!', active: true, status: 'OK' },
 ];
 
-export function CheckoutStepper({ locale: _locale, activeStep: _activeStep }: { locale: string; activeStep: number }) {
+export function CheckoutStepper({
+	locale: _locale,
+	activeStep: _activeStep,
+}: {
+	locale: string;
+	activeStep: number;
+}) {
 	const t = useTranslations('checkoutConfirmation.stepper');
 	const reduceMotion = useReducedMotion() ?? false;
 

@@ -24,7 +24,12 @@ export function ProductoDetalleGallery({
 	product: StorefrontProductDetail;
 }) {
 	const t = useTranslations('productDetail');
-	const copy = productoDetalleCopy(locale).gallery ?? {};
+	const copy = productoDetalleCopy(locale).gallery ?? {
+		altPrefix: '',
+		thumbnails: { pack: '', swatch: '', texture: '', seal: '' },
+		zoomLabel: '',
+	};
+	const THUMBS = copy.thumbnails ?? { pack: '', swatch: '', texture: '', seal: '' };
 	const [mainImage, setMainImage] = useState(product.image_url ?? '');
 	const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -32,7 +37,7 @@ export function ProductoDetalleGallery({
 		{
 			key: 'pack',
 			url: product.image_url ?? '',
-			alt: `${copy.thumbnails.pack}: ${product.name}`,
+			alt: `${THUMBS.pack}: ${product.name}`,
 			label: t('gallery.thumbnails.pack'),
 			bgColor: 'bg-cream',
 			borderColor: 'border-cobalt',
@@ -40,7 +45,7 @@ export function ProductoDetalleGallery({
 		{
 			key: 'swatch',
 			url: product.swatch_url ?? product.image_url ?? '',
-			alt: `${copy.thumbnails.swatch}: ${product.name}`,
+			alt: `${THUMBS.swatch}: ${product.name}`,
 			label: t('gallery.thumbnails.swatch'),
 			bgColor: 'bg-pink/20',
 			borderColor: 'border-ink',
@@ -48,7 +53,7 @@ export function ProductoDetalleGallery({
 		{
 			key: 'texture',
 			url: product.texture_url ?? product.image_url ?? '',
-			alt: `${copy.thumbnails.texture}: ${product.name}`,
+			alt: `${THUMBS.texture}: ${product.name}`,
 			label: t('gallery.thumbnails.texture'),
 			bgColor: 'bg-lemon/20',
 			borderColor: 'border-ink',
@@ -56,7 +61,7 @@ export function ProductoDetalleGallery({
 		{
 			key: 'seal',
 			url: product.seal_url ?? product.image_url ?? '',
-			alt: `${copy.thumbnails.seal}: ${product.name}`,
+			alt: `${THUMBS.seal}: ${product.name}`,
 			label: t('gallery.thumbnails.seal'),
 			bgColor: 'bg-aqua/20',
 			borderColor: 'border-ink',
@@ -134,7 +139,7 @@ export function ProductoDetalleGallery({
 						key={thumb.key}
 						type="button"
 						onClick={() => setMainImage(thumb.url)}
-						aria-label={`${copy.thumbnails[thumb.key]}: ${product.name}`}
+						aria-label={`${THUMBS[thumb.key]}: ${product.name}`}
 						className={`thumb-btn relative aspect-square ${thumb.bgColor} border-[3px] ${thumb.borderColor} shadow-pop-sm p-1.5 overflow-hidden transition-all hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cobalt`}
 					>
 						<Image

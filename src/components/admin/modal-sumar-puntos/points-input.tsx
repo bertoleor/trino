@@ -17,8 +17,6 @@ const QUICK = [
 	{ label: "+5.000", amount: 5000 },
 ];
 
-
-
 export function PointsInput({ points, onChange, isDescontar, onAddQuick }: PointsInputProps) {
 	return (
 		<Card className="shadow-pop-sm">

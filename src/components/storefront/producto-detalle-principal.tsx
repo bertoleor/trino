@@ -1,5 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import type { ProductoDetalleGalleryCopy } from './producto-detalle-copy';
 import { Sparkles } from 'lucide-react';
 import type { StorefrontProductDetail } from '@/components/storefront/storefront-product';
 import { productoDetalleCopy } from './producto-detalle-copy';
@@ -7,7 +8,7 @@ import { productoDetalleCopy } from './producto-detalle-copy';
 const GALLERY_TONES = ['bg-cream', 'bg-pink', 'bg-aqua', 'bg-lemon'];
 
 export function ProductoDetalleBreadcrumb({ locale, name }: { locale: string; name: string }) {
-	const copy: any = productoDetalleCopy(locale).breadcrumb ?? {};
+	const copy = productoDetalleCopy(locale).breadcrumb ?? { label: '', home: '', shop: '' };
 
 	return (
 		<nav
@@ -31,7 +32,7 @@ export function ProductoDetalleBreadcrumb({ locale, name }: { locale: string; na
 }
 
 export function ProductoDetalleBanner({ locale }: { locale: string }) {
-	const copy: any = productoDetalleCopy(locale).banner ?? {};
+	const copy = productoDetalleCopy(locale).banner ?? { label: '', body: '' };
 
 	return (
 		<section
@@ -55,7 +56,7 @@ export function ProductoDetalleGallery({
 	locale: string;
 	product: StorefrontProductDetail;
 }) {
-	const copy: any = productoDetalleCopy(locale).gallery ?? {};
+	const copy: ProductoDetalleGalleryCopy = productoDetalleCopy(locale).gallery ?? {};
 
 	return (
 		<div data-purpose="product-gallery" className="lg:sticky lg:top-28">

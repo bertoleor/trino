@@ -1,10 +1,10 @@
-'use client';import { cubicBezier, motion, useReducedMotion } from 'motion/react';
+'use client';
+import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 
 import Image from 'next/image';
-import {  ShoppingBag } from 'lucide-react';
+import { ShoppingBag } from 'lucide-react';
 import { formatPriceARS } from '@/lib/money/format-price-ars';
 import { useTranslations } from 'next-intl';
-
 
 const BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 const FEEDBACK_DURATION = 0.16;
@@ -56,7 +56,7 @@ const BUNDLE_PRODUCTS: [BundleProduct, BundleProduct] = [
 
 export function ProductoDetalleBundle({ locale }: { locale: string }) {
 	const t = useTranslations('productDetail');
-	
+
 	const reduceMotion = useReducedMotion() ?? false;
 
 	const bundlePriceCents = BUNDLE_PRODUCTS.reduce((sum, p) => sum + p.priceCents, 0);

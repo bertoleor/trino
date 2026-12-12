@@ -1,23 +1,13 @@
 'use client';
-import {
-	AlertCircle,
-	
-	ArrowRight,
-	Check,
-	CreditCard,
-	Landmark,
-	
-	Wallet,
-} from 'lucide-react';
+import { AlertCircle, ArrowRight, Check, CreditCard, Landmark, Wallet } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
-import {  useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 
 import { cn } from '@/lib/utils';
 import { useTranslations } from 'next-intl';
 
 const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
-
 
 type PaymentMethod = 'card' | 'transfer' | 'wallet';
 
@@ -278,13 +268,13 @@ interface CardPaymentPanelProps {
 }
 
 function CardPaymentPanel({
-	locale,
+	locale: _locale,
 	cardNumber,
-	setCardNumber,
+	setCardNumber: _setCardNumber,
 	cardName,
 	setCardName,
 	cardExpiry,
-	setCardExpiry,
+	setCardExpiry: _setCardExpiry,
 	cardCvv,
 	setCardCvv,
 	handleCardNumberChange,
@@ -295,13 +285,13 @@ function CardPaymentPanel({
 }: CardPaymentPanelProps) {
 	const t = useTranslations('checkout.payment');
 
-	const formatCardNumber = (value: string) => {
+	const _formatCardNumber = (value: string) => {
 		const digits = value.replace(/\D/g, '').substring(0, 16);
 		const groups = digits.match(/.{1,4}/g)?.join(' ') || '';
 		return groups;
 	};
 
-	const formatExpiry = (value: string) => {
+	const _formatExpiry = (value: string) => {
 		const digits = value.replace(/\D/g, '').substring(0, 4);
 		if (digits.length >= 2) {
 			return digits.substring(0, 2) + '/' + digits.substring(2, 4);
@@ -504,7 +494,7 @@ interface TransferPaymentPanelProps {
 }
 
 function TransferPaymentPanel({
-	locale,
+	locale: _locale,
 	totalAmount,
 	transferTotal,
 	reduceMotion,
@@ -601,14 +591,14 @@ interface WalletPaymentPanelProps {
 }
 
 function WalletPaymentPanel({
-	locale,
-	totalAmount,
+	locale: _locale,
+	totalAmount: _totalAmount,
 	reduceMotion,
 	feedbackTransition,
 }: WalletPaymentPanelProps) {
 	const t = useTranslations('checkout.payment');
 
-	const formatPrice = (cents: number) => {
+	const _formatPrice = (cents: number) => {
 		return new Intl.NumberFormat('es-AR', {
 			style: 'currency',
 			currency: 'ARS',
@@ -671,7 +661,7 @@ interface CheckoutPaymentRejectedProps {
 	totalAmount: number;
 }
 
-function CheckoutPaymentRejected({ locale, totalAmount }: CheckoutPaymentRejectedProps) {
+function CheckoutPaymentRejected({ locale: _locale, totalAmount }: CheckoutPaymentRejectedProps) {
 	const t = useTranslations('checkout.rejected');
 	const reduceMotion = useReducedMotion() ?? false;
 	const feedbackTransition = getFeedbackTransition(reduceMotion);

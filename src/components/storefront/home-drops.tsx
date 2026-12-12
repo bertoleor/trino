@@ -1,15 +1,6 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { getTranslations } from 'next-intl/server';
-
-interface Product {
-	name: string;
-	price: string;
-	image: string;
-	badge?: string;
-	category: string;
-}
-
-
 
 export async function HomeDrops({ locale }: { locale: string }) {
 	const _t = await getTranslations({ locale, namespace: 'home' });
@@ -112,7 +103,9 @@ export async function HomeDrops({ locale }: { locale: string }) {
 								</span>
 							</div>
 							<div className="flex-1 flex flex-col items-center justify-center">
-								<img
+								<Image
+									width={512}
+									height={128}
 									alt={product.name}
 									src={product.image}
 									className="w-full h-32 object-cover object-center rounded-[8px] border-[2px] border-ink bg-cream group-hover:scale-105 transition-transform duration-300"

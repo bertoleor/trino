@@ -1,19 +1,10 @@
-'use client';import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
+'use client';
+import { getFeedbackTransition, getSceneTransition } from '@/lib/motion-constants';
 import { motion, useReducedMotion } from 'motion/react';
 
 import Image from 'next/image';
 import { MessageSquare } from 'lucide-react';
 import { useTranslations } from 'next-intl';
-
-
-interface GalleryItem {
-	image: string;
-	badge: string;
-	title: string;
-	desc: string;
-}
-
-
 
 export function ManifestoTeam({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('manifesto.team');

@@ -7,7 +7,6 @@ import { useTranslations } from 'next-intl';
 
 const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 
-
 export function ContactHero({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('contact.hero');
 	const reduceMotion = useReducedMotion() ?? false;
