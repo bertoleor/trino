@@ -30,7 +30,7 @@ describe('T-C06 CORS-WH POST-only + pinDeps', () => {
 				expect(deps[k]).toMatch(/^\d+\.\d+\.\d+$/);
 			}
 		}
-		const snap = fs.readFileSync(path.join(ROOT, 'pnpm-lock.yaml'), 'utf8');
+		const snap = fs.readFileSync(path.join(ROOT, 'package-lock.json'), 'utf8');
 		expect(snap).toMatch(/@upstash\/ratelimit/);
 	});
 });

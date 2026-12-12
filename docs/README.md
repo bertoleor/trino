@@ -24,6 +24,7 @@
 - `legal/` — product specs, facturación AFIP/KeyCAE, pages coverage.
 - `PLANS/` — planes heredados. `reports/` — reportes (producto, identidad, runbook).
 - `ROADMAP-NEXT-SDD.md` — roadmap.
+- `reports/2026-11-27-trino-producto-marketing-estilo.md` — producto, marketing y estilo regenerados desde el manual de marca vigente (2026-11-23); reemplaza al doc esotérico borrado en `045935c`.
 
 ## Convención
 

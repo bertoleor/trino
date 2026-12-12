@@ -40,7 +40,7 @@ describe('T-K05 modal-base a11y + behavior guardrail', () => {
 	});
 
 	it('handles Escape key to close', () => {
-		expect(src).toContain('event.key === "Escape"');
+		expect(src).toContain("event.key === 'Escape'");
 		expect(src).toContain('onClose()');
 	});
 

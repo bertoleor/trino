@@ -27,7 +27,7 @@ describe('T-K22 modal-base guardrail', () => {
 	});
 
 	it('has Escape key handler', () => {
-		expect(src).toContain('event.key === "Escape"');
+		expect(src).toContain("event.key === 'Escape'");
 		expect(src).toContain('onClose()');
 	});
 

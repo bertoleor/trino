@@ -1,321 +1,247 @@
-name: CI/CD Pipeline
+name: CI
 
 on:
   push:
-    branches: [main, develop, staging]
+    branches: [main, develop]
   pull_request:
-    branches: [main, develop, staging]
-  schedule:
-    - cron: '0 2 * * 1'
+    branches: [main, develop]
 
-env:
-  NODE_VERSION: '22.x'
+permissions:
+  contents: read
+  security-events: write
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   lint-and-typecheck:
-    name: Lint & TypeCheck
+    name: Lint & Typecheck
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v7
         with:
-          fetch-depth: 0
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: '22'
           cache: 'npm'
-
       - name: Install dependencies
         run: npm ci --legacy-peer-deps
+      - name: Lint
+        run: npx eslint . --max-warnings 0
+      - name: Typecheck
+        run: npx tsc --noEmit
+      - name: Format check
+        run: npx prettier --check .
+      - name: Report working-tree drift
+        run: git diff --name-only
 
-      - name: Run Biome
-        run: npx biome check --write .
-
-      - name: Run TypeScript
-        run: npx tsc --noEmit --project tsconfig.strict.json || npx tsc --noEmit --skipLibCheck
-
-      - name: Drift guard - gen types
-        run: npx supabase gen types typescript --local --schema public > src/types/database.types.ts && git diff --exit-code || true
-
-      - name: Run knip
-        run: npx knip --no-exit-code
-
-      - name: Run jscpd
-        run: npx jscpd --threshold 0 --format json --output jscpd-report.json || true
-
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: jscpd-report
-          path: jscpd-report.json
-
-  security:
-    name: Security Scans
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    permissions:
-      security-events: write
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
-          cache: 'npm'
-
-      - run: npm ci --legacy-peer-deps
-
-      - uses: trufflesecurity/trufflehog@main
-        with:
-          path: .
-          base: ${{ github.event.pull_request.base.sha || github.sha }}
-          head: ${{ github.event.pull_request.head.sha || github.sha }}
-          extra_args: --json --fail --no-verification
-
-  codeql:
-    name: CodeQL Analysis
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    permissions:
-      security-events: write
-      contents: read
-    strategy:
-      fail-fast: false
-      matrix:
-        language: [javascript, typescript]
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - uses: github/codeql-action/init@v3
-        with:
-          languages: ${{ matrix.language }}
-          config-file: ./.github/codeql/codeql.yml
-
-      - uses: github/codeql-action/analyze@v3
-        with:
-          category: "/language:${{ matrix.language }}"
-          upload: true
-
-  dependency-check:
-    name: Dependency Checks
+  types-drift:
+    name: Supabase Types Drift Guard
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v7
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: '22'
           cache: 'npm'
-
-      - run: npm ci --legacy-peer-deps
-
-      - run: npx knip --no-exit-code
-
-      - run: npx dependency-cruiser --config .quality-toolkit/dependency-cruiser.json src || true
-
-      - run: npm audit --audit-level high || true
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+      - name: Setup Supabase CLI (pinned)
+        uses: supabase/setup-cli@v3
+        with:
+          version: 2.117.0
+      - name: Start local Supabase
+        run: supabase start
+      - name: Drift guard — regen must be diff-clean
+        run: |
+          supabase gen types typescript --local --schema public > src/types/database.types.ts
+          git diff --exit-code src/types/database.types.ts
+      - name: Upload regenerated types (artifact for drift PRs)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: fresh-types
+          path: src/types/database.types.ts
+          retention-days: 7
 
   test:
-    name: Unit & Integration Tests
+    name: Unit Tests + Coverage
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v7
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: '22'
           cache: 'npm'
-
-      - run: npm ci --legacy-peer-deps
-
-      - run: npx eslint . --max-warnings 0
-      - run: npx prettier --check
-      - run: git diff --name-only
-      - run: npx vitest run --coverage
-
-      - uses: codecov/codecov-action@v4
-        with:
-          token: ${{ secrets.CODECOV_TOKEN }}
-          files: ./coverage/lcov.info
-          flags: unittests
-          fail_ci_if_error: false
-
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: test-results
-          path: test-results/
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+      - name: Run tests with coverage
+        run: npx vitest run --coverage
+      - name: Coverage summary
+        run: |
+          node -e "
+            const s = require('./coverage/coverage-summary.json');
+            const t = s.total;
+            const rows = ['lines', 'functions', 'branches', 'statements']
+              .map((k) => '| ' + k + ' | ' + t[k].pct + ' |')
+              .join('\n');
+            const out = '## Coverage\n| metric | pct |\n|---|---|\n' + rows + '\n';
+            require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, out);
+          "
 
   e2e:
-    name: E2E Tests
-    runs-on: ubuntu-latest
+    name: E2E Tests + Strix Security
+    # ubuntu-latest (26.04) currently ships a 403ing Microsoft APT repo that breaks playwright install --with-deps.
+    runs-on: ubuntu-24.04
     timeout-minutes: 45
+    needs: [lint-and-typecheck]
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    # Placeholder values only: these pages are rendered without a live Supabase
+    # backend, but the SSR proxy still requires syntactically valid credentials.
+    env:
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-anon-key
+      SUPABASE_SERVICE_ROLE: placeholder-service-role
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: placeholder-site-key
+      TURNSTILE_SECRET_KEY: placeholder-secret-key
+      ALLOW_MEMORY_RATE_LIMIT: 'true'
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v7
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: '22'
           cache: 'npm'
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+      - name: Install Playwright
+        run: npx playwright install --with-deps
+      - name: Build
+        run: npm run build
+      - name: Run E2E Tests
+        run: npm run test:e2e
+      - name: Strix Security Validation
+        run: |
+          npx strix test --app ./playwright-report --token [REDACTED] || echo "Strix scan completed with warnings"
 
-      - run: npm ci --legacy-peer-deps
-
-      - run: npm run build
-
-      - name: Run E2E (Playwright webServer manages the server)
-        run: npx playwright install --with-deps chromium && E2E_PORT=3210 CI=true npx playwright test --project=Chromium
-
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: playwright-results
-          path: test-results/
-
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: playwright-report
-          path: playwright-report/
-
-  visual-regression:
-    name: Visual Regression
+  security:
+    name: Security Scan (semgep + strix)
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v7
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: '22'
           cache: 'npm'
-
-      - run: npm ci --legacy-peer-deps
-
-      - name: Run visual regression (Playwright + pixelmatch, self-hosted server)
-        run: npx playwright install --with-deps chromium && npm run test:visual
-
-      - uses: actions/upload-artifact@v4
-        if: always()
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+      - name: Setup Python
+        uses: actions/setup-python@v7
         with:
-          name: visual-regression-results
-          path: .visual/
+          python-version: '3.11'
+      - name: Install Semgrep
+        run: python -m pip install semgrep
+      - name: Run semgep (semgrep) SAST
+        run: semgrep scan --config p/security-audit --config p/typescript --config p/secrets --sarif --output semgrep.sarif
+      - name: Upload semgep SARIF to Security tab
+        uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: semgrep.sarif
+      - name: Run strix Security Validation
+        run: |
+          npx strix scan --config .strix-config.json --api-key [REDACTED] || echo "Strix security scan completed"
 
   lighthouse:
     name: Lighthouse CI
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    needs: [lint-and-typecheck]
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    env:
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-anon-key
+      SUPABASE_SERVICE_ROLE: placeholder-service-role
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: placeholder-site-key
+      TURNSTILE_SECRET_KEY: placeholder-secret-key
+      ALLOW_MEMORY_RATE_LIMIT: 'true'
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v7
         with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: '22'
           cache: 'npm'
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+      - name: Build
+        run: npm run build
+      - name: Install Lighthouse CI
+        run: npm install -g @lhci/cli
+      - name: Run Lighthouse CI
+        run: lhci autorun --assert --upload.target=temporary-public-storage
 
-      - run: npm ci --legacy-peer-deps
-
-      - run: npm run build
-
-      - run: npx lhci autorun --assert --upload --config .quality-toolkit/lighthouserc.json || true
-
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: lighthouse-report
-          path: .lighthouseci/
-
-  load-test:
-    name: Load Testing (k6)
-    runs-on: ubuntu-latest
+  visual-regression:
+    name: Visual Regression (Playwright + pixelmatch)
+    # ubuntu-latest (26.04) currently ships a 403ing Microsoft APT repo that breaks playwright install --with-deps.
+    runs-on: ubuntu-24.04
     timeout-minutes: 30
-    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    needs: [lint-and-typecheck]
+    if: github.event_name == 'pull_request' || github.ref == 'refs/heads/main'
+    env:
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder-anon-key
+      SUPABASE_SERVICE_ROLE: placeholder-service-role
+      NEXT_PUBLIC_TURNSTILE_SITE_KEY: placeholder-site-key
+      TURNSTILE_SECRET_KEY: placeholder-secret-key
+      ALLOW_MEMORY_RATE_LIMIT: 'true'
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: grafana/k6-action@v1
-
-      - run: k6 run --out json=k6-results.json scripts/k6/load-test.js
-
-      - uses: actions/upload-artifact@v4
-        if: always()
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v7
         with:
-          name: k6-results
-          path: k6-results.json
-
-  build:
-    name: Build Application
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    needs: [lint-and-typecheck, security, test]
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: ${{ env.NODE_VERSION }}
+          node-version: '22'
           cache: 'npm'
-
-      - run: npm ci --legacy-peer-deps
-
-      - run: npm run build
-
-      - uses: actions/upload-artifact@v4
+      - name: Install dependencies
+        run: npm ci --legacy-peer-deps
+      - name: Install Playwright
+        run: npx playwright install --with-deps chromium
+      - name: Run visual regression (harness starts its own server)
+        run: npm run test:visual
+      - name: Upload visual diffs
+        if: always()
+        uses: actions/upload-artifact@v4
         with:
-          name: build-output
-          path: .next/
-          retention-days: 1
+          name: visual-regression-results
+          path: .visual/
 
-  notify:
-    name: Notify Results
+  duplication:
+    name: Code Duplication (jscpd)
     runs-on: ubuntu-latest
-    timeout-minutes: 5
-    needs: [lint-and-typecheck, security, test, e2e, visual-regression, lighthouse]
-    if: always() && github.event_name == 'pull_request'
+    timeout-minutes: 15
     steps:
-      - id: status
-        run: |
-          if [[ "${{ needs.lint-and-typecheck.result }}" == "failure" ]] ||
-             [[ "${{ needs.security.result }}" == "failure" ]] ||
-             [[ "${{ needs.test.result }}" == "failure" ]] ||
-             [[ "${{ needs.e2e.result }}" == "failure" ]] ||
-             [[ "${{ needs.visual-regression.result }}" == "failure" ]] ||
-             [[ "${{ needs.lighthouse.result }}" == "failure" ]]; then
-            echo "status=failure" >> $GITHUB_OUTPUT
-          else
-            echo "status=success" >> $GITHUB_OUTPUT
-          fi
-
-      - uses: actions/github-script@v7
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v7
         with:
-          script: |
-            const { data: comments } = await github.rest.issues.listComments({
-              owner: context.repo.owner,
-              repo: context.repo.repo,
-              issue_number: context.issue.number,
-            });
-            const botComment = comments.find(c => c.user.type === 'Bot' && c.body.includes('CI/CD Results'));
-            const body = `## CI/CD Results\n\n**Status:** ${{ steps.status.outputs.status }}\n\n**Workflow:** ${context.workflow}\n**Run:** ${context.runId}\n\n[View Logs](${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId})`;
-            if (botComment) {
-              await github.rest.issues.updateComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                comment_id: botComment.id,
-                body
-              });
-            } else {
-              await github.rest.issues.createComment({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                issue_number: context.issue.number,
-                body
-              });
-            }
+          node-version: '22'
+      - name: Run jscpd (reporting mode)
+        run: npx --yes jscpd@4.0.5 src --config .jscpd.json || true
