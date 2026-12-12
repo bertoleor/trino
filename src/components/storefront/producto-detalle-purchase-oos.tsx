@@ -42,7 +42,7 @@ const SHADE_OPTIONS: [ShadeOption, ...ShadeOption[]] = [
 		status: 'ÚLTIMAS 2 UNIDADES',
 		selected: false,
 		link: true,
-		color: '#FF75AE',
+		color: 'var(--pink)',
 	},
 	{
 		id: '03',

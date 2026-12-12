@@ -296,7 +296,7 @@ export function ProductoDetallePurchase({
 					whileHover={reduceMotion ? undefined : { scale: 1.01, x: 1, y: 1 }}
 					whileTap={reduceMotion ? undefined : { scale: 0.99 }}
 					transition={feedbackTransition}
-					className="flex-1 h-14 bg-ink text-cream border-ink border-[3px] shadow-[5px_5px_0px_#FF75AE] hover:shadow-[7px_7px_0px_#FF75AE] hover:-translate-x-[2px] hover:-translate-y-[2px] active:translate-x-0 active:translate-y-0 active:shadow-[2px_2px_0px_#FF75AE] transition-all flex items-center justify-center gap-3 px-6 font-label text-lg font-bold uppercase"
+					className="flex-1 h-14 bg-ink text-cream border-ink border-[3px] shadow-[5px_5px_0px_var(--pink)] hover:shadow-[7px_7px_0px_var(--pink)] hover:-translate-x-[2px] hover:-translate-y-[2px] active:translate-x-0 active:translate-y-0 active:shadow-[2px_2px_0px_var(--pink)] transition-all flex items-center justify-center gap-3 px-6 font-label text-lg font-bold uppercase"
 				>
 					<span>{t('cta.addToBag', { price: formatPriceARS(salePriceCents / 100, locale) })}</span>
 					<span className=" text-[22px]" aria-hidden="true">

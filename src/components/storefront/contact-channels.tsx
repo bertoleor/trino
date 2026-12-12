@@ -115,7 +115,7 @@ export function ContactChannels({ locale }: { locale: string }) {
 										? undefined
 										: {
 												y: -4,
-												boxShadow: '8px 8px 0px #17141B',
+												boxShadow: '8px 8px 0px var(--ink)',
 												transition: getFeedbackTransition(reduceMotion),
 											}
 								}

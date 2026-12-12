@@ -99,7 +99,7 @@ export function CartDrawerGlow({
 					initial={reduceMotion ? undefined : { x: 490 }}
 					animate={{ x: 0 }}
 					transition={getSceneTransition(reduceMotion)}
-					className="w-full max-w-[490px] h-full bg-cream flex flex-col shadow-[8px_0px_0px_#17141B] border-l-ink border-[3px]"
+					className="w-full max-w-[490px] h-full bg-cream flex flex-col shadow-[8px_0px_0px_var(--ink)] border-l-ink border-[3px]"
 				>
 					{/* Drawer Header */}
 					<motion.div

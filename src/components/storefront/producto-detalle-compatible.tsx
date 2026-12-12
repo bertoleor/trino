@@ -111,7 +111,7 @@ export function ProductoDetalleCompatible({ locale }: { locale: string }) {
 								...(reduceMotion ? { duration: 0.01 } : { duration: 0.16, ease: BRAND_EASE }),
 								delay: index * 0.06,
 							}}
-							whileHover={reduceMotion ? undefined : { y: -4, boxShadow: '6px 6px 0px #17141B' }}
+							whileHover={reduceMotion ? undefined : { y: -4, boxShadow: '6px 6px 0px var(--ink)' }}
 							className={`${product.bgColor} border-ink border-[3px] shadow-pop hover:shadow-pop-lg transition-all flex flex-col justify-between`}
 						>
 							<div>

@@ -143,6 +143,13 @@ function scanFile(filePath) {
 		// those colons are not CSS declarations and must not count as token violations.
 		const scanLine = line.replace(/\bsizes\s*=\s*"[^"]*"/g, '');
 
+		// Product swatch data (e.g. `shades: ['#FF75AE', ...]` in mock/product
+		// catalogs) describes the physical product's colors — data, not styling.
+		// Tokens cannot represent a third-party product shade; skip those lines.
+		if (/\b(?:shades?|swatches?)\s*:/.test(line)) {
+			return;
+		}
+
 		for (const [name, pattern] of Object.entries(patterns)) {
 			const matches = scanLine.match(pattern.regex);
 			if (matches) {

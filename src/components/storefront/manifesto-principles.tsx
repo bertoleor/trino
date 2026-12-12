@@ -88,7 +88,7 @@ export function ManifestoPrinciples({ locale: _locale }: { locale: string }) {
 				whileHover={
 					reduceMotion
 						? undefined
-						: { x: -4, y: -4, boxShadow: '7px 7px 0px #17141B', transition: feedbackTransition }
+						: { x: -4, y: -4, boxShadow: '7px 7px 0px var(--ink)', transition: feedbackTransition }
 				}
 				className={`${principle.bg} ${principle.textColor || 'text-ink'} rounded-xl border-ink border-[3px] p-6 shadow-pop-lg flex flex-col justify-between group ${principle.wide ? 'lg:col-span-2' : ''}`}
 			>

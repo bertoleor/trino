@@ -90,7 +90,7 @@ export function ProductoDetalleGalleryOOS({
 					transition={{ duration: 0.4, ease: BRAND_EASE, delay: 0.2 }}
 					className="absolute inset-0 flex items-center justify-center z-10 pointer-events-none p-4"
 				>
-					<div className="bg-ink text-cream border-ink border-[3px] border-cream py-3 px-8 shadow-[6px_6px_0px_#FF5A36] -rotate-3 uppercase tracking-tighter">
+					<div className="bg-ink text-cream border-ink border-[3px] border-cream py-3 px-8 shadow-[6px_6px_0px_var(--orange)] -rotate-3 uppercase tracking-tighter">
 						<p className="font-display text-3xl md:text-5xl font-black text-center text-lemon">
 							{t('soldOutBanner.title')}
 						</p>

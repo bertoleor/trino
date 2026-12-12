@@ -52,7 +52,7 @@ describe('T-lhci lighthouse CI gate', () => {
 		expect(c).toMatch(/tsc --noEmit/);
 		expect(c).toMatch(/eslint/);
 		expect(c).toMatch(/vitest run/);
-		expect(c).toMatch(/pnpm build/);
+		expect(c).toMatch(/npm run build/);
 	});
 
 	it('ci.yml includes drift guard gen types --local', () => {
