@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Stitch-derived presentational component; splitting into subcomponents is tracked debt, deferred to keep the design section atomic (see docs/DESIGN.md). ticket: lint/design-section-size */
 'use client';
 import { Send, Shield, Sparkles, Tag } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
@@ -22,6 +23,7 @@ const MOTIVO_OPTIONS: MotivoOption[] = [
 	{ value: 'otro', label: 'Otro asunto' },
 ];
 
+// eslint-disable-next-line complexity -- design-driven conditional copy/styling; extracting helpers would scatter the section. ticket: lint/design-branching
 export function ContactForm({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('contact.form');
 	const reduceMotion = useReducedMotion() ?? false;

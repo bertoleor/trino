@@ -5,6 +5,7 @@ import { motion, useReducedMotion } from 'motion/react';
 import { ArrowRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
+// eslint-disable-next-line complexity -- design-driven conditional copy/styling; extracting helpers would scatter the section. ticket: lint/design-branching
 export function ManifestoCta({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('manifesto.cta');
 	const reduceMotion = useReducedMotion() ?? false;

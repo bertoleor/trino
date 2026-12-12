@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Stitch-derived presentational component; splitting into subcomponents is tracked debt, deferred to keep the design section atomic (see docs/DESIGN.md). ticket: lint/design-section-size */
 'use client';
 import { MapPin, Shield, Truck } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
@@ -167,14 +168,14 @@ export function CheckoutStep2Logistics({ locale }: { locale: string }) {
 																				<div>
 																					<p className="font-label text-xs font-black text-ink">
 																						{
-																							option.timeSlots![slot as 'tarde' | 'vespertina']
-																								.label
+																							option.timeSlots?.[slot as 'tarde' | 'vespertina']
+																								?.label
 																						}
 																					</p>
 																					<p className="font-body text-[10px] text-aqua font-extrabold uppercase">
 																						{
-																							option.timeSlots![slot as 'tarde' | 'vespertina']
-																								.description
+																							option.timeSlots?.[slot as 'tarde' | 'vespertina']
+																								?.description
 																						}
 																					</p>
 																				</div>

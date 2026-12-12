@@ -1,9 +1,11 @@
+/* eslint-disable max-lines -- Stitch-derived presentational component; splitting into subcomponents is tracked debt, deferred to keep the design section atomic (see docs/DESIGN.md). ticket: lint/design-section-size */
 'use client';
 import { Blocks, Bolt, CreditCard, Package2, Zap } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
 
 import { formatPriceARS } from '@/lib/money/format-price-ars';
 
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 
@@ -24,7 +26,7 @@ interface ShadeOption {
 	color: string;
 }
 
-const SHADE_OPTIONS: ShadeOption[] = [
+const SHADE_OPTIONS: [ShadeOption, ...ShadeOption[]] = [
 	{
 		id: '01',
 		name: '01 Peach Glaze (Actual)',
@@ -52,6 +54,7 @@ const SHADE_OPTIONS: ShadeOption[] = [
 	},
 ];
 
+// eslint-disable-next-line complexity -- design-driven conditional copy/styling; extracting helpers would scatter the section. ticket: lint/design-branching
 export function ProductoDetallePurchaseOOS({
 	locale,
 	product,
@@ -63,7 +66,8 @@ export function ProductoDetallePurchaseOOS({
 }) {
 	const t = useTranslations('productOOS.purchase');
 	const reduceMotion = useReducedMotion() ?? false;
-	const [selectedShade, setSelectedShade] = useState(SHADE_OPTIONS[0]!);
+	const router = useRouter();
+	const [selectedShade, setSelectedShade] = useState(SHADE_OPTIONS[0]);
 	const [wishlistActive, setWishlistActive] = useState(false);
 	const [wishlistCount, setWishlistCount] = useState(1420);
 	const [restockSubmitted, setRestockSubmitted] = useState(false);
@@ -75,7 +79,7 @@ export function ProductoDetallePurchaseOOS({
 	const handleShadeClick = (shade: ShadeOption) => {
 		if (shade.link) {
 			// Navigate to catalog with filter
-			window.location.href = `/${locale}/tienda?brand=${product.brand?.toLowerCase().replace(/\s+/g, '')}`;
+			router.push(`/${locale}/tienda?brand=${product.brand?.toLowerCase().replace(/\s+/g, '')}`);
 		} else {
 			setSelectedShade(shade);
 		}

@@ -25,12 +25,12 @@ import http from 'k6/http';
  * Recovery: 30 VUs for 1 minute
  */
 
-export default function () {
+export default function loadTest() {
 	// Simular búsqueda de productos
 	const res = http.get('https://tu-dominio.com/api/search?q=test');
 
 	check(res, {
-		'status es 200': (_r) => r.status === 200,
+		'status es 200': (r) => r.status === 200,
 		'tiempo de respuesta < 200ms': (r) => r.timings.waiting < 200,
 	});
 

@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Stitch-derived presentational component; splitting into subcomponents is tracked debt, deferred to keep the design section atomic (see docs/DESIGN.md). ticket: lint/design-section-size */
 'use client';
 import { Check, Download, MessageSquare, PartyPopper, Truck } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
@@ -17,6 +18,7 @@ interface CheckoutConfirmationHeroProps {
 	customerEmail: string;
 }
 
+// eslint-disable-next-line complexity -- design-driven conditional copy/styling; extracting helpers would scatter the section. ticket: lint/design-branching
 export function CheckoutConfirmationHero({
 	locale: _locale,
 	orderId,

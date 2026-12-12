@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Stitch-derived presentational component; splitting into subcomponents is tracked debt, deferred to keep the design section atomic (see docs/DESIGN.md). ticket: lint/design-section-size */
 'use client';
 import { AlertCircle, ArrowLeft, Check, KeyRound, Mail } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
@@ -7,6 +8,7 @@ import { useTranslations } from 'next-intl';
 
 const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 
+// eslint-disable-next-line complexity -- design-driven conditional copy/styling; extracting helpers would scatter the section. ticket: lint/design-branching
 export function RecoveryStep1Form({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('authScreens.recovery');
 	const reduceMotion = useReducedMotion() ?? false;

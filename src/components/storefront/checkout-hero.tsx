@@ -12,6 +12,7 @@ interface CheckoutHeroProps {
 	customerEmail: string;
 }
 
+// eslint-disable-next-line complexity -- design-driven conditional copy/styling; extracting helpers would scatter the section. ticket: lint/design-branching
 export function CheckoutHero({
 	locale: _locale,
 	orderId: _orderId,

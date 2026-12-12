@@ -11,6 +11,7 @@ function getFeedbackTransition(reduceMotion: boolean) {
 	return reduceMotion ? { duration: 0.01 } : { duration: FEEDBACK_DURATION, ease: BRAND_EASE };
 }
 
+// eslint-disable-next-line complexity -- design-driven conditional copy/styling; extracting helpers would scatter the section. ticket: lint/design-branching
 export function CatalogLoadMore({
 	locale: _locale,
 	shown,

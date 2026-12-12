@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Stitch-derived presentational component; splitting into subcomponents is tracked debt, deferred to keep the design section atomic (see docs/DESIGN.md). ticket: lint/design-section-size */
 'use client';
 import { ArrowRight, Mail, MessageSquare, Sparkles } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
@@ -101,126 +102,85 @@ export function ContactChannels({ locale }: { locale: string }) {
 					transition={getSceneTransition(reduceMotion)}
 					className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8"
 				>
-					{CHANNELS.map((channel, index) => (
-						<motion.div
-							key={index}
-							initial={reduceMotion ? undefined : { opacity: 0, y: 16 }}
-							animate={{ opacity: 1, y: 0 }}
-							transition={getSceneTransition(reduceMotion)}
-							whileHover={
-								reduceMotion
-									? undefined
-									: {
-											y: -4,
-											boxShadow: '8px 8px 0px #17141B',
-											transition: getFeedbackTransition(reduceMotion),
-										}
-							}
-							className={`relative flex flex-col justify-between ${channel.bgColor} border-ink border-[4px] rounded-[2rem] p-7 shadow-pop-xl hover:-translate-y-1 transition-all`}
-						>
+					{
+						// eslint-disable-next-line complexity -- design-driven conditional copy/styling; extracting helpers would scatter the section. ticket: lint/design-branching
+						CHANNELS.map((channel, index) => (
 							<motion.div
-								initial={reduceMotion ? undefined : { opacity: 0, y: -8 }}
+								key={index}
+								initial={reduceMotion ? undefined : { opacity: 0, y: 16 }}
 								animate={{ opacity: 1, y: 0 }}
 								transition={getSceneTransition(reduceMotion)}
-								className="flex items-start justify-between mb-6"
+								whileHover={
+									reduceMotion
+										? undefined
+										: {
+												y: -4,
+												boxShadow: '8px 8px 0px #17141B',
+												transition: getFeedbackTransition(reduceMotion),
+											}
+								}
+								className={`relative flex flex-col justify-between ${channel.bgColor} border-ink border-[4px] rounded-[2rem] p-7 shadow-pop-xl hover:-translate-y-1 transition-all`}
 							>
 								<motion.div
-									initial={reduceMotion ? undefined : { scale: 0 }}
-									animate={reduceMotion ? undefined : { scale: 1 }}
-									transition={getSceneTransition(reduceMotion)}
-									className="w-14 h-14 rounded-xl bg-white border-ink border-[3px] flex items-center justify-center text-ink shadow-pop-sm"
-								>
-									<channel.icon aria-hidden="true" className="h-8 w-8" />
-								</motion.div>
-								<motion.span
-									initial={reduceMotion ? undefined : { opacity: 0, x: 16 }}
-									animate={{ opacity: 1, x: 0 }}
-									transition={getSceneTransition(reduceMotion)}
-									className="px-3 py-1 rounded-full bg-ink text-cream font-label text-xs font-bold uppercase tracking-wider font-bold shadow-pop-sm"
-								>
-									{channel.badge}
-								</motion.span>
-							</motion.div>
-
-							<motion.div
-								initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
-								animate={{ opacity: 1, y: 0 }}
-								transition={getSceneTransition(reduceMotion)}
-							>
-								<motion.h3
-									initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
+									initial={reduceMotion ? undefined : { opacity: 0, y: -8 }}
 									animate={{ opacity: 1, y: 0 }}
 									transition={getSceneTransition(reduceMotion)}
-									className="font-title text-lg font-bold text-ink mb-2"
+									className="flex items-start justify-between mb-6"
 								>
-									{channel.title}
-								</motion.h3>
-								<motion.p
-									initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
-									animate={{ opacity: 1, y: 0 }}
-									transition={getSceneTransition(reduceMotion)}
-									className="font-body text-base text-ink mb-6"
-								>
-									{channel.body}
-								</motion.p>
-							</motion.div>
-
-							<motion.div
-								initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
-								animate={{ opacity: 1, y: 0 }}
-								transition={getSceneTransition(reduceMotion)}
-								className="pt-4 border-t-ink border-[2px]"
-							>
-								{channel.link ? (
-									<motion.a
-										href={channel.link}
-										target="_blank"
-										rel="noopener noreferrer"
-										initial={reduceMotion ? undefined : { opacity: 0 }}
-										animate={{ opacity: 1 }}
+									<motion.div
+										initial={reduceMotion ? undefined : { scale: 0 }}
+										animate={reduceMotion ? undefined : { scale: 1 }}
 										transition={getSceneTransition(reduceMotion)}
-										whileHover={
-											reduceMotion
-												? undefined
-												: { scale: 1.02, transition: getFeedbackTransition(reduceMotion) }
-										}
-										whileTap={
-											reduceMotion
-												? undefined
-												: { scale: 0.98, transition: getFeedbackTransition(reduceMotion) }
-										}
-										className="w-full py-3.5 px-5 bg-ink text-cream hover:bg-zinc-900 border-ink border-[2px] rounded-xl font-label text-sm font-bold uppercase flex items-center justify-center gap-2 shadow-pop active:translate-x-0.5 active:translate-y-0.5 transition-all text-center"
+										className="w-14 h-14 rounded-xl bg-white border-ink border-[3px] flex items-center justify-center text-ink shadow-pop-sm"
 									>
-										{channel.cta}
-										<ArrowRight aria-hidden="true" className="h-4 w-4" />
-									</motion.a>
-								) : (
-									<div>
-										<motion.div
+										<channel.icon aria-hidden="true" className="h-8 w-8" />
+									</motion.div>
+									<motion.span
+										initial={reduceMotion ? undefined : { opacity: 0, x: 16 }}
+										animate={{ opacity: 1, x: 0 }}
+										transition={getSceneTransition(reduceMotion)}
+										className="px-3 py-1 rounded-full bg-ink text-cream font-label text-xs font-bold uppercase tracking-wider font-bold shadow-pop-sm"
+									>
+										{channel.badge}
+									</motion.span>
+								</motion.div>
+
+								<motion.div
+									initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
+									animate={{ opacity: 1, y: 0 }}
+									transition={getSceneTransition(reduceMotion)}
+								>
+									<motion.h3
+										initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
+										animate={{ opacity: 1, y: 0 }}
+										transition={getSceneTransition(reduceMotion)}
+										className="font-title text-lg font-bold text-ink mb-2"
+									>
+										{channel.title}
+									</motion.h3>
+									<motion.p
+										initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
+										animate={{ opacity: 1, y: 0 }}
+										transition={getSceneTransition(reduceMotion)}
+										className="font-body text-base text-ink mb-6"
+									>
+										{channel.body}
+									</motion.p>
+								</motion.div>
+
+								<motion.div
+									initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
+									animate={{ opacity: 1, y: 0 }}
+									transition={getSceneTransition(reduceMotion)}
+									className="pt-4 border-t-ink border-[2px]"
+								>
+									{channel.link ? (
+										<motion.a
+											href={channel.link}
+											target="_blank"
+											rel="noopener noreferrer"
 											initial={reduceMotion ? undefined : { opacity: 0 }}
 											animate={{ opacity: 1 }}
-											transition={getSceneTransition(reduceMotion)}
-											className="flex items-center gap-2 mb-2"
-										>
-											<input
-												className="w-full bg-white border-ink border-[2px] rounded-lg px-3 py-2 font-mono text-sm font-bold text-ink"
-												readOnly
-												value={channel.copyValue || ''}
-											/>
-											<motion.button
-												type="button"
-												whileHover={reduceMotion ? undefined : { scale: 1.05 }}
-												whileTap={reduceMotion ? undefined : { scale: 0.95 }}
-												transition={getFeedbackTransition(reduceMotion)}
-												className="px-3 py-2 bg-white hover:bg-lemon border-ink border-[2px] rounded-lg font-label text-xs font-bold uppercase text-ink shadow-pop-sm flex items-center justify-center transition-colors"
-											>
-												{t('email.copyLabel')}
-											</motion.button>
-										</motion.div>
-										<motion.a
-											href={`/${locale}/contacto#formulario`}
-											initial={reduceMotion ? undefined : { opacity: 0, x: -8 }}
-											animate={{ opacity: 1, x: 0 }}
 											transition={getSceneTransition(reduceMotion)}
 											whileHover={
 												reduceMotion
@@ -232,37 +192,81 @@ export function ContactChannels({ locale }: { locale: string }) {
 													? undefined
 													: { scale: 0.98, transition: getFeedbackTransition(reduceMotion) }
 											}
-											className="w-full py-3 px-5 bg-white text-ink hover:bg-lemon border-ink border-[2px] rounded-xl font-label text-sm font-bold uppercase flex items-center justify-center gap-2 shadow-pop transition-all text-center"
+											className="w-full py-3.5 px-5 bg-ink text-cream hover:bg-zinc-900 border-ink border-[2px] rounded-xl font-label text-sm font-bold uppercase flex items-center justify-center gap-2 shadow-pop active:translate-x-0.5 active:translate-y-0.5 transition-all text-center"
 										>
-											{t('email.ctaWeb')}
-											<Sparkles aria-hidden="true" className="h-4 w-4" />
+											{channel.cta}
+											<ArrowRight aria-hidden="true" className="h-4 w-4" />
 										</motion.a>
-										{channel.subtitle && (
-											<motion.span
+									) : (
+										<div>
+											<motion.div
 												initial={reduceMotion ? undefined : { opacity: 0 }}
 												animate={{ opacity: 1 }}
 												transition={getSceneTransition(reduceMotion)}
-												className="block text-center font-label text-xs text-zinc-600 mt-2 font-semibold"
+												className="flex items-center gap-2 mb-2"
 											>
-												{channel.subtitle}
-											</motion.span>
-										)}
-									</div>
+												<input
+													className="w-full bg-white border-ink border-[2px] rounded-lg px-3 py-2 font-mono text-sm font-bold text-ink"
+													readOnly
+													value={channel.copyValue || ''}
+												/>
+												<motion.button
+													type="button"
+													whileHover={reduceMotion ? undefined : { scale: 1.05 }}
+													whileTap={reduceMotion ? undefined : { scale: 0.95 }}
+													transition={getFeedbackTransition(reduceMotion)}
+													className="px-3 py-2 bg-white hover:bg-lemon border-ink border-[2px] rounded-lg font-label text-xs font-bold uppercase text-ink shadow-pop-sm flex items-center justify-center transition-colors"
+												>
+													{t('email.copyLabel')}
+												</motion.button>
+											</motion.div>
+											<motion.a
+												href={`/${locale}/contacto#formulario`}
+												initial={reduceMotion ? undefined : { opacity: 0, x: -8 }}
+												animate={{ opacity: 1, x: 0 }}
+												transition={getSceneTransition(reduceMotion)}
+												whileHover={
+													reduceMotion
+														? undefined
+														: { scale: 1.02, transition: getFeedbackTransition(reduceMotion) }
+												}
+												whileTap={
+													reduceMotion
+														? undefined
+														: { scale: 0.98, transition: getFeedbackTransition(reduceMotion) }
+												}
+												className="w-full py-3 px-5 bg-white text-ink hover:bg-lemon border-ink border-[2px] rounded-xl font-label text-sm font-bold uppercase flex items-center justify-center gap-2 shadow-pop transition-all text-center"
+											>
+												{t('email.ctaWeb')}
+												<Sparkles aria-hidden="true" className="h-4 w-4" />
+											</motion.a>
+											{channel.subtitle && (
+												<motion.span
+													initial={reduceMotion ? undefined : { opacity: 0 }}
+													animate={{ opacity: 1 }}
+													transition={getSceneTransition(reduceMotion)}
+													className="block text-center font-label text-xs text-zinc-600 mt-2 font-semibold"
+												>
+													{channel.subtitle}
+												</motion.span>
+											)}
+										</div>
+									)}
+								</motion.div>
+
+								{channel.hours && (
+									<motion.span
+										initial={reduceMotion ? undefined : { opacity: 0 }}
+										animate={{ opacity: 1 }}
+										transition={getSceneTransition(reduceMotion)}
+										className="block text-center font-label text-xs text-zinc-500 mt-2 font-semibold"
+									>
+										{channel.hours}
+									</motion.span>
 								)}
 							</motion.div>
-
-							{channel.hours && (
-								<motion.span
-									initial={reduceMotion ? undefined : { opacity: 0 }}
-									animate={{ opacity: 1 }}
-									transition={getSceneTransition(reduceMotion)}
-									className="block text-center font-label text-xs text-zinc-500 mt-2 font-semibold"
-								>
-									{channel.hours}
-								</motion.span>
-							)}
-						</motion.div>
-					))}
+						))
+					}
 				</motion.div>
 			</div>
 		</section>

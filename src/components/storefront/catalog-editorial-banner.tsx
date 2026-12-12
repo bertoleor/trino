@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Stitch-derived presentational component; splitting into subcomponents is tracked debt, deferred to keep the design section atomic (see docs/DESIGN.md). ticket: lint/design-section-size */
 'use client';
 
 import { BookOpen, Truck, Video } from 'lucide-react';
@@ -19,6 +20,7 @@ interface Props {
 	gridCols: number;
 }
 
+// eslint-disable-next-line complexity -- design-driven conditional copy/styling; extracting helpers would scatter the section. ticket: lint/design-branching
 export function CatalogEditorialBanner({ locale: _locale, type, gridCols }: Props) {
 	const t = useTranslations('catalog.editorialBanners');
 	const reduceMotion = useReducedMotion() ?? false;

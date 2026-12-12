@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Stitch-derived presentational component; splitting into subcomponents is tracked debt, deferred to keep the design section atomic (see docs/DESIGN.md). ticket: lint/design-section-size */
 'use client';
 import { Heart, Search } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';

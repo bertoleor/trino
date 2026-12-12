@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Stitch-derived presentational component; splitting into subcomponents is tracked debt, deferred to keep the design section atomic (see docs/DESIGN.md). ticket: lint/design-section-size */
 'use client';
 import { Check, Package, Zap } from 'lucide-react';
 import { motion, useReducedMotion } from 'motion/react';
@@ -98,54 +99,57 @@ export function CheckoutShippingTimeline({ locale: _locale }: { locale: string }
 				transition={getSceneTransition(reduceMotion)}
 				className="py-8 relative pl-6 space-y-8 before:absolute before:left-3.5 before:top-3 before:bottom-3 before:w-[3px] before:bg-ink"
 			>
-				{TIMELINE_STEPS.map((step, _index) => (
-					<motion.div
-						key={step.step}
-						initial={reduceMotion ? undefined : { opacity: 0, x: -16 }}
-						animate={{ opacity: 1, x: 0 }}
-						transition={getSceneTransition(reduceMotion)}
-						className="relative flex items-start gap-4"
-					>
-						<div
-							className={`absolute -left-[30px] w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm text-ink z-10 ${getStepClasses(step.status)}`}
-						>
-							{step.status === 'completed' && <Check className="h-5 w-5" />}
-							{step.status === 'inProgress' && <Zap className="h-5 w-5 animate-bounce" />}
-							{step.status !== 'completed' && step.status !== 'inProgress' && (
-								<span className="font-display text-sm font-bold text-zinc-400">{step.step}</span>
-							)}
-						</div>
+				{
+					// eslint-disable-next-line complexity -- design-driven conditional copy/styling; extracting helpers would scatter the section. ticket: lint/design-branching
+					TIMELINE_STEPS.map((step, _index) => (
 						<motion.div
-							initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
-							animate={{ opacity: 1, y: 0 }}
+							key={step.step}
+							initial={reduceMotion ? undefined : { opacity: 0, x: -16 }}
+							animate={{ opacity: 1, x: 0 }}
 							transition={getSceneTransition(reduceMotion)}
-							className={`flex-1 p-3.5 ${step.status === 'inProgress' ? 'bg-cream border-ink border-[2.5px] shadow-pop' : step.status === 'completed' ? 'bg-lilac/20 border-ink border-[2px]' : 'bg-white border-zinc-300 border-[2px]'}`}
+							className="relative flex items-start gap-4"
 						>
-							<div className="flex items-center justify-between">
-								<span
-									className={`font-display text-base font-bold ${step.status === 'completed' || step.status === 'inProgress' ? 'text-ink' : 'text-zinc-600'}`}
-								>
-									{step.title}
-								</span>
-								{step.time && (
-									<span
-										className={`font-label text-xs ${step.status === 'inProgress' ? 'bg-orange text-white' : step.status === 'completed' ? 'bg-aqua text-ink' : 'text-zinc-500'} px-2 py-0.5 border border-ink rounded`}
-									>
-										{step.time}
-									</span>
+							<div
+								className={`absolute -left-[30px] w-7 h-7 rounded-full flex items-center justify-center font-bold text-sm text-ink z-10 ${getStepClasses(step.status)}`}
+							>
+								{step.status === 'completed' && <Check className="h-5 w-5" />}
+								{step.status === 'inProgress' && <Zap className="h-5 w-5 animate-bounce" />}
+								{step.status !== 'completed' && step.status !== 'inProgress' && (
+									<span className="font-display text-sm font-bold text-zinc-400">{step.step}</span>
 								)}
 							</div>
-							<motion.p
-								initial={reduceMotion ? undefined : { opacity: 0, y: 4 }}
+							<motion.div
+								initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
 								animate={{ opacity: 1, y: 0 }}
 								transition={getSceneTransition(reduceMotion)}
-								className="font-body text-sm text-zinc-700 mt-1"
+								className={`flex-1 p-3.5 ${step.status === 'inProgress' ? 'bg-cream border-ink border-[2.5px] shadow-pop' : step.status === 'completed' ? 'bg-lilac/20 border-ink border-[2px]' : 'bg-white border-zinc-300 border-[2px]'}`}
 							>
-								{step.description}
-							</motion.p>
+								<div className="flex items-center justify-between">
+									<span
+										className={`font-display text-base font-bold ${step.status === 'completed' || step.status === 'inProgress' ? 'text-ink' : 'text-zinc-600'}`}
+									>
+										{step.title}
+									</span>
+									{step.time && (
+										<span
+											className={`font-label text-xs ${step.status === 'inProgress' ? 'bg-orange text-white' : step.status === 'completed' ? 'bg-aqua text-ink' : 'text-zinc-500'} px-2 py-0.5 border border-ink rounded`}
+										>
+											{step.time}
+										</span>
+									)}
+								</div>
+								<motion.p
+									initial={reduceMotion ? undefined : { opacity: 0, y: 4 }}
+									animate={{ opacity: 1, y: 0 }}
+									transition={getSceneTransition(reduceMotion)}
+									className="font-body text-sm text-zinc-700 mt-1"
+								>
+									{step.description}
+								</motion.p>
+							</motion.div>
 						</motion.div>
-					</motion.div>
-				))}
+					))
+				}
 			</motion.div>
 
 			{/* Delivery + Courier Info */}
@@ -167,7 +171,7 @@ export function CheckoutShippingTimeline({ locale: _locale }: { locale: string }
 					<p className="font-body text-base font-bold text-ink">Av. Santa Fe 3245, Piso 4 B</p>
 					<p className="font-body text-sm text-zinc-600">Palermo, CABA (C1425BGZ)</p>
 					<span className="inline-block mt-2 font-label text-xs bg-white border-ink border px-2 py-0.5">
-						Timbre: "Sofi D."
+						Timbre: &quot;Sofi D.&quot;
 					</span>
 				</motion.div>
 

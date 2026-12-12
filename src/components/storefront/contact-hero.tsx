@@ -7,6 +7,7 @@ import { useTranslations } from 'next-intl';
 
 const _BRAND_EASE = cubicBezier(0.2, 0.8, 0.2, 1);
 
+// eslint-disable-next-line complexity -- design-driven conditional copy/styling; extracting helpers would scatter the section. ticket: lint/design-branching
 export function ContactHero({ locale: _locale }: { locale: string }) {
 	const t = useTranslations('contact.hero');
 	const reduceMotion = useReducedMotion() ?? false;

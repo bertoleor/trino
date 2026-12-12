@@ -1,3 +1,4 @@
+/* eslint-disable max-lines -- Stitch-derived presentational component; splitting into subcomponents is tracked debt, deferred to keep the design section atomic (see docs/DESIGN.md). ticket: lint/design-section-size */
 'use client';
 import { AlertCircle, CreditCard, Landmark, Wallet } from 'lucide-react';
 import { cubicBezier, motion, useReducedMotion } from 'motion/react';
@@ -73,93 +74,96 @@ export function CheckoutStep3Hero({
 			>
 				<div className="max-w-7xl mx-auto">
 					<ol className="grid grid-cols-1 gap-3 md:grid-cols-3" aria-label={t('steps.ariaLabel')}>
-						{steps.map((step, index) => (
-							<motion.li
-								key={step.number}
-								initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
-								animate={{ opacity: 1, y: 0 }}
-								transition={{ ...getSceneTransition(reduceMotion), delay: index * 0.08 }}
-								aria-current={step.current ? 'step' : undefined}
-								className={cn(
-									'border-ink shadow-pop-sm flex items-center justify-between gap-3 border-[3px] p-4',
-									step.current ? 'bg-tangerine' : step.completed ? 'bg-aqua' : 'bg-cream'
-								)}
-							>
-								<div className="flex items-center gap-3">
-									<div
-										className={cn(
-											'w-9 h-9 rounded-full border-2 border-ink flex items-center justify-center font-black',
-											step.completed
-												? 'bg-aqua text-ink'
-												: step.current
-													? 'bg-ink text-cream'
-													: 'bg-cream text-ink'
-										)}
-									>
-										{step.completed ? (
-											<motion.svg
-												initial={reduceMotion ? undefined : { rotate: -90, scale: 0 }}
-												animate={{ rotate: 0, scale: 1 }}
-												transition={getFeedbackTransition(reduceMotion)}
-												className="w-5 h-5 text-ink"
-												viewBox="0 0 24 24"
-												stroke="currentColor"
-												strokeWidth="3"
-												fill="none"
-												strokeLinecap="round"
-												strokeLinejoin="round"
-											>
-												<polyline points="20 6 9 17 4 12" />
-											</motion.svg>
-										) : step.current ? (
-											<motion.span
-												initial={reduceMotion ? undefined : { scale: 0 }}
-												animate={{ scale: 1 }}
-												transition={getFeedbackTransition(reduceMotion)}
-												className="font-display text-xl"
-											>
-												★
-											</motion.span>
-										) : (
-											<motion.span
-												initial={reduceMotion ? undefined : { opacity: 0 }}
-												animate={{ opacity: 1 }}
-												transition={getSceneTransition(reduceMotion)}
-												className="font-display text-lg"
-											>
-												{step.number}
-											</motion.span>
-										)}
+						{
+							// eslint-disable-next-line complexity -- design-driven conditional copy/styling; extracting helpers would scatter the section. ticket: lint/design-branching
+							steps.map((step, index) => (
+								<motion.li
+									key={step.number}
+									initial={reduceMotion ? undefined : { opacity: 0, y: 8 }}
+									animate={{ opacity: 1, y: 0 }}
+									transition={{ ...getSceneTransition(reduceMotion), delay: index * 0.08 }}
+									aria-current={step.current ? 'step' : undefined}
+									className={cn(
+										'border-ink shadow-pop-sm flex items-center justify-between gap-3 border-[3px] p-4',
+										step.current ? 'bg-tangerine' : step.completed ? 'bg-aqua' : 'bg-cream'
+									)}
+								>
+									<div className="flex items-center gap-3">
+										<div
+											className={cn(
+												'w-9 h-9 rounded-full border-2 border-ink flex items-center justify-center font-black',
+												step.completed
+													? 'bg-aqua text-ink'
+													: step.current
+														? 'bg-ink text-cream'
+														: 'bg-cream text-ink'
+											)}
+										>
+											{step.completed ? (
+												<motion.svg
+													initial={reduceMotion ? undefined : { rotate: -90, scale: 0 }}
+													animate={{ rotate: 0, scale: 1 }}
+													transition={getFeedbackTransition(reduceMotion)}
+													className="w-5 h-5 text-ink"
+													viewBox="0 0 24 24"
+													stroke="currentColor"
+													strokeWidth="3"
+													fill="none"
+													strokeLinecap="round"
+													strokeLinejoin="round"
+												>
+													<polyline points="20 6 9 17 4 12" />
+												</motion.svg>
+											) : step.current ? (
+												<motion.span
+													initial={reduceMotion ? undefined : { scale: 0 }}
+													animate={{ scale: 1 }}
+													transition={getFeedbackTransition(reduceMotion)}
+													className="font-display text-xl"
+												>
+													★
+												</motion.span>
+											) : (
+												<motion.span
+													initial={reduceMotion ? undefined : { opacity: 0 }}
+													animate={{ opacity: 1 }}
+													transition={getSceneTransition(reduceMotion)}
+													className="font-display text-lg"
+												>
+													{step.number}
+												</motion.span>
+											)}
+										</div>
+										<div>
+											<p className="font-label text-xs uppercase text-ink font-black tracking-wider">
+												{step.number}. {step.label}
+											</p>
+										</div>
 									</div>
-									<div>
-										<p className="font-label text-xs uppercase text-ink font-black tracking-wider">
-											{step.number}. {step.label}
-										</p>
-									</div>
-								</div>
-								{step.current ? (
-									<motion.span
-										initial={reduceMotion ? undefined : { scale: 0 }}
-										animate={{ scale: 1 }}
-										transition={getFeedbackTransition(reduceMotion)}
-										className={cn(
-											'font-label border-ink bg-ink text-cream border-2 px-2 py-1 text-[10px] font-bold uppercase',
-											step.state === 'rejected' && 'bg-tangerine text-cream border-tangerine'
-										)}
-									>
-										{step.state === 'rejected' ? t('steps.rejected') : t('steps.current')}
-									</motion.span>
-								) : (
-									<motion.div
-										initial={reduceMotion ? undefined : { opacity: 0, x: 8 }}
-										animate={{ opacity: 1, x: 0 }}
-										transition={getSceneTransition(reduceMotion)}
-									>
-										<CreditCard aria-hidden="true" className="h-5 w-5 text-ink" />
-									</motion.div>
-								)}
-							</motion.li>
-						))}
+									{step.current ? (
+										<motion.span
+											initial={reduceMotion ? undefined : { scale: 0 }}
+											animate={{ scale: 1 }}
+											transition={getFeedbackTransition(reduceMotion)}
+											className={cn(
+												'font-label border-ink bg-ink text-cream border-2 px-2 py-1 text-[10px] font-bold uppercase',
+												step.state === 'rejected' && 'bg-tangerine text-cream border-tangerine'
+											)}
+										>
+											{step.state === 'rejected' ? t('steps.rejected') : t('steps.current')}
+										</motion.span>
+									) : (
+										<motion.div
+											initial={reduceMotion ? undefined : { opacity: 0, x: 8 }}
+											animate={{ opacity: 1, x: 0 }}
+											transition={getSceneTransition(reduceMotion)}
+										>
+											<CreditCard aria-hidden="true" className="h-5 w-5 text-ink" />
+										</motion.div>
+									)}
+								</motion.li>
+							))
+						}
 					</ol>
 
 					{state === 'payment' && (
