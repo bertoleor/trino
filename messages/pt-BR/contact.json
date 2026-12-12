@@ -1,0 +1,153 @@
+{
+  "hero": {
+    "badge": "CENTRO DE AJUDA E SUPORTE ✦ TRINO. CARE",
+    "titleLead": "Bora conversar. Sem rodeios, sem ",
+    "titleAccent": "respostas automáticas",
+    "body": "Dúvida no pedido? Precisa de ajuda no tom? Criadora querendo collab? Pessoas reais, fãs de makeup, te respondem.",
+    "searchPlaceholder": "Busca uma dúvida (ex. troca de tom, envio, refill, vegano)...",
+    "topSearches": [
+      "Garantia de tom",
+      "Tempos de envio",
+      "Compra em atacado",
+      "Pedido duo"
+    ],
+    "search": "Buscar"
+  },
+  "channels": {
+    "eyebrow": "CANAIS OFICIAIS 100% HUMANOS",
+    "title": "Escolhe como prefere falar com a gente",
+    "muaOnline": "Time de MUA online agora",
+    "whatsapp": {
+      "icon": "chat",
+      "badge": "RESPOSTA IMEDIATA",
+      "title": "WhatsApp com Makeup Artist",
+      "body": "Manda foto da tua pele ou swatches que curtiste. Uma pro te guia em 5 min pro teu tom exato.",
+      "cta": "Chamar no WhatsApp",
+      "hours": "Seg a Sáb 9h às 20h"
+    },
+    "email": {
+      "icon": "mark_email_read",
+      "badge": "24H ÚTEIS",
+      "title": "Email e Suporte Pedidos",
+      "body": "Mudança de endereço, rastreio de pacotes despachados, nota fiscal ou devolução de produto sem custo.",
+      "copyLabel": "Copiar email",
+      "copySuccess": "Copiado",
+      "ctaWeb": "Abrir Ticket Web",
+      "address": "hola@trinobeauty.com"
+    },
+    "pro": {
+      "icon": "auto_awesome",
+      "badge": "COMMUNITY & PRO",
+      "title": "Criadores e Alianças B2B",
+      "body": "Faz conteúdo de beleza real? Tem concept store ou estúdio de maquiagem e quer Trino no catálogo?",
+      "cta": "Escrever pra Alianças",
+      "subtitle": "PR Kits, Descontos PRO e Atacado"
+    }
+  },
+  "form": {
+    "badge": "RÁPIDO E DIRETO",
+    "title": "Deixa tua dúvida com a gente",
+    "body": "A gente te responde no email em menos de 24h úteis. Zero resposta de bot.",
+    "motivo": {
+      "label": "Sobre o que quer falar?",
+      "required": "*",
+      "placeholder": "Escolhe uma opção...",
+      "options": {
+        "pedido": "Dúvida sobre status do meu pedido",
+        "tono": "Ajuda de uma MUA pra achar meu tom ideal",
+        "ingredientes": "Dúvidas sobre ingredientes, fórmulas e Refill",
+        "cambio": "Garantia de troca grátis de produto",
+        "colab": "Colab de conteúdo / Imprensa / PRO",
+        "otro": "Outro assunto"
+      }
+    },
+    "name": {
+      "label": "Teu Nome Completo",
+      "required": "*",
+      "placeholder": "Ex. Sofia Rossi"
+    },
+    "email": {
+      "label": "Teu Email",
+      "required": "*",
+      "placeholder": "sofia@glam.com"
+    },
+    "order": {
+      "label": "Número do Pedido",
+      "optional": "(Opcional)",
+      "placeholder": "Ex. #TRN-88492"
+    },
+    "message": {
+      "label": "Em que a gente pode te ajudar?",
+      "required": "*",
+      "placeholder": "Conta pra gente o que precisas. Se for por tom, diz qual base ou subtom costumas usar..."
+    },
+    "attachPhoto": "Quero anexar foto da minha pele ou do produto (vão pedir a foto no primeiro reply pra cuidar da tua privacidade).",
+    "submit": "ENVIAR MENSAGEM",
+    "success": "✦ Mensagem recebida! Mandamos uma cópia pro teu email e a gente te responde rapidinho.",
+    "note": "A gente responde em menos de 24h úteis. Zero spam, combinado."
+  },
+  "faq": {
+    "eyebrow": "RESOLVE EM 30 SEGUNDOS",
+    "title": "Perguntas Frequentes",
+    "body": "Respostas transparentes sobre como funciona comprar na Trino, garantias e recargas.",
+    "tabs": [
+      "Todas",
+      "Envios e Entregas",
+      "Tons e Fórmulas",
+      "Preços e Atacado",
+      "Garantia e Trocas"
+    ],
+    "items": [
+      {
+        "id": "cambios-tonos",
+        "category": "cambios tonos",
+        "number": "01",
+        "question": "Como funciona a garantia de troca de tom grátis?",
+        "answer": "Comprar maquiagem online às vezes gera dúvida se o tom vai ficar igual na tua pele. Na Trino a gente criou a <strong>Garantia Tom Perfeito 30 Dias</strong>: Tu testa o produto tranquila até 30 dias depois de receber. Se não combinar com teu subtom, a gente te escreve pro suporte e combina o retorno e o envio do tom certo <strong>100% sem custo de logística</strong>."
+      },
+      {
+        "id": "envios",
+        "category": "envios",
+        "number": "02",
+        "question": "Quanto tempo demora pra chegar meu pedido e quanto custa o frete?",
+        "answer": "Todos os envios vão com embalagem protegida e rastreio em tempo real: <strong>Frete Express (AMBA / CABA)</strong>: 24 a 48h úteis. Grátis em compras acima de $35.000 ARS. <strong>Frete pro Brasil todo</strong>: 3 a 5 dias úteis. Com tracking em tempo real via WhatsApp e email."
+      },
+      {
+        "id": "mayoristas",
+        "category": "mayoristas",
+        "number": "03",
+        "question": "Vocês têm venda no atacado ou preços especiais pra maquiadoras e revendedoras?",
+        "answer": "Sim! Tem um canal atacado e programa especial pra revendedoras, salões e makeup artists independentes: <strong>Mínimo de compra acessível</strong>: A partir de 15 unidades sortidas tu ganha 30% a 45% de desconto sobre o preço de tabela. <strong>Catálogo e lista em PDF</strong>: Manda zap pra gente ou seleciona a opção 'Colaboração / PRO' no formulário pra receber a lista atualizada na hora."
+      },
+      {
+        "id": "tonos",
+        "category": "tonos",
+        "number": "04",
+        "question": "Os produtos servem pra todo tipo de pele?",
+        "answer": "Nossas fórmulas são pensadas pra peles secas, mistas e oleosas, com texturas leves, construíveis e acabamento modulável. Recomendamos sempre fazer teste de parche antes se tens tendência a alergia ou reatividade na pele. Podes falar com nossa equipe de MUA no WhatsApp pra receber assessoria personalizada pro teu tipo de pele antes de escolher."
+      },
+      {
+        "id": "envios-cambios",
+        "category": "envios cambios",
+        "number": "05",
+        "question": "Posso fazer um pedido compartilhado com uma amiga pro frete grátis?",
+        "answer": "Pode! No carrinho tu ativa o <strong>Modo Pedido Duo</strong>. Gera um link de carrito conjunto, cada uma escolhe seus produtos e tons, somam o valor pra passar os $35.000 ARS e desbloquear o frete bonificado grátis, e a gente manda as duas caixas identificadas individualmente pro mesmo endereço."
+      }
+    ],
+    "cta": {
+      "title": "Não achou o que procurava?",
+      "body": "A gente tá online agora mesmo pra tirar qualquer dúvida.",
+      "cta": "Chamar ao vivo"
+    }
+  },
+  "commitment": {
+    "badge": "COMPROMISSO TRINO",
+    "title": "Se não te apaixonar, a gente resolve sem letra miúda.",
+    "body": "A gente acredita em cosmética divertida, direta e honesta. A gente bota a cara em cada fórmula com garantias reais pra tu comprares tranquila.",
+    "pillars": [
+      { "icon": "published_with_changes", "title": "Troca Grátis", "desc": "30 dias pra testar teu tom" },
+      { "icon": "face_3", "title": "MUA Humana", "desc": "Assessoria real 1 a 1" },
+      { "icon": "verified_user", "title": "Compra 100% Segura", "desc": "Pagamento criptografado e estoque local" }
+    ]
+  }
+}

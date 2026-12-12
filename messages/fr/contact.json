@@ -1,0 +1,153 @@
+{
+  "hero": {
+    "badge": "CENTRE D'AIDE ET SUPPORT ✦ TRINO. CARE",
+    "titleLead": "Parlons. Sans détours, sans ",
+    "titleAccent": "réponses automatiques",
+    "body": "Une question sur ta commande ? Besoin de conseils pour ta teinte ? Créatrice qui veut collaborer ? De vraies personnes, fans de makeup, te répondent.",
+    "searchPlaceholder": "Cherche une question (ex. échange teinte, livraison, recharge, vegan)...",
+    "topSearches": [
+      "Garantie teinte",
+      "Délais livraison",
+      "Achat gros",
+      "Commande duo"
+    ],
+    "search": "Rechercher"
+  },
+  "channels": {
+    "eyebrow": "CANAUX OFFICIELS 100% HUMAINS",
+    "title": "Choisis comment tu veux nous contacter",
+    "muaOnline": "Équipe MUA en ligne maintenant",
+    "whatsapp": {
+      "icon": "chat",
+      "badge": "RÉPONSE IMMÉDIATE",
+      "title": "WhatsApp avec Makeup Artist",
+      "body": "Envoie-nous une photo de ta peau ou les swatches qui te plaisent. Une pro te guide en 5 minutes pour trouver ta teinte exacte.",
+      "cta": "Discuter sur WhatsApp",
+      "hours": "Lundi-Samedi 9h-20h"
+    },
+    "email": {
+      "icon": "mark_email_read",
+      "badge": "24H OUVRÉES",
+      "title": "Email & Support Commandes",
+      "body": "Changements d'adresse, suivi colis expédiés, facturation ou retours produits gratuits.",
+      "copyLabel": "Copier l'email",
+      "copySuccess": "Copié",
+      "ctaWeb": "Soumettre un Ticket Web",
+      "address": "hello@trinobeauty.com"
+    },
+    "pro": {
+      "icon": "auto_awesome",
+      "badge": "COMMUNITY & PRO",
+      "title": "Créateurs & Alliances B2B",
+      "body": "Tu crées du contenu beauté réel ? Tu as un concept store ou studio makeup et veux Trino dans ton catalogue ?",
+      "cta": "Écrire aux Partenariats",
+      "subtitle": "PR Kits, Remises PRO & Wholesale"
+    }
+  },
+  "form": {
+    "badge": "RAPIDE ET DIRECT",
+    "title": "Laisse-nous ta question",
+    "body": "On te répond par email en moins de 24h ouvrées. Zéro réponse de bot.",
+    "motivo": {
+      "label": "De quoi veux-tu parler ?",
+      "required": "*",
+      "placeholder": "Choisis une option...",
+      "options": {
+        "pedido": "Question sur l'état de ma commande",
+        "tono": "Aide d'une MUA pour choisir ma teinte",
+        "ingredientes": "Doutes sur ingrédients, formules et Refill",
+        "cambio": "Garantie échange gratuit de teinte",
+        "colab": "Collab contenu / Presse / PRO",
+        "otro": "Autre sujet"
+      }
+    },
+    "name": {
+      "label": "Ton Prénom et Nom",
+      "required": "*",
+      "placeholder": "Ex. Sofia Rossi"
+    },
+    "email": {
+      "label": "Ton Email",
+      "required": "*",
+      "placeholder": "sofia@glam.com"
+    },
+    "order": {
+      "label": "Numéro de commande",
+      "optional": "(Optionnel)",
+      "placeholder": "Ex. #TRN-88492"
+    },
+    "message": {
+      "label": "Comment on peut t'aider ?",
+      "required": "*",
+      "placeholder": "Dis-nous ce qu'il te faut. Si c'est pour une teinte, dis-nous quelle base ou sous-ton tu portes d'habitude..."
+    },
+    "attachPhoto": "Je veux joindre une photo de ma peau ou du produit (tu la demanderas dans le 1er reply pour ma vie privée).",
+    "submit": "ENVOYER LE MESSAGE",
+    "success": "✦ Message reçu ! On t'envoie une copie par email et on te répond vite.",
+    "note": "On répond en moins de 24h ouvrées. Zéro spam, promis."
+  },
+  "faq": {
+    "eyebrow": "RÉSOUDRE EN 30 SECONDES",
+    "title": "Questions Fréquentes",
+    "body": "Réponses transparentes sur comment acheter chez Trino, garanties et recharges.",
+    "tabs": [
+      "Toutes",
+      "Livraison",
+      "Teintes & Formules",
+      "Prix & Grossistes",
+      "Garantie & Échanges"
+    ],
+    "items": [
+      {
+        "id": "cambios-tonos",
+        "category": "cambios tonos",
+        "number": "01",
+        "question": "Comment fonctionne la garantie d'échange de teinte gratuite ?",
+        "answer": "Acheter du maquillage en ligne laisse parfois douter si la teinte matchera ta peau. Chez Trino on a créé la <strong>Garantie Teinte Parfaite 30 Jours</strong> : Tu testes le produit tranquille 30 jours après réception. Si ça ne match pas ton sous-ton, tu nous écris au support et on organise le retour et l'envoi de la bonne teinte <strong>100% sans frais de logistique</strong>."
+      },
+      {
+        "id": "envios",
+        "category": "envios",
+        "number": "02",
+        "question": "Combien de temps pour recevoir ma commande et combien coûte la livraison ?",
+        "answer": "Tous nos envois partent avec emballage protégé et suivi en temps réel : <strong>Livraison Express (Grand Buenos Aires / CABA)</strong> : 24 à 48h ouvrées. Gratuit pour achats > $35.000 ARS. <strong>Livraison tout le pays</strong> : 3 à 5 jours ouvrés. Suivi temps réel via WhatsApp et email."
+      },
+      {
+        "id": "mayoristas",
+        "category": "mayoristas",
+        "number": "03",
+        "question": "Avez-vous de la vente en gros ou prix spéciaux pour makeup artists et revendeuses ?",
+        "answer": "Oui ! On a un canal grossiste et programme spécial revendeuses, salons et MUA indépendantes : <strong>Minimum d'achat accessible</strong> : Dès 15 unités assorties tu as 30% à 45% de remise sur prix catalogue. <strong>Catalogue et liste PDF</strong> : Écris-nous sur WhatsApp ou choisis l'option 'Collaboration / PRO' dans le formulaire pour recevoir la liste mise à jour direct."
+      },
+      {
+        "id": "tonos",
+        "category": "tonos",
+        "number": "04",
+        "question": "Les produits conviennent-ils à tous types de peau ?",
+        "answer": "Nos formules s'adaptent peaux sèches, mixtes et grasses, textures légères, modulables, finis ajustables. On recommande toujours un test patch si tu as tendance aux allergies ou réactivité cutanée. Écris à notre équipe MUA sur WhatsApp pour un conseil perso selon ton type de peau avant de choisir."
+      },
+      {
+        "id": "envios-cambios",
+        "category": "envios cambios",
+        "number": "05",
+        "question": "Puis-je faire une commande partagée avec une amie pour la livraison gratuite ?",
+        "answer": "Oui ! Dans le panier tu actives le <strong>Mode Commande Duo</strong>. Tu génères un lien panier partagé, chacune choisit ses produits et teintes, vous cumulez pour dépasser $35.000 ARS et débloquer la livraison offerte, et on envoie les deux boîtes identifiées individuellement à la même adresse."
+      }
+    ],
+    "cta": {
+      "title": "Tu ne trouves pas ce que tu cherches ?",
+      "body": "On est en ligne là pour lever tout doute.",
+      "cta": "Discuter en direct"
+    }
+  },
+  "commitment": {
+    "badge": "ENGAGEMENT TRINO",
+    "title": "Si ça ne te fait pas kiffer, on régle sans petits caractères.",
+    "body": "On croit en une cosmétique fun, directe et honnête. Chaque formule est backed par des garanties réelles pour que tu achètes l'esprit tranquille.",
+    "pillars": [
+      { "icon": "published_with_changes", "title": "Échange Gratuit", "desc": "30 jours pour tester ta teinte" },
+      { "icon": "face_3", "title": "MUA Humaine", "desc": "Conseil réel 1 à 1" },
+      { "icon": "verified_user", "title": "Achat 100% Sécurisé", "desc": "Paiement chiffré & stock local" }
+    ]
+  }
+}

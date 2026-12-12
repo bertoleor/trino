@@ -1,0 +1,136 @@
+{
+  "ticker": {
+    "beauty": "BELLEZA QUE HACE RUIDO",
+    "freeShipping": "ENVÍO GRATIS EN DROPS SELECTOS",
+    "newArrivals": "NEW ARRIVALS CADA JUEVES"
+  },
+  "stepper": {
+    "step1": { "label": "Paso 1", "title": "Bolsa de Belleza", "completed": true },
+    "step2": { "label": "Paso 2", "title": "Envío y Pago", "completed": true },
+    "step3": { "label": "Paso 3", "title": "¡Listo, ya es tuyo!", "active": true, "status": "OK" }
+  },
+  "hero": {
+    "stickers": {
+      "packing": "¡PACKING NOW! 📦",
+      "trinoGlow": "#TRINOGLOW ✨"
+    },
+    "paymentApproved": {
+      "icon": "celebration",
+      "label": "Pago 100% aprobado"
+    },
+    "title": "¡PEDIDO CONFIRMADO! 🎉",
+    "orderId": "Identificador de orden:",
+    "orderIdValue": "#TRN-84920",
+    "deliveryMethod": "CABA Express 24hs",
+    "body": "¡Mil gracias por tu compra, {name}! Ya enviamos el comprobante fiscal y el detalle del drop a tu casilla: {email}.",
+    "actions": {
+      "track": "Seguir envío en vivo",
+      "downloadInvoice": "Descargar Factura B (PDF)",
+      "whatsapp": "WhatsApp Directo"
+    }
+  },
+  "shippingStatus": {
+    "title": "Estado del Envío",
+    "subtitle": "Actualización en tiempo real desde depósito CABA",
+    "priority": "Prioridad Express",
+    "timeline": [
+      {
+        "step": 1,
+        "title": "1. Pago Aprobado",
+        "time": "Hoy, 14:32 hs",
+        "status": "completed",
+        "description": "Transacción procesada correctamente con Visa Débito (banco emisor validado)."
+      },
+      {
+        "step": 2,
+        "title": "2. En Preparación en Depósito Buenos Aires",
+        "time": "EN CURSO",
+        "status: "inProgress",
+        "description": "Tu pedido está en mesa de control de calidad y embalaje reforzado con burbujas protectoras de alta densidad."
+      },
+      {
+        "step": 3,
+        "title": "3. En camino con Moto Express CABA",
+        "time": "Estimado: Mañana 14:00 - 18:00 hs",
+        "status": "next",
+        "description": "Se te notificará por SMS cuando el chofer inicie el trayecto hacia tu zona."
+      },
+      {
+        "step": 4,
+        "title": "4. Entregado en mano",
+        "time": "",
+        "status": "future",
+        "description": "Firma de conformidad o recepción en portería."
+      }
+    ],
+    "delivery": {
+      "addressLabel": "Dirección de Entrega",
+      "address": "Av. Santa Fe 3245, Piso 4 B",
+      "city": "Palermo, CABA (C1425BGZ)",
+      "buzzer": "Timbre: \"Sofi D.\"",
+      "courierLabel": "Operador Logístico",
+      "courier": "Moto Express CABA - Despacho 24hs",
+      "tracking": "Seguimiento satelital en directo habilitado.",
+      "freeShipping": "Sin costo adicional"
+    }
+  },
+  "orderSummary": {
+    "title": "Productos en este Paquete ({count})",
+    "subtitle": "Verificados por número de lote original",
+    "dropBadge": "Drop N° 44",
+    "items": [
+      { "name": "Gloss Oil Dew Viral", "price": "$18.000 ARS", "shade": "Watermelon Pop", "qty": "1 unidad", "lot": "Lote #GL-9921" },
+      { "name": "Solar Pop Liquid Blush", "price": "$22.000 ARS", "shade": "Coral Sun", "qty": "1 unidad", "lot": "Lote #BL-1044" },
+      { "name": "Dewy Glow Stick Balm", "price": "$19.500 ARS", "shade": "Universal Dew", "qty": "1 unidad", "lot": "Lote #GB-5582" }
+    ],
+    "breakdown": {
+      "subtotal": "Subtotal Productos (3)",
+      "subtotalValue": "$59.500 ARS",
+      "shipping": "Envío Moto Express CABA",
+      "shippingValue": "$0 ARS",
+      "shippingBadge": "GRATIS (Superó $35.000)",
+      "discount": "Descuento Club Trino (Cupón POP10 - 10% OFF)",
+      "discountValue": "-$5.950 ARS",
+      "total": "Total Final Abonado",
+      "totalValue": "$53.550 ARS",
+      "installments": "3 cuotas sin interés de $17.850 ARS",
+      "paymentMethod": "Tarjeta Visa Débito / Banco Galicia (**** 4182)"
+    }
+  },
+  "clubPoints": {
+    "label": "Programa de Recompensas",
+    "pointsAdded": "+535 PUNTOS GLOW SUMADOS",
+    "totalPoints": "¡Tu perfil ya acumuló <strong>1.250 puntos</strong> para canjear en tu próximo drop!",
+    "cta": "Ver Mi Billetera"
+  },
+  "socialShare": {
+    "badge": "Ganá Crédito Instantáneo",
+    "title": "¡Mostrá tu pedido en Stories!",
+    "body": "Mostrá lo que elegiste antes de que llegue a tu puerta. Subí una captura o tu unboxing con el hashtag <strong>#TrinoGlow</strong> y arrobá a <strong>@trino.beauty</strong> para llevarte <strong><u>$5.000 ARS</u></strong> de crédito en tu cuenta.",
+    "actions": {
+      "shareStory": "Compartir en Stories",
+      "copyLink": "Copiar Enlace de Compra"
+    }
+  },
+  "muaAdvisory": {
+    "label": "Soporte Express 1 a 1",
+    "title": "¿Dudas con los Tonos?",
+    "body": "¿No sabés cómo combinar el <strong>Gloss Oil Watermelon</strong> con el <strong>Solar Pop Coral Sun</strong>? Hablá gratis ahora mismo con nuestra MUA de guardia en CABA.",
+    "onlineStatus": "Micaela (MUA Trino) está online",
+    "cta": "Chatear con una MUA"
+  },
+  "trust": {
+    "title": "Garantía & Seguridad",
+    "items": [
+      { "icon": "apartment", "bg": "bg-lemon", "title": "Stock 100% Local en Buenos Aires", "desc": "Despacho directo sin aduanas ni demoras internacionales." },
+      { "icon": "shield", "bg": "bg-pink", "title": "Embalaje Antigolpe Blindado", "desc": "Sellado térmico y protección para polvos y líquidos." },
+      { "icon": "support_agent", "bg": "bg-aqua", "title": "Atención Humana sin Bots", "desc": "Resolución directa por WhatsApp y correo en minutos." }
+    ]
+  },
+  "ctaSection": {
+    "badge": "¿Te quedaste con ganas de más glow?",
+    "title": "DESCUBRÍ NUEVOS DROPS VIRALES",
+    "body": "Nuevos ingresos de marcas internacionales todos los jueves a las 19:00 hs. Mirá las tendencias que son furor en TikTok antes de que se agoten.",
+    "cta": "Explorar el Catálogo Completo ➔"
+  }
+}

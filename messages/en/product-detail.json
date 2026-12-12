@@ -1,0 +1,136 @@
+{
+  "breadcrumb": {
+    "label": "Site location",
+    "home": "Home",
+    "shop": "Catalog",
+    "category": "Lips & Tints"
+  },
+  "metadata": {
+    "restockBadge": "RESTOCK AVAILABLE",
+    "skuPrefix": "SKU:"
+  },
+  "gallery": {
+    "altPrefix": "Image of",
+    "thumbnails": {
+      "pack": "Sealed pack",
+      "swatch": "Skin swatch",
+      "texture": "Texture & applicator",
+      "seal": "Factory seal"
+    },
+    "zoomLabel": "Zoom image",
+    "socialProof": {
+      "delivered": "+{count} units delivered this month in CABA & GBA",
+      "hashtag": "#TRINOGLOW"
+    }
+  },
+  "pills": {
+    "brandCurated": "{brand} · CURATED MULTI-BRAND",
+    "hotDrop": "HOT DROP #{number}",
+    "verified": "✓ VERIFIED PURCHASE"
+  },
+  "title": {
+    "ratingAria": "Rating: {rating} out of 5 stars",
+    "reviewsCount": "{count} verified customer reviews"
+  },
+  "price": {
+    "currency": "ARS",
+    "discountBadge": "{percent} OFF RESTOCK",
+    "installments": {
+      "label": "{count} INTEREST-FREE INSTALLMENTS",
+      "amount": "of {amount} ARS each"
+    },
+    "transferDiscount": {
+      "label": "{percent}% EXTRA OFF BANK TRANSFER",
+      "total": "{amount} ARS total"
+    }
+  },
+  "shades": {
+    "label": "Choose your shade:",
+    "selectedPrefix": "{name}",
+    "stockImmediate": "IMMEDIATE",
+    "stockLow": "LAST {count}",
+    "descriptions": {
+      "chill": "Pure translucent glossy with wet shine.",
+      "pistachio": "Sheer nude with warm peach undertone.",
+      "sesame": "Sheer milky mauve ideal for medium tones.",
+      "coconut": "Translucent juicy berry bitten-lip effect."
+    }
+  },
+  "quantity": {
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity"
+  },
+  "cta": {
+    "addToBag": "ADD TO BAG · {price} ARS",
+    "wishlist": "Save to Favorites",
+    "whatsapp": "WhatsApp Advisory",
+    "addDuo": "ADD COMPLETE DUO",
+    "addCompatible": "Add to bag",
+    "writeReview": "WRITE MY REVIEW & PHOTO"
+  },
+  "biosecurity": {
+    "title": "TRINO. GUARANTEE & PALERMO SOHO SHIPPING",
+    "body": "Factory-sealed packaging with tamper-evident seal. For hygiene and biosecurity, opened cosmetics cannot be exchanged or returned. Express motorcycle delivery in CABA for orders before 4:30 PM or pickup at Palermo Soho Showroom (Honduras & Armenia)."
+  },
+  "accordions": {
+    "whatIs": {
+      "title": "WHAT IS IT AND WHO IS IT FOR?",
+      "body1": "The {productName} is the ultimate viral hybrid: it combines the high translucent shine of a gloss with the silky nourishing comfort of a lip oil, without any sticky feeling.",
+      "body2": "Ideal for those seeking the glass lips effect. Formula imported in fresh lots from official USA distributor."
+    },
+    "usage": {
+      "title": "HOW TO USE & APPLICATION TIPS",
+      "tip1Title": "Daily Natural Look:",
+      "tip1Body": "Glide the precision applicator over clean lips for instant juicy shine.",
+      "tip2Title": "Viral Overlined Combo:",
+      "tip2Body": "Line the contour with soft brown lip pencil, blend toward center, and top with Chill for extreme optical volume."
+    },
+    "ingredients": {
+      "title": "KEY INGREDIENTS & PRECAUTIONS",
+      "body1": "Formulated with a blend of 5 cold-pressed botanical oils (apricot, avocado, raspberry seed, rosehip and jojoba) and pure vitamin E for continuous nourishment.",
+      "body2": "Precautions: External use only. Keep closed and away from extreme heat to preserve product viscosity."
+    },
+    "shipping": {
+      "title": "SHIPPING, SHOWROOM PICKUP & PAYMENT METHODS",
+      "item1": "CABA Moto Express: Same-day delivery for orders confirmed before 4:30 PM.",
+      "item2": "Palermo Showroom: Coordinated pickup Monday to Saturday 1 PM to 7 PM.",
+      "item3": "Financing: 3 interest-free installments with bank cards or 10% OFF with instant bank transfer."
+    }
+  },
+  "bundle": {
+    "eyebrow": "RECOMMENDED DUO COMBO",
+    "title": "Pair it with: {comboName}",
+    "body": "The most iconic combo: long-lasting velvety cheeks plus mirror-shine glass lips.",
+    "savings": "YOU SAVE {amount} ARS IN THE PACK",
+    "step1": "STEP 1",
+    "step2": "STEP 2",
+    "price": "{price} ARS",
+    "originalPrice": "{price} ARS",
+    "installments": "{count} interest-free installments of {amount} ARS",
+    "cta": "ADD COMPLETE DUO"
+  },
+  "compatible": {
+    "eyebrow": "COMPATIBLE CURATION",
+    "title": "Complete Your Viral Routine",
+    "cta": "View full catalog",
+    "emptyTitle": "No related products at the moment.",
+    "emptyBody": "When linked products exist, you'll see them here.",
+    "tags": {
+      "bestSeller": "BEST SELLER",
+      "dewyFinish": "DEWY FINISH",
+      "viralSos": "VIRAL SOS",
+      "lowStock": "LAST UNITS"
+    }
+  },
+  "reviews": {
+    "eyebrow": "REAL PHOTOS NO FILTERS",
+    "hashtag": "#TRINOGLOW",
+    "title": "Tested on real lips in Buenos Aires",
+    "body": "Direct swatches captured in sunlight and at our Palermo Soho Showroom by the trino community.",
+    "verified": "VERIFIED PURCHASE",
+    "lightCondition": "IN SUNLIGHT",
+    "showroomCondition": "IN SHOWROOM",
+    "unboxingCondition": "ORIGINAL UNBOXING",
+    "writeReview": "WRITE MY REVIEW & PHOTO"
+  }
+}

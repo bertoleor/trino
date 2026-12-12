@@ -2,9 +2,9 @@ import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { PaymentCardPreview } from './payment-card-preview';
 
 const meta = {
-  title: 'Storefront/PaymentCardPreview',
-  component: PaymentCardPreview,
-  tags: ['autodocs'],
+	title: 'Storefront/PaymentCardPreview',
+	component: PaymentCardPreview,
+	tags: ['autodocs'],
 } satisfies Meta<typeof PaymentCardPreview>;
 
 export default meta;

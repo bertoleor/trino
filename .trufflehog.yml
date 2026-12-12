@@ -1,0 +1,185 @@
+# TruffleHog Configuration
+# Secret scanning for Git history and current files
+# See: https://github.com/trufflesecurity/trufflehog
+
+# Scan configuration
+scan:
+  # Paths to scan
+  paths:
+    - "."
+  
+  # Exclude paths
+  exclude_paths:
+    - "node_modules/**"
+    - ".next/**"
+    - "dist/**"
+    - "build/**"
+    - ".next/**"
+    - ".vercel/**"
+    - "coverage/**"
+    - "*.min.js"
+    - "*.min.css"
+    - "*.map"
+    - "*.lock"
+    - "pnpm-lock.yaml"
+    - "package-lock.json"
+    - "yarn.lock"
+
+  # Include hidden files
+  include_hidden: true
+
+  # Scan git history
+  git:
+    enabled: true
+    # Scan all branches
+    branches:
+      - "main"
+      - "develop"
+      - "staging"
+      - "release/*"
+      - "feature/*"
+      - "hotfix/*"
+    # Scan all commits
+    max_depth: -1
+
+  # Detectors
+  detectors:
+    # Generic high-entropy strings
+    - name: "high-entropy-string"
+      enabled: true
+      min_entropy: 3.5
+      min_length: 20
+    
+    # GitHub tokens
+    - name: "github-pat"
+      enabled: true
+      patterns:
+        - "ghp_[a-zA-Z0-9]{36}"
+        - "github_pat_[a-zA-Z0-9_]{82}"
+    
+    # GitHub OAuth tokens
+    - name: "github-oauth"
+      enabled: true
+      patterns:
+        - "gho_[a-zA-Z0-9]{36}"
+        - "ghu_[a-zA-Z0-9]{36}"
+        - "ghs_[a-zA-Z0-9]{36}"
+        - "ghr_[a-zA-Z0-9]{36}"
+    
+    # Vercel tokens
+    - name: "vercel-token"
+      enabled: true
+      patterns:
+        - "vercel_[a-zA-Z0-9]{32}"
+    
+    # Supabase keys
+    - name: "supabase-key"
+      enabled: true
+      patterns:
+        - "eyJ[A-Za-z0-9_-]{10,}\\.eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}"
+        - "sb_[a-zA-Z0-9]{32,}"
+    
+    # AWS keys
+    - name: "aws-access-key"
+      enabled: true
+      patterns:
+        - "AKIA[0-9A-Z]{16}"
+        - "ASIA[0-9A-Z]{16}"
+    
+    # Database URLs
+    - name: "database-url"
+      enabled: true
+      patterns:
+        - "postgres://[^\\s]+"
+        - "postgresql://[^\\s]+"
+        - "mysql://[^\\s]+"
+        - "mongodb://[^\\s]+"
+        - "redis://[^\\s]+"
+    
+    # JWT tokens
+    - name: "jwt-token"
+      enabled: true
+      patterns:
+        - "eyJ[A-Za-z0-9_-]{10,}\\.eyJ[A-Za-z0-9_-]{10,}\\.[A-Za-z0-9_-]{10,}"
+    
+    # Private keys
+    - name: "private-key"
+      enabled: true
+      patterns:
+        - "-----BEGIN (RSA|EC|DSA|OPENSSH) PRIVATE KEY-----"
+    
+    # Slack tokens
+    - name: "slack-token"
+      enabled: true
+      patterns:
+        - "xox[baprs]-[0-9a-zA-Z]{10,}"
+    
+    # Stripe keys
+    - name: "stripe-key"
+      enabled: true
+      patterns:
+        - "sk_live_[a-zA-Z0-9]{24,}"
+        - "sk_test_[a-zA-Z0-9]{24,}"
+        - "pk_live_[a-zA-Z0-9]{24,}"
+        - "pk_test_[a-zA-Z0-9]{24,}"
+    
+    # SendGrid
+    - name: "sendgrid-key"
+      enabled: true
+      patterns:
+        - "SG\\.[a-zA-Z0-9_-]{22,}\\.[a-zA-Z0-9_-]{43,}"
+    
+    # Twilio
+    - name: "twilio-key"
+      enabled: true
+      patterns:
+        - "AC[a-zA-Z0-9]{32}"
+    
+    # Generic API keys
+    - name: "generic-api-key"
+      enabled: true
+      patterns:
+        - "(?i)(api[_-]?key|secret|password|token|auth)[\"']?\\s*[:=]\\s*[\"'][a-zA-Z0-9_-]{20,}[\"']"
+
+# Verification
+verification:
+  # Verify found secrets are actually valid
+  verify: true
+  
+  # Verification endpoints
+  verify_endpoints:
+    github: true
+    gitlab: true
+    bitbucket: true
+    aws: true
+    gcp: true
+    azure: true
+    slack: true
+    stripe: true
+    twilio: true
+
+# Output
+output:
+  format: "json"
+  file: "trufflehog-results.json"
+  pretty: true
+  include_failed_verifications: true
+
+# CI/CD
+ci:
+  fail_on_leak: true
+  baseline_file: ".trufflehog.baseline.json"
+  comment_on_pr: true
+  
+# Exclude known false positives
+exclude:
+  # Example files with placeholder keys
+  - "**/*.example"
+  - "**/*.template"
+  - "**/*.sample"
+  - "**/test/**"
+  - "**/__mocks__/**"
+  - "**/*.test.ts"
+  - "**/*.test.tsx"
+  - "**/*.spec.ts"
+  - "**/*.spec.tsx"

@@ -1,0 +1,131 @@
+rules:
+  # Security rules
+  - id: no-hardcoded-secrets
+    patterns:
+      - pattern-either:
+          - pattern: $X = "..."
+          - pattern: $X = '...'
+      - metavariable-regex:
+          metavariable: $X
+          regex: "(?i)(api[_-]?key|secret|password|token|auth)"
+    message: "Possible hardcoded secret detected"
+    languages: [javascript, typescript, json, yaml]
+    severity: ERROR
+
+  - id: no-eval
+    pattern: eval(...)
+    message: "Avoid using eval()"
+    languages: [javascript, typescript]
+    severity: ERROR
+
+  - id: no-inner-html
+    pattern: $X.innerHTML = ...
+    message: "Avoid innerHTML, use textContent or safe alternatives"
+    languages: [javascript, typescript]
+    severity: WARNING
+
+  - id: no-dangerously-set-inner-html
+    pattern: dangerouslySetInnerHTML={{__html: ...}}
+    message: "Avoid dangerouslySetInnerHTML, use safe alternatives"
+    languages: [javascript, typescript, tsx]
+    severity: ERROR
+
+  # React/Next.js specific
+  - id: no-dangerous-link
+    pattern: <a href={...} target="_blank" ...>
+    message: "Add rel='noopener noreferrer' to external links"
+    languages: [tsx]
+    severity: WARNING
+
+  - id: missing-alt-text
+    pattern: <img ... />
+    message: "Images must have alt text"
+    languages: [tsx]
+    severity: ERROR
+
+  # TypeScript/React best practices
+  - id: no-any-type
+    pattern: ": any"
+    message: "Avoid 'any' type, use unknown or proper types"
+    languages: [typescript]
+    severity: ERROR
+
+  - id: no-explicit-any
+    pattern: "as any"
+    message: "Avoid 'as any' casting"
+    languages: [typescript]
+    severity: ERROR
+
+  - id: no-non-null-assertion
+    pattern: "!."
+    message: "Avoid non-null assertion (!.)"
+    languages: [typescript]
+    severity: WARNING
+
+  # React hooks
+  - id: missing-dependency-array
+    pattern: useEffect($FUNC)
+    message: "useEffect missing dependency array"
+    languages: [typescript, tsx]
+    severity: ERROR
+
+  - id: missing-dependency-in-array
+    pattern: useEffect(..., [$DEPS])
+    metavariable-regex:
+      metavariable: $DEPS
+      regex: ".*"
+    message: "Check useEffect dependencies"
+    languages: [typescript, tsx]
+    severity: WARNING
+
+  # Performance
+  - id: no-console-log
+    pattern: console.log(...)
+    message: "Remove console.log in production code"
+    languages: [javascript, typescript]
+    severity: WARNING
+
+  - id: no-debugger
+    pattern: debugger
+    message: "Remove debugger statement"
+    languages: [javascript, typescript]
+    severity: ERROR
+
+  # Accessibility
+  - id: missing-label
+    pattern: <input ... />
+    message: "Input elements must have associated labels"
+    languages: [tsx]
+    severity: ERROR
+
+  # Security headers
+  - id: missing-csp
+    pattern: "Content-Security-Policy"
+    message: "Ensure CSP headers are configured"
+    languages: [typescript, javascript]
+    severity: INFO
+
+# Extend with registry rules
+extends:
+  - r/typescript
+  - r/react
+  - r/nextjs
+  - r/security-audit
+  - r/secrets
+
+rule_options:
+  # Exclude generated/test files
+  exclude:
+    - "*.d.ts"
+    - "*.test.ts"
+    - "*.test.tsx"
+    - "*.spec.ts"
+    - "*.spec.tsx"
+    - "*.stories.tsx"
+    - "*.config.*"
+    - ".next/**"
+    - "node_modules/**"
+    - "dist/**"
+    - "build/**"
+    - ".next/**"
+    - ".vercel/**"

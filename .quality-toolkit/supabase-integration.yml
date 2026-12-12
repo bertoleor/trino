@@ -1,0 +1,440 @@
+# ==========================================
+# SUPABASE INTEGRATION CONFIG
+# ==========================================
+# Global Supabase configuration for quality toolkit
+# Used by CI/CD, local development, and security scans
+
+# ==========================================
+# LOCAL DEVELOPMENT
+# ==========================================
+local:
+  # Supabase CLI version
+  cli_version: "latest"
+  
+  # Local development URLs
+  api_url: "http://127.0.0.1:54321"
+  db_url: "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+  studio_url: "http://127.0.0.1:54323"
+  inbucket_url: "http://127.0.0.1:54324"
+  
+  # Database
+  db:
+    host: "127.0.0.1"
+    port: 54322
+    user: "postgres"
+    password: "postgres"
+    name: "postgres"
+    # Connection string for local development
+    connection_string: "postgresql://postgres:postgres@127.0.0.1:54322/postgres"
+  
+  # Auth
+  auth:
+    site_url: "http://localhost:3000"
+    redirect_urls:
+      - "http://localhost:3000/auth/callback"
+      - "http://localhost:3000/auth/confirm"
+    jwt_secret: "your-super-secret-jwt-token-with-at-least-32-characters"
+    jwt_expiry: 3600
+    refresh_token_rotation_enabled: true
+    refresh_token_reuse_interval: 10
+  
+  # Realtime
+  realtime:
+    enabled: true
+    port: 54321
+  
+  # Storage
+  storage:
+    enabled: true
+    port: 54321
+    file_size_limit: "50MB"
+  
+  # Edge Functions
+  functions:
+    enabled: true
+    port: 54321
+    verify_jwt: true
+
+# ==========================================
+# STAGING ENVIRONMENT
+# ==========================================
+staging:
+  project_ref: "${SUPABASE_STAGING_PROJECT_REF}"
+  api_url: "https://${SUPABASE_STAGING_PROJECT_REF}.supabase.co"
+  anon_key: "${SUPABASE_STAGING_ANON_KEY}"
+  service_role_key: "${SUPABASE_STAGING_SERVICE_ROLE_KEY}"
+  
+  # Database
+  db:
+    connection_string: "postgresql://postgres:${SUPABASE_STAGING_DB_PASSWORD}@db.${SUPABASE_STAGING_PROJECT_REF}.supabase.co:5432/postgres"
+    pool_size: 10
+  
+  # Auth
+  auth:
+    site_url: "https://staging.trino.com"
+    redirect_urls:
+      - "https://staging.trino.com/auth/callback"
+      - "https://staging.trino.com/auth/confirm"
+    jwt_expiry: 3600
+    refresh_token_rotation_enabled: true
+  
+  # Edge Functions
+  functions:
+    enabled: true
+    verify_jwt: true
+
+# ==========================================
+# PRODUCTION ENVIRONMENT
+# ==========================================
+production:
+  project_ref: "${SUPABASE_PROD_PROJECT_REF}"
+  api_url: "https://${SUPABASE_PROD_PROJECT_REF}.supabase.co"
+  anon_key: "${SUPABASE_PROD_ANON_KEY}"
+  service_role_key: "${SUPABASE_PROD_SERVICE_ROLE_KEY}"
+  
+  # Database
+  db:
+    connection_string: "postgresql://postgres:${SUPABASE_PROD_DB_PASSWORD}@db.${SUPABASE_PROD_PROJECT_REF}.supabase.co:5432/postgres"
+    pool_size: 20
+    ssl_mode: "require"
+  
+  # Auth
+  auth:
+    site_url: "https://trino.com"
+    redirect_urls:
+      - "https://trino.com/auth/callback"
+      - "https://trino.com/auth/confirm"
+    jwt_expiry: 3600
+    refresh_token_rotation_enabled: true
+    mfa_enabled: true
+  
+  # Edge Functions
+  functions:
+    enabled: true
+    verify_jwt: true
+    max_execution_time: 300
+
+# ==========================================
+# DATABASE MIGRATIONS
+# ==========================================
+migrations:
+  # Migration directory
+  directory: "supabase/migrations"
+  
+  # Naming convention: YYYYMMDDHHMMSS_description.sql
+  naming_convention: "^[0-9]{14}_[a-z0-9_]+\\.sql$"
+  
+  # Required fields in each migration
+  required_fields:
+    - "id"
+    - "created_at"
+    - "updated_at"
+  
+  # Required: RLS enabled on all tables
+  rls_required: true
+  
+  # Required: RLS policies for all tables
+  rls_policies_required: true
+  
+  # Forbidden patterns
+  forbidden_patterns:
+    - "DROP TABLE"
+    - "DROP COLUMN"
+    - "ALTER TABLE.*DROP"
+    - "TRUNCATE"
+  
+  # Required: indexes for foreign keys
+  foreign_key_indexes_required: true
+
+# ==========================================
+# ROW LEVEL SECURITY (RLS)
+# ==========================================
+rls:
+  # All tables must have RLS enabled
+  enabled_on_all_tables: true
+  
+  # Required policies per table
+  required_policies:
+    - select
+    - insert
+    - update
+    - delete
+  
+  # Policy templates
+  templates:
+    public_read: |
+      CREATE POLICY "Public read access" ON {table}
+        FOR SELECT USING (true);
+    
+    authenticated_read: |
+      CREATE POLICY "Authenticated read access" ON {table}
+        FOR SELECT USING (auth.role() = 'authenticated');
+    
+    owner_write: |
+      CREATE POLICY "Owner write access" ON {table}
+        FOR ALL USING (auth.uid() = user_id);
+    
+    org_member_write: |
+      CREATE POLICY "Org member write access" ON {table}
+        FOR ALL USING (
+          EXISTS (
+            SELECT 1 FROM organization_members
+            WHERE organization_id = {table}.organization_id
+            AND user_id = auth.uid()
+          )
+        );
+
+# ==========================================
+# STORAGE BUCKETS
+# ==========================================
+storage:
+  buckets:
+    - name: "avatars"
+      public: true
+      file_size_limit: "5MB"
+      allowed_mime_types:
+        - "image/jpeg"
+        - "image/png"
+        - "image/webp"
+        - "image/avif"
+      policies:
+        - name: "Public read"
+          operation: "SELECT"
+          definition: "bucket_id = 'avatars'"
+        - name: "Authenticated upload"
+          operation: "INSERT"
+          definition: "auth.role() = 'authenticated'"
+        - name: "Owner update/delete"
+          operation: "UPDATE, DELETE"
+          definition: "auth.uid() = owner"
+    
+    - name: "product-images"
+      public: true
+      file_size_limit: "10MB"
+      allowed_mime_types:
+        - "image/jpeg"
+        - "image/png"
+        - "image/webp"
+        - "image/avif"
+      policies:
+        - name: "Public read"
+          operation: "SELECT"
+          definition: "bucket_id = 'product-images'"
+        - name: "Admin upload"
+          operation: "INSERT"
+          definition: "auth.jwt() ->> 'role' = 'admin'"
+    
+    - name: "private-documents"
+      public: false
+      file_size_limit: "50MB"
+      allowed_mime_types:
+        - "application/pdf"
+        - "image/jpeg"
+        - "image/png"
+      policies:
+        - name: "Owner access"
+          operation: "ALL"
+          definition: "auth.uid() = owner_id"
+
+# ==========================================
+# EDGE FUNCTIONS
+# ==========================================
+functions:
+  # Function configuration
+  config:
+    runtime: "deno"
+    import_map: "import_map.json"
+    verify_jwt: true
+    max_execution_time: 300  # 5 minutes
+    memory_limit: 512  # MB
+  
+  # Function list
+  functions:
+    - name: "send-notification"
+      route: "/send-notification"
+      verify_jwt: true
+      secrets:
+        - "RESEND_API_KEY"
+        - "SUPABASE_SERVICE_ROLE_KEY"
+    
+    - name: "process-webhook"
+      route: "/process-webhook"
+      verify_jwt: false
+      secrets:
+        - "WEBHOOK_SECRET"
+    
+    - name: "process-payment"
+      route: "/process-payment"
+      verify_jwt: true
+      secrets:
+        - "STRIPE_SECRET_KEY"
+        - "MERCADOPAGO_ACCESS_TOKEN"
+    
+    - name: "sync-inventory"
+      route: "/sync-inventory"
+      verify_jwt: true
+      secrets:
+        - "SUPABASE_SERVICE_ROLE_KEY"
+
+# ==========================================
+# REALTIME SUBSCRIPTIONS
+# ==========================================
+realtime:
+  enabled: true
+  
+  # Tables with realtime enabled
+  tables:
+    - "orders"
+    - "order_items"
+    - "notifications"
+    - "chat_messages"
+    - "inventory"
+  
+  # Subscription filters
+  filters:
+    - table: "orders"
+      event: "INSERT,UPDATE,DELETE"
+      filter: "user_id=eq.{user_id}"
+    
+    - table: "notifications"
+      event: "INSERT"
+      filter: "user_id=eq.{user_id}"
+
+# ==========================================
+# CI/CD INTEGRATION
+# ==========================================
+ci_cd:
+  # GitHub Actions integration
+  github_actions:
+    # Deploy migrations on merge to main
+    deploy_migrations_on_merge: true
+    
+    # Run migrations on PR
+    run_migrations_on_pr: true
+    
+    # Run type generation
+    generate_types: true
+    
+    # Deploy edge functions
+    deploy_functions: true
+    
+    # Supabase CLI version
+    cli_version: "latest"
+
+  # Migration commands
+  commands:
+    # Apply migrations
+    migrate_up: "supabase db push --include-all"
+    
+    # Create new migration
+    migration_new: "supabase migration new"
+    
+    # Reset local DB
+    reset_local: "supabase db reset --linked"
+    
+    # Generate types
+    gen_types: "supabase gen types typescript --local > src/types/database.types.ts"
+    
+    # Deploy functions
+    deploy_functions: "supabase functions deploy --project-ref ${{ secrets.SUPABASE_PROJECT_REF }}"
+
+  # Required secrets for CI
+  required_secrets:
+    - SUPABASE_PROJECT_REF
+    - SUPABASE_ANON_KEY
+    - SUPABASE_SERVICE_ROLE_KEY
+    - SUPABASE_DB_PASSWORD
+    - SUPABASE_ACCESS_TOKEN
+
+# ==========================================
+# MONITORING & ALERTING
+# ==========================================
+monitoring:
+  # Metrics to track
+  metrics:
+    - name: "active_users"
+      query: "SELECT count(*) FROM auth.users WHERE last_sign_in_at > now() - interval '24 hours'"
+      schedule: "0 * * * *"
+    
+    - name: "api_latency_p95"
+      query: "SELECT percentile_cont(0.95) WITHIN GROUP (ORDER BY duration_ms) FROM api_logs WHERE created_at > now() - interval '1 hour'"
+      schedule: "0 * * * *"
+    
+    - name: "error_rate"
+      query: "SELECT count(*) FILTER (WHERE status >= 500) * 100.0 / count(*) FROM api_logs WHERE created_at > now() - interval '1 hour'"
+      schedule: "0 * * * *"
+    
+    - name: "db_size"
+      query: "SELECT pg_size_pretty(pg_database_size('postgres'))"
+      schedule: "0 0 * * *"
+    
+    - name: "rls_enabled_tables"
+      query: "SELECT count(*) FROM pg_tables WHERE rowsecurity = true AND schemaname = 'public'"
+      schedule: "0 0 * * 0"
+  
+  # Alerts
+  alerts:
+    - name: "high_error_rate"
+      condition: "error_rate > 5"
+      severity: "critical"
+      channels: ["slack", "email"]
+    
+    - name: "high_latency"
+      condition: "api_latency_p95 > 2000"
+      severity: "warning"
+      channels: ["slack"]
+    
+    - name: "rls_disabled"
+      condition: "rls_enabled_tables < total_tables"
+      severity: "critical"
+      channels: ["slack", "email"]
+
+# ==========================================
+# BACKUP & RECOVERY
+# ==========================================
+backup:
+  # Automated backups
+  automated:
+    enabled: true
+    schedule: "0 2 * * *"  # Daily at 2 AM
+    retention_days: 30
+    point_in_time_recovery: true
+  
+  # Manual backup before migrations
+  pre_migration_backup: true
+  
+  # Point-in-time recovery
+  point_in_time_recovery:
+    enabled: true
+    retention_days: 7
+
+# ==========================================
+# ENVIRONMENT VARIABLES TEMPLATE
+# ==========================================
+env_template: |
+  # Supabase Configuration
+  # Copy to .env.local and fill in values
+  
+  # Project
+  NEXT_PUBLIC_SUPABASE_URL=https://your-project.supabase.co
+  NEXT_PUBLIC_SUPABASE_ANON_KEY=your-anon-key
+  
+  # Server-side only (never expose to client)
+  SUPABASE_SERVICE_ROLE_KEY=your-service-role-key
+  SUPABASE_PROJECT_REF=your-project-ref
+  SUPABASE_DB_PASSWORD=your-db-password
+  
+  # Auth
+  NEXT_PUBLIC_SUPABASE_AUTH_REDIRECT_URL=http://localhost:3000/auth/callback
+  
+  # Storage
+  NEXT_PUBLIC_SUPABASE_STORAGE_URL=https://your-project.supabase.co/storage/v1
+  
+  # Realtime
+  NEXT_PUBLIC_SUPABASE_REALTIME_URL=wss://your-project.supabase.co/realtime/v1
+  
+  # Edge Functions
+  SUPABASE_FUNCTIONS_URL=https://your-project.supabase.co/functions/v1
+  
+  # Webhooks
+  SUPABASE_WEBHOOK_SECRET=your-webhook-secret

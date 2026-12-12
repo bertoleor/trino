@@ -44,3 +44,11 @@ pnpm-workspace.yaml
 postcss.config.mjs
 messages/**
 src/types/database.types.ts
+.quality-toolkit/
+.semgrep.yml
+src/**
+test/**
+tests/**
+scripts/**
+.strix.yml
+.trufflehog.yml

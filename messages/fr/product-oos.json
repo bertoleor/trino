@@ -1,0 +1,194 @@
+{
+  "breadcrumb": {
+    "catalog": "Catalogue",
+    "brand": "Tower 28 Beauty",
+    "product": "Gloss Oil Dew 01 Peach Glaze"
+  },
+  "ticker": {
+    "drop": "DROP #07 ÉPUISÉ EN 42 MINUTES • REAPPRO PRÉVU VENDREDI 19H00"
+  },
+  "gallery": {
+    "stickers": {
+      "soldOut": "DROP #07 • ÉPUISÉ",
+      "viralTiktok": "🔥 VIRAL TIKTOK (+14M VUES)",
+      "volume": "VOLUME\n15 ML"
+    },
+    "soldOutBanner": {
+      "title": "ÉPUISÉ",
+      "subtitle": "TEINTE TEMPORAIREMENT INDISPONIBLE"
+    },
+    "footer": {
+      "verified": "AUTHENTICITÉ TOWER 28 IMPORTATION DIRECTE USA",
+      "lot": "LOT #T28-091B"
+    },
+    "thumbnails": {
+      "tube": "TUBE",
+      "swatch": "ESSAI",
+      "pack": "PACK",
+      "texture": "TEXTURE"
+    },
+    "muaReview": {
+      "title": "Verdict Pro Buenos Aires",
+      "rating": "★★★★★",
+      "quote": "L'équilibre parfait entre une huile dense réparatrice et la finition ultra-vitrée d'un gloss de défilé. Ne file pas en été et ne laisse pas de fils collants.",
+      "author": "— Sofía M., Master Makeup Trainer Palermo"
+    }
+  },
+  "purchase": {
+    "brand": "TOWER 28 BEAUTY",
+    "sku": "SKU : T28-GLZ-01",
+    "title": "GLOSS OIL DEW • TEINTE 01 PEACH GLAZE",
+    "subtitle": "Huile à lèvres nutritive effet miroir mouillé 12h",
+    "price": "$18.000 ARS",
+    "installments": "3 FOIS SANS FRAIS DE $6.000 ARS",
+    "outOfStock": "RUPTURE DE STOCK",
+    "shades": {
+      "label": "Choisis ta teinte / Disponibilité :",
+      "available": "1 sur 3 en stock",
+      "options": [
+        { "id": "01", "name": "01 Peach Glaze (Actuel)", "desc": "Pêche translucide aux reflets dorés", "status": "ÉPUISÉ", "selected": true },
+        { "id": "02", "name": "02 Pop Pink", "desc": "Rose bubblegum vibrant effet plump", "status": "DERNIÈRES 2 UNITÉS", "selected": false, "link": true },
+        { "id": "03", "name": "03 Cherry Dew", "desc": "Cerise intense juteuse", "status": "ÉPUISÉ", "selected": false }
+      ]
+    },
+    "mainCta": {
+      "disabled": true,
+      "label": "ACTUELLEMENT EN RUPTURE",
+      "icon": "block"
+    },
+    "restockAlert": {
+      "badge": "🔔 ACCÈS ANTICIPÉ TRINO VIP",
+      "title": "VOUS VOULEZ ÊTRE AVERTI QUAND IL REVIENT ?",
+      "body": "Entrez votre email ou WhatsApp et on vous préviendra <strong>15 minutes avant</strong> que le lot soit mis en ligne pour ne pas rater votre teinte.",
+      "emailLabel": "Votre Email :",
+      "emailPlaceholder": "vous@exemple.com",
+      "whatsappLabel": "WhatsApp Restock Direct (Optionnel) :",
+      "whatsappPrefix": "+54 9",
+      "whatsappPlaceholder": "11 5824 xxxx",
+      "submit": "ACTIVER L'ALERTE REAPPRO VIP",
+      "success": "✨ C'est noté ! Tu es sur la liste prioritaire de Palermo. Tu recevras l'alerte avant tout le monde.",
+      "waitlist": "⚡ 384 personnes en liste d'attente",
+      "eta": "Réappro estimé : 7 jours"
+    },
+    "wishlist": {
+      "label": "SAUVEGARDER DANS MES FAVORIS",
+      "icon": "favorite_border",
+      "count": "+1.420",
+      "filledIcon": "favorite"
+    },
+    "trust": {
+      "title": "Garantie Trino Beauty Desk Palermo",
+      "items": [
+        "Emballage scellé sous vide depuis Palermo Soho : chaque tube part vérifié et désinfecté individuellement.",
+        "Expéditions Same-Day à CABA (commandes avant 13h) et livraisons rapides dans tout le pays via transporteur privé.",
+        "Tous les prix en Pesos Argentins ($ ARS). Pas de surprises douanières ni frais en devise étrangère."
+      ]
+    }
+  },
+  "alternatives": {
+    "badge": "PAS ENVIE D'ATTENDRE LE DROP ?",
+    "title": "ALTERNATIVES EN STOCK IMMÉDIAT ✨",
+    "body": "Même fini high-glaze juteux, expédié aujourd'hui chez toi.",
+    "cta": "Voir tous les rouges en stock →",
+    "products": [
+      {
+        "id": "summerfridays-berry",
+        "name": "LIP BUTTER BALM · BERRY DEW",
+        "brand": "SUMMER FRIDAYS",
+        "imageUrl": "/images/oos/summerfridays-berry.webp",
+        "priceCents": 195000,
+        "installments": 3,
+        "tag": "STOCK PRÊT",
+        "tagBg": "bg-aqua",
+        "tagText": "text-ink",
+        "desc": "Baume beurre avec teinte framboise et brillance ultra-réfléchissante.",
+        "ctaBg": "bg-pink",
+        "ctaHover": "bg-lemon"
+      },
+      {
+        "id": "rhode-guava",
+        "name": "PEPTIDE LIP TINT · GUAVA SPRITZ",
+        "brand": "RHODE SKIN",
+        "imageUrl": "/images/oos/rhode-guava.webp",
+        "priceCents": 172000,
+        "installments": 3,
+        "tag": "DERNIÈRES 4",
+        "tagBg": "bg-lemon",
+        "tagText": "text-ink",
+        "desc": "Glaze réparateur de péptides au ton corail pêche chaud.",
+        "ctaBg": "bg-aqua",
+        "ctaHover": "bg-lemon"
+      },
+      {
+        "id": "rarebeauty-happy",
+        "name": "SOFT PINCH TINT OIL · HAPPY",
+        "brand": "RARE BEAUTY",
+        "imageUrl": "/images/oos/rarebeauty-happy.webp",
+        "priceCents": 180000,
+        "installments": 3,
+        "tag": "STOCK PRÊT",
+        "tagBg": "bg-aqua",
+        "tagText": "text-ink",
+        "desc": "Encre à lèvres gelée qui se transforme en huile satinée.",
+        "ctaBg": "bg-pink",
+        "ctaHover": "bg-lemon"
+      }
+    ]
+  },
+  "specs": {
+    "tabs": [
+      { "id": "beneficios", "label": "01. Qu'est-ce que c'est et Bénéfices" },
+      { "id": "aplicacion", "label": "02. Mode d'Application" },
+      { "id": "ingredientes", "label": "03. Ingrédients Clés" }
+    ],
+    "beneficios": {
+      "title": "Brillance miroir juteuse sans sensation collante",
+      "body": "Le Gloss Oil Dew de Tower 28 combine la nutrition intensive d'un masque de nuit avec l'impact réfléchissant tridimensionnel d'un gloss éditorial. Sa formule encapsulée offre un film soyeux qui ne colle pas aux cheveux ni ne crée d'accumulation gênante aux commissures.",
+      "bullets": [
+        "Effet lèvres juteuses et visuellement repulpées jusqu'à 12 heures.",
+        "Teinte Peach Glaze : rehausse la pigmentation naturelle avec reflet chaud.",
+        "Non comédogène ni sensibilisant, idéal pour les lèvres sujettes à la sécheresse."
+      ],
+      "durationTest": {
+        "label": "TEST DE TENUE SUR LÈVRES",
+        "result": "12 HEURES D'HYDRATATION",
+        "percentage": 94,
+        "confirmation": "94% des utilisatrices ont confirmé que les lèvres restent douces même après avoir retiré le gloss."
+      }
+    },
+    "aplicacion": {
+      "title": "Technique de l'Applicateur Ergonomique Courbé",
+      "body": "Glissez l'applicateur depuis l'arc de Cupidon vers les bords extérieurs de la bouche. Sa tête à cavité centrale dose la quantité exacte de produit en un seul passage.",
+      "steps": [
+        { "num": "ÉTAPE 1", "color": "text-orange", "desc": "Tracez le contour avec un crayon nude ou cannelle doux si vous cherchez l'effet volume." },
+        { "num": "ÉTAPE 2", "color": "text-aqua", "desc": "Appuyez la face plate de l'applicateur sur le centre de la lèvre inférieure." },
+        { "num": "ÉTAPE 3", "color": "text-pink", "desc": "Joignez légèrement les deux lèvres sans frotter pour préserver le film cristallin." }
+      ]
+    },
+    "ingredientes": {
+      "title": "Formule Haute Performance",
+      "items": [
+        {
+          "icon": "water_drop",
+          "color": "text-aqua",
+          "name": "ACIDE HYALURONIQUE MICRONISÉ",
+          "desc": "Pénètre dans les plis labiaux en retenant jusqu'à 1000 fois son poids en eau pour un volume instantané."
+        },
+        {
+          "icon": "spa",
+          "color": "text-pink",
+          "name": "COMPLEXE DE 5 HUILES NUTRITIVES",
+          "desc": "Mélange de jojoba, rose musquée, amande douce, avocat et ricin pour régénérer la barrière labiale."
+        }
+      ]
+    }
+  },
+  "marquee": {
+    "items": [
+      "PROCHAIN REAPPRO : DROP #08 EN PRÉPARATION",
+      "NOUS SOMMES TRINO. BEAUTY DESK BUENOS AIRES",
+      "LIVRAISON SAME-DAY CABA ET GBA",
+      "100% PRODUITS ORIGINAUX IMPORTÉS DIRECTEMENT"
+    ]
+  }
+}

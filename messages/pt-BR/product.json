@@ -1,50 +1,50 @@
 {
   "breadcrumb": {
-    "label": "Trilha de navegação",
-    "home": "Início",
-    "shop": "Loja"
+    "label": "Ruta de navegación",
+    "home": "Inicio",
+    "shop": "Tienda"
   },
   "badges": {
-    "inStock": "Em estoque",
-    "selected": "Seleção multimarca"
+    "inStock": "En stock",
+    "selected": "Selección multimarca"
   },
   "gallery": {
-    "mainAlt": "Imagem de {name}",
-    "zoom": "Ampliar imagem",
-    "empty": "Imagem indisponível",
-    "emptyHint": "Este produto ainda não tem foto."
+    "mainAlt": "Imagen de {name}",
+    "zoom": "Ampliar imagen",
+    "empty": "Imagen no disponible",
+    "emptyHint": "Este producto todavía no tiene foto cargada."
   },
   "purchase": {
-    "priceLabel": "Preço",
-    "installments": "Até 3 parcelas sem juros",
-    "addToBag": "Adicionar à sacola",
-    "save": "Salvar nos favoritos",
-    "shippingNote": "Envio no mesmo dia em CABA comprando antes das 16:30."
+    "priceLabel": "Precio",
+    "installments": "Hasta 3 cuotas sin interés",
+    "addToBag": "Sumar a la bolsa",
+    "save": "Guardar en favoritos",
+    "shippingNote": "Despacho en el día en CABA comprando antes de las 16:30 hs."
   },
   "shade": {
-    "title": "Tom",
-    "none": "Este produto não tem um tom cadastrado."
+    "title": "Tono",
+    "none": "Este producto no tiene un tono cargado."
   },
   "details": {
-    "title": "Detalhe do produto",
-    "whatTitle": "O que é e para quem é",
+    "title": "Detalle del producto",
+    "whatTitle": "Qué es y para quién es",
     "howTitle": "Modo de uso",
-    "ingredientsTitle": "Ingredientes e precauções",
-    "shippingTitle": "Envios e retirada",
-    "what": "Um produto da seleção multimarca trino. beauty, comprado de atacadistas e disponível em Palermo Soho.",
-    "how": "Leia sempre a embalagem e siga as instruções do fabricante antes de usar.",
-    "ingredients": "Uso externo. Mantenha a embalagem fechada, longe do calor e da luz direta.",
-    "shipping": "Envio no mesmo dia em CABA comprando antes das 16:30. Você também pode retirar em Palermo Soho."
+    "ingredientsTitle": "Ingredientes y precauciones",
+    "shippingTitle": "Envíos y retiro",
+    "what": "Un producto de la selección multimarca de trino. beauty, comprado a mayoristas y disponible en Palermo Soho.",
+    "how": "Leé siempre el envase y seguí las indicaciones del fabricante antes de usarlo.",
+    "ingredients": "Uso externo. Conservá el envase cerrado y alejado del calor y de la luz directa.",
+    "shipping": "Despacho en el día en CABA comprando antes de las 16:30 hs. También podés retirar en Palermo Soho."
   },
   "related": {
-    "eyebrow": "Escolhas compatíveis",
-    "title": "Complete sua rotina",
-    "cta": "Ver todo o catálogo",
-    "empty": "Não há produtos relacionados por agora."
+    "eyebrow": "Curaduría compatible",
+    "title": "Completá tu rutina",
+    "cta": "Ver todo el catálogo",
+    "empty": "No hay productos relacionados por ahora."
   },
   "community": {
     "eyebrow": "#TRINOGLOW",
-    "title": "Seu look, sem filtro",
-    "body": "Teste, compare e mostre. Sua experiência é o melhor guia."
+    "title": "Tu look, sin filtros",
+    "body": "Probá, compará y mostralo. Tu experiencia es la mejor guía."
   }
 }

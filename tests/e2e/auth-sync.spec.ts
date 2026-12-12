@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+import { BASE_URL } from './support/base-url';
+
 const HTML = `<!doctype html><html><body>
 <script>
 (function(){
@@ -29,97 +31,97 @@ const HTML = `<!doctype html><html><body>
 </body></html>`;
 
 test.describe('auth-sync E2E W-05 cross-tab logout <1s', () => {
-  test('BroadcastChannel two tabs <1s', async ({ browser }) => {
-    const context = await browser.newContext();
-    const pageA = await context.newPage();
-    const pageB = await context.newPage();
+	test('BroadcastChannel two tabs <1s', async ({ browser }) => {
+		const context = await browser.newContext();
+		const pageA = await context.newPage();
+		const pageB = await context.newPage();
 
-    for (const p of [pageA, pageB]) {
-      await p.route('**/*', (route) =>
-        route.fulfill({ status: 200, contentType: 'text/html', body: HTML })
-      );
-      await p.goto('http://localhost:3000/');
-    }
+		for (const p of [pageA, pageB]) {
+			await p.route('**/*', (route) =>
+				route.fulfill({ status: 200, contentType: 'text/html', body: HTML })
+			);
+			await p.goto(`${BASE_URL}/`);
+		}
 
-    await expect
-      .poll(
-        async () =>
-          pageB.evaluate(
-            () =>
-              (window as unknown as { __authState: { loggedOut: boolean } }).__authState.loggedOut
-          ),
-        { timeout: 2000 }
-      )
-      .toBe(false);
+		await expect
+			.poll(
+				async () =>
+					pageB.evaluate(
+						() =>
+							(window as unknown as { __authState: { loggedOut: boolean } }).__authState.loggedOut
+					),
+				{ timeout: 2000 }
+			)
+			.toBe(false);
 
-    const t0 = Date.now();
-    await pageA.evaluate(() =>
-      (window as unknown as { __broadcastLogout: () => void }).__broadcastLogout()
-    );
-    await expect
-      .poll(
-        async () =>
-          pageB.evaluate(
-            () =>
-              (window as unknown as { __authState: { loggedOut: boolean } }).__authState.loggedOut
-          ),
-        { timeout: 1000 }
-      )
-      .toBe(true);
-    const elapsed = Date.now() - t0;
-    expect(elapsed).toBeLessThan(1000);
+		const t0 = Date.now();
+		await pageA.evaluate(() =>
+			(window as unknown as { __broadcastLogout: () => void }).__broadcastLogout()
+		);
+		await expect
+			.poll(
+				async () =>
+					pageB.evaluate(
+						() =>
+							(window as unknown as { __authState: { loggedOut: boolean } }).__authState.loggedOut
+					),
+				{ timeout: 1000 }
+			)
+			.toBe(true);
+		const elapsed = Date.now() - t0;
+		expect(elapsed).toBeLessThan(1000);
 
-    await context.close();
-  });
+		await context.close();
+	});
 
-  test('storage fallback when BroadcastChannel blocked', async ({ browser }) => {
-    const context = await browser.newContext();
-    const pageA = await context.newPage();
-    const pageB = await context.newPage();
+	test('storage fallback when BroadcastChannel blocked', async ({ browser }) => {
+		const context = await browser.newContext();
+		const pageA = await context.newPage();
+		const pageB = await context.newPage();
 
-    const fallbackHTML = HTML.replace(
-      'try{ ch=new BroadcastChannel',
-      'try{ throw new Error("block"); ch=new BroadcastChannel'
-    );
-    for (const p of [pageA, pageB]) {
-      await p.route('**/*', (route) =>
-        route.fulfill({ status: 200, contentType: 'text/html', body: fallbackHTML })
-      );
-      await p.goto('http://localhost:3000/');
-    }
+		const fallbackHTML = HTML.replace(
+			'try{ ch=new BroadcastChannel',
+			'try{ throw new Error("block"); ch=new BroadcastChannel'
+		);
+		for (const p of [pageA, pageB]) {
+			await p.route('**/*', (route) =>
+				route.fulfill({ status: 200, contentType: 'text/html', body: fallbackHTML })
+			);
+			await p.goto(`${BASE_URL}/`);
+		}
 
-    await pageA.evaluate(() =>
-      (window as unknown as { __broadcastLogout: () => void }).__broadcastLogout()
-    );
-    // storage event fires in other tab; playwright isolated storage per context shares via same origin?
-    await pageB.evaluate((k) => {
-      // simulate storage event manually since localStorage is per-page isolated in playwright
-      window.dispatchEvent(
-        new StorageEvent('storage', { key: k, newValue: String(Date.now()) } as StorageEventInit)
-      );
-    }, 'auth:logout');
+		await pageA.evaluate(() =>
+			(window as unknown as { __broadcastLogout: () => void }).__broadcastLogout()
+		);
+		// storage event fires in other tab; playwright isolated storage per context shares via same origin?
+		await pageB.evaluate((k) => {
+			// simulate storage event manually since localStorage is per-page isolated in playwright
+			window.dispatchEvent(
+				new StorageEvent('storage', { key: k, newValue: String(Date.now()) } as StorageEventInit)
+			);
+		}, 'auth:logout');
 
-    await expect
-      .poll(
-        async () =>
-          pageB.evaluate(
-            () =>
-              (window as unknown as { __authState: { loggedOut: boolean } }).__authState.loggedOut
-          ),
-        { timeout: 1000 }
-      )
-      .toBe(true);
+		await expect
+			.poll(
+				async () =>
+					pageB.evaluate(
+						() =>
+							(window as unknown as { __authState: { loggedOut: boolean } }).__authState.loggedOut
+					),
+				{ timeout: 1000 }
+			)
+			.toBe(true);
 
-    await context.close();
-  });
+		await context.close();
+	});
 
-  test('spec file exports auth-sync channel auth', async () => {
-    const fs = await import('node:fs');
-    const path = await import('node:path');
-    const file = path.resolve('src/lib/realtime/auth-sync.ts');
-    const content = fs.readFileSync(file, 'utf8');
-    expect(content).toMatch(/AUTH_CHANNEL.*auth/);
-    expect(content).toMatch(/AUTH_STORAGE_KEY.*auth:logout/);
-    expect(content).toMatch(/BroadcastChannel/);
-  });
+	test('spec file exports auth-sync channel auth', async () => {
+		const fs = await import('node:fs');
+		const path = await import('node:path');
+		const file = path.resolve('src/lib/realtime/auth-sync.ts');
+		const content = fs.readFileSync(file, 'utf8');
+		expect(content).toMatch(/AUTH_CHANNEL.*auth/);
+		expect(content).toMatch(/AUTH_STORAGE_KEY.*auth:logout/);
+		expect(content).toMatch(/BroadcastChannel/);
+	});
 });

@@ -9,34 +9,34 @@ import { localizedUrl } from '@/lib/seo/site';
 export const revalidate = 300;
 
 export async function generateMetadata({
-  params,
+	params,
 }: {
-  params: Promise<{ locale: string; slug: string }>;
+	params: Promise<{ locale: string; slug: string }>;
 }): Promise<Metadata> {
-  const { locale, slug } = await params;
-  const t = await getTranslations({ locale, namespace: 'storefrontExtra.meta.agotado' });
-  return {
-    title: t('title'),
-    description: t('description'),
-    alternates: { canonical: localizedUrl(locale, `producto/${slug}/agotado`) },
-  };
+	const { locale, slug } = await params;
+	const t = await getTranslations({ locale, namespace: 'storefrontExtra.meta.agotado' });
+	return {
+		title: t('title'),
+		description: t('description'),
+		alternates: { canonical: localizedUrl(locale, `producto/${slug}/agotado`) },
+	};
 }
 
 export default async function ProductoAgotadoPage({
-  params,
+	params,
 }: {
-  params: Promise<{ locale: string; slug: string }>;
+	params: Promise<{ locale: string; slug: string }>;
 }) {
-  const { locale, slug } = await params;
+	const { locale, slug } = await params;
 
-  return (
-    <StitchShell
-      shellType="web_standard"
-      header={<StorefrontHeader locale={locale} active="product" />}
-      footer={<StorefrontFooter locale={locale} />}
-      contentClassName="flex flex-col gap-12 px-6 py-10"
-    >
-      <ProductoAgotado locale={locale} slug={slug} />
-    </StitchShell>
-  );
+	return (
+		<StitchShell
+			shellType="web_standard"
+			header={<StorefrontHeader locale={locale} active="product" />}
+			footer={<StorefrontFooter locale={locale} />}
+			contentClassName="flex flex-col gap-12 px-6 py-10"
+		>
+			<ProductoAgotado locale={locale} slug={slug} />
+		</StitchShell>
+	);
 }
