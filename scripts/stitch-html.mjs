@@ -67,6 +67,6 @@ export function styleSignals(html) {
 		legacy: LEGACY_SIGNAL.test(html),
 		neoPop: NEOPOP_SIGNAL.test(html),
 		blur: /backdrop-blur|filter:\s*blur/i.test(html),
-		tailwindCdn: /https?:\/\/cdn\.tailwindcss\.com\//i.test(html),
+		tailwindCdn: html.includes('https://cdn.tailwindcss.com/'),
 	};
 }

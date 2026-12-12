@@ -45,3 +45,4 @@ postcss.config.mjs
 messages/**
 src/types/database.types.ts
 .quality-toolkit/
+.semgrep.yml
