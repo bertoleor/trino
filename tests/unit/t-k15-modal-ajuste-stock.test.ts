@@ -7,36 +7,36 @@ const PAGE = path.join(ROOT, 'src/app/admin/modal-ajuste-r-pido-de-stock-desktop
 const ACTIONS = path.join(ROOT, 'src/components/admin/modal-ajuste-stock/form-actions.tsx');
 
 describe('T-K15 modal-ajuste-r-pido-de-stock-desktop guardrail', () => {
-  let src: string;
-  let actionsSrc: string;
+	let src: string;
+	let actionsSrc: string;
 
-  beforeEach(() => {
-    src = fs.readFileSync(PAGE, 'utf8');
-    actionsSrc = fs.readFileSync(ACTIONS, 'utf8');
-  });
+	beforeEach(() => {
+		src = fs.readFileSync(PAGE, 'utf8');
+		actionsSrc = fs.readFileSync(ACTIONS, 'utf8');
+	});
 
-  it('page.tsx exists', () => {
-    expect(fs.existsSync(PAGE)).toBe(true);
-  });
+	it('page.tsx exists', () => {
+		expect(fs.existsSync(PAGE)).toBe(true);
+	});
 
-  it('uses ModalBase with a11y attributes', () => {
-    expect(src).toContain('ModalBase');
-    expect(src).toContain('id="modal-ajuste-stock-desktop"');
-    expect(src).toContain('title="Ajustar Stock en Piso"');
-    expect(src).toContain('open={open}');
-    expect(src).toContain('onClose=');
-  });
+	it('uses ModalBase with a11y attributes', () => {
+		expect(src).toContain('ModalBase');
+		expect(src).toContain('id="modal-ajuste-stock-desktop"');
+		expect(src).toContain('title="Ajustar Stock en Piso"');
+		expect(src).toContain('open={open}');
+		expect(src).toContain('onClose=');
+	});
 
-  it('renders HQ ADMIN header context', () => {
-    expect(src).toContain('HQ ADMIN');
-    expect(src).toContain('PALERMO HUB - GAVETA #12');
-  });
+	it('renders HQ ADMIN header context', () => {
+		expect(src).toContain('HQ ADMIN');
+		expect(src).toContain('PALERMO HUB - GAVETA #12');
+	});
 
-  it('renders cancel and confirm actions', () => {
-    const all = src + actionsSrc;
-    expect(all).toContain('CANCELAR');
-    expect(all).toContain('CONFIRMAR AJUSTE');
-    expect(all).toContain('disabled={adjustment === 0}');
-    expect(all).toContain('east');
-  });
+	it('renders cancel and confirm actions', () => {
+		const all = src + actionsSrc;
+		expect(all).toContain('CANCELAR');
+		expect(all).toContain('CONFIRMAR AJUSTE');
+		expect(all).toContain('disabled={adjustment === 0}');
+		expect(all).toContain('east');
+	});
 });
