@@ -1,12 +1,37 @@
 {
   "drawer": {
-    "title": "Votre panier",
+    "title": "Votre Panier",
     "open": "Ouvrir le panier",
     "close": "Fermer le panier",
+    "itemCount": "{count} articles",
     "item": {
-      "variant": "Variante : {variant}",
+      "variant": "Teinte : {variant}",
       "quantity": "Quantité : {quantity}",
+      "decrease": "Diminuer",
+      "increase": "Augmenter",
+      "remove": "Supprimer",
       "view": "Voir le produit"
+    },
+    "freeShipping": {
+      "title": "Super ! Vous avez la livraison gratuite",
+      "progress": "Vous avez dépassé le minimum pour la livraison offerte dans tout le pays",
+      "threshold": "Minimum 55.000 ARS"
+    },
+    "glowPoints": {
+      "label": "Avantage Club Trino",
+      "title": "Vous avez échangé {points} Points Glow",
+      "description": "Vous bénéficiez d'une réduction exclusive de {amount} sur votre total.",
+      "coupon": "Coupon appliqué : {code}",
+      "discount": "-{amount}",
+      "remove": "Retirer"
+    },
+    "gift": {
+      "title": "Cadeau pour être Glow Lover",
+      "description": "1 Mini Glaze Sample surprise inclus sans frais dans votre colis."
+    },
+    "discountCode": {
+      "label": "Avez-vous un autre code de réduction ?",
+      "active": "{count} coupon actif"
     },
     "empty": {
       "title": "Votre panier vous attend",
@@ -18,10 +43,20 @@
       "view": "Voir"
     },
     "summary": {
-      "subtotal": "Sous-total",
-      "total": "Total estimé",
-      "checkout": "Commencer le paiement",
+      "subtotal": "Sous-total produits ({count})",
+      "glowDiscount": "Réduction Points Glow ({points} pts)",
+      "shipping": "Livraison vers {region}",
+      "shippingOriginal": "{amount} ARS",
+      "shippingFree": "GRATUIT",
+      "total": "Total Final",
+      "installments": "ou {count} mensualités fixes sans intérêt de {amount} ARS",
+      "checkout": "COMMENCER LE PAIEMENT",
       "checkoutEmpty": "Ajoutez des produits pour continuer"
+    },
+    "trust": {
+      "stock": "Stock CABA",
+      "secure": "Paiement Sécurisé",
+      "protected": "Achat Protégé"
     }
   }
 }

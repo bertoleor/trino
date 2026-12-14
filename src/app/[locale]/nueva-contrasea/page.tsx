@@ -6,21 +6,21 @@ import { localizedUrl } from '@/lib/seo/site';
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
-  params,
+	params,
 }: {
-  params: Promise<{ locale: string }>;
+	params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'authScreens.meta' });
-  return {
-    title: t('passwordTitle'),
-    description: t('passwordDescription'),
-    alternates: { canonical: localizedUrl(locale, 'nueva-contrasea') },
-    robots: { index: false, follow: false },
-  };
+	const { locale } = await params;
+	const t = await getTranslations({ locale, namespace: 'authScreens.meta' });
+	return {
+		title: t('passwordTitle'),
+		description: t('passwordDescription'),
+		alternates: { canonical: localizedUrl(locale, 'nueva-contrasea') },
+		robots: { index: false, follow: false },
+	};
 }
 
 export default async function NewPasswordPage({ params }: { params: Promise<{ locale: string }> }) {
-  const { locale } = await params;
-  return <PasswordScreen locale={locale} />;
+	const { locale } = await params;
+	return <PasswordScreen locale={locale} />;
 }

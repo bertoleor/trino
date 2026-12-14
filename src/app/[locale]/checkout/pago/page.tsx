@@ -9,35 +9,35 @@ import { localizedUrl } from '@/lib/seo/site';
 export const dynamic = 'force-dynamic';
 
 export async function generateMetadata({
-  params,
+	params,
 }: {
-  params: Promise<{ locale: string }>;
+	params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'checkout.payment' });
-  return {
-    title: t('meta.title'),
-    description: t('meta.description'),
-    alternates: { canonical: localizedUrl(locale, 'checkout/pago') },
-    robots: { index: false, follow: false },
-  };
+	const { locale } = await params;
+	const t = await getTranslations({ locale, namespace: 'checkout.payment' });
+	return {
+		title: t('meta.title'),
+		description: t('meta.description'),
+		alternates: { canonical: localizedUrl(locale, 'checkout/pago') },
+		robots: { index: false, follow: false },
+	};
 }
 
 export default async function CheckoutPaymentPage({
-  params,
+	params,
 }: {
-  params: Promise<{ locale: string }>;
+	params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
-  const view = await getCartView();
+	const { locale } = await params;
+	const view = await getCartView();
 
-  return (
-    <CheckoutShell
-      locale={locale}
-      state="payment"
-      summary={<CheckoutSummary locale={locale} view={view} />}
-    >
-      <PaymentMethods />
-    </CheckoutShell>
-  );
+	return (
+		<CheckoutShell
+			locale={locale}
+			state="payment"
+			summary={<CheckoutSummary locale={locale} view={view} />}
+		>
+			<PaymentMethods />
+		</CheckoutShell>
+	);
 }

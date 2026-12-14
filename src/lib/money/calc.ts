@@ -1,7 +1,7 @@
 export {
-  calcCartTotal,
-  calcSplitCents,
-  toCents,
-  fromCents,
-  formatCents,
+	calcCartTotal,
+	calcSplitCents,
+	formatCents,
+	fromCents,
+	toCents,
 } from '@/lib/validations/money';

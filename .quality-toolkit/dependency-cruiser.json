@@ -1,0 +1,285 @@
+{
+  "$schema": "https://dependency-cruiser.com/schema.json",
+  "version": "1.0",
+  "name": "Quality Toolkit Dependency Cruiser Config",
+
+  "options": {
+    "prefix": "src",
+    "tsConfig": {
+      "fileName": "tsconfig.json"
+    },
+    "webpackConfig": {
+      "fileName": "next.config.js"
+    },
+    "exclude": [
+      "node_modules/**",
+      ".next/**",
+      "dist/**",
+      "build/**",
+      ".next/**",
+      ".vercel/**",
+      "coverage/**",
+      "*.d.ts",
+      "*.test.ts",
+      "*.test.tsx",
+      "*.spec.ts",
+      "*.spec.tsx",
+      "*.stories.tsx",
+      "*.config.*",
+      "scripts/**",
+      ".github/**"
+    ],
+    "reporterOptions": {
+      "dot": {
+        "collapse": true,
+        "rankdir": "LR"
+      }
+    }
+  },
+
+  "rules": [
+    {
+      "name": "no-circular-dependencies",
+      "severity": "error",
+      "from": {
+        "path": "^src/"
+      },
+      "to": {
+        "path": "^src/"
+      },
+      "options": {
+        "allowSymmetry": false
+      }
+    },
+    {
+      "name": "no-orphans",
+      "severity": "warn",
+      "from": {
+        "path": "^src/",
+        "not": {
+          "path": "^src/(app|components)/.*\\.(tsx?|stories\\.tsx?)$"
+        }
+      },
+      "to": {
+        "path": "^src/"
+      }
+    },
+    {
+      "name": "no-deprecated-imports",
+      "severity": "error",
+      "from": {
+        "path": "^src/"
+      },
+      "to": {
+        "path": "deprecated"
+      }
+    },
+    {
+      "name": "layered-architecture",
+      "severity": "error",
+      "from": {
+        "path": "^src/app/"
+      },
+      "to": {
+        "path": "^src/components/ui/"
+      },
+      "options": {
+        "allow": [
+          "^src/app/.*\\.tsx?$",
+          "^src/components/ui/.*\\.tsx?$"
+        ]
+      }
+    },
+    {
+      "name": "components-not-importing-app",
+      "severity": "error",
+      "from": {
+        "path": "^src/components/"
+      },
+      "to": {
+        "path": "^src/app/"
+      }
+    },
+    {
+      "name": "lib-not-importing-components",
+      "severity": "error",
+      "from": {
+        "path": "^src/lib/"
+      },
+      "to": {
+        "path": "^src/components/"
+      }
+    },
+    {
+      "name": "hooks-only-in-components-or-hooks",
+      "severity": "error",
+      "from": {
+        "path": "^src/hooks/"
+      },
+      "to": {
+        "not": {
+          "path": "^src/(components|hooks)/"
+        }
+      }
+    },
+    {
+      "name": "types-only-in-types",
+      "severity": "error",
+      "from": {
+        "path": "^src/types/"
+      },
+      "to": {
+        "not": {
+          "path": "^src/types/"
+        }
+      }
+    },
+    {
+      "name": "no-relative-parent-imports",
+      "severity": "error",
+      "from": {
+        "path": "^src/"
+      },
+      "to": {
+        "path": "^\\.\\./"
+      }
+    },
+    {
+      "name": "use-path-aliases",
+      "severity": "error",
+      "from": {
+        "path": "^src/"
+      },
+      "to": {
+        "path": "^src/"
+      },
+      "options": {
+        "allowedPaths": ["@/*"]
+      }
+    },
+    {
+      "name": "no-dev-dependencies-in-production",
+      "severity": "error",
+      "from": {
+        "path": "^src/"
+      },
+      "to": {
+        "dependencyTypes": ["dev"]
+      }
+    },
+    {
+      "name": "max-dependencies-per-file",
+      "severity": "warn",
+      "from": {
+        "path": "^src/"
+      },
+      "to": {
+        "path": "^src/"
+      },
+      "options": {
+        "max": 20
+      }
+    },
+    {
+      "name": "no-barrel-files-in-components",
+      "severity": "warn",
+      "from": {
+        "path": "^src/components/"
+      },
+      "to": {
+        "path": "index.ts"
+      }
+    },
+    {
+      "name": "supabase-client-only-in-lib",
+      "severity": "error",
+      "from": {
+        "not": {
+          "path": "^src/lib/supabase/"
+        }
+      },
+      "to": {
+        "path": "@supabase/supabase-js"
+      }
+    },
+    {
+      "name": "supabase-server-client-only-in-server",
+      "severity": "error",
+      "from": {
+        "not": {
+          "path": "^src/lib/supabase/server\\.ts$"
+        }
+      },
+      "to": {
+        "path": "@supabase/ssr"
+      }
+    },
+    {
+      "name": "next-image-only-in-components",
+      "severity": "error",
+      "from": {
+        "not": {
+          "path": "^src/components/"
+        }
+      },
+      "to": {
+        "path": "next/image"
+      }
+    },
+    {
+      "name": "next-link-only-in-components",
+      "severity": "error",
+      "from": {
+        "not": {
+          "path": "^src/(components|app)/"
+        }
+      },
+      "to": {
+        "path": "next/link"
+      }
+    },
+    {
+      "name": "next-head-only-in-app",
+      "severity": "error",
+      "from": {
+        "not": {
+          "path": "^src/app/"
+        }
+      },
+      "to": {
+        "path": "next/head"
+      }
+    },
+    {
+      "name": "no-direct-dom-manipulation",
+      "severity": "error",
+      "from": {
+        "path": "^src/"
+      },
+      "to": {
+        "anyOf": [
+          "document\\.",
+          "window\\.",
+          "localStorage\\.",
+          "sessionStorage\\."
+        ]
+      },
+      "options": {
+        "allow": [
+          "^src/lib/analytics/",
+          "^src/hooks/use-.*\\.ts$"
+        ]
+      }
+    }
+  ],
+
+  "output": {
+    "format": "json",
+    "file": "dependency-cruiser-results.json"
+  },
+
+  "ci": {
+    "failOnViolation": true,
+    "baselineFile": ".dependency-cruiser.baseline.json"
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "stepper": {
+    "step1": "PASSO 1",
+    "step1Title": "CONTATO E ENTREGA",
+    "step2": "PASSO 2",
+    "step2Title": "SELEÇÃO DE ENTREGA",
+    "step3": "PASSO 3",
+    "step3Title": "MÉTODO DE PAGAMENTO",
+    "current": "PASSO ATUAL",
+    "next": "PRÓXIMA ETAPA",
+    "inProgress": "EM ANDAMENTO",
+    "completed": "CONCLUÍDO",
+    "edit": "EDITAR"
+  },
+  "header": {
+    "ticker": {
+      "installments": "3 E 6 PARCELAS SEM JUROS",
+      "sameDay": "DESPACHO SAME-DAY EM CABA E GBA"
+    },
+    "nav": {
+      "logo": "trino.",
+      "catalog": "Catálogo",
+      "brands": "Marcas",
+      "drops": "Drops",
+      "testTone": "Teste de Tom Orientativo"
+    },
+    "search": "Buscar marcas virales, glazes, serums...",
+    "timer": "SEUS PRODUTOS ESTÃO BLOQUEADOS POR",
+    "step": "PASSO 2 DE 3 · SELEÇÃO DE ENTREGA"
+  },
+  "stepper": {
+    "step1Label": "01. CONTATO",
+    "step1Name": "Sofia Albarracin",
+    "step2Label": "02. SELEÇÃO DE ENTREGA",
+    "step3Label": "03. MÉTODO DE PAGAMENTO",
+    "currentStep": "PASSO ATUAL",
+    "stepTitle": "SELEÇÃO DE ENTREGA",
+    "status": "EM ANDAMENTO",
+    "edit": "EDITAR"
+  },
+  "logistics": {
+    "title": "Opções de Logística e Entrega",
+    "subtitle": "Escolhe como queres receber ou retirar tuas fórmulas virais hoje",
+    "zoneActive": "ZONA CABA ATIVA",
+    "deliveryAddress": {
+      "label": "Entregando em:",
+      "address": "Gorriti 5120, 4º Andar B, Palermo Soho (CEP 1414, CABA)",
+      "change": "ALTERAR ENDEREÇO"
+    },
+    "options": {
+      "motoExpress": {
+        "name": "MOTO EXPRESS SAME-DAY (CABA)",
+        "badge": "CHEGA HOJE 15H ÀS 19:30",
+        "description": "Entrega de moto no mesmo dia dentro de CABA. Rastreamento GPS em tempo real pelo WhatsApp.",
+        "originalPrice": "R$ 4.200 ARS",
+        "discountedPrice": "R$ 0 ARS",
+        "freeShippingBadge": "SEM CUSTO DE FRETE (ULTRAPASSOU R$45.000)",
+        "timeSlots": {
+          "label": "SELECIONA TUA FAIXA HORÁRIA PREFERIDA PARA A ENTREGA DE HOJE:",
+          "tarde": {
+            "label": "Faixa Tarde: 15:00 às 18:00",
+            "description": "Recomendada · Maior disponibilidade"
+          },
+          "vespertina": {
+            "label": "Faixa Vespertina: 18:00 às 20:30",
+            "description": "Para quando voltares pra casa"
+          }
+        },
+        "note": "O motoboy vai pedir o documento da Sofia Albarracin. Rastreamento GPS em tempo real pelo WhatsApp."
+      },
+      "pickup": {
+        "name": "RETIRADA NO SHOWROOM E PICK-UP POINT",
+        "badge": "GRÁTIS · PRONTO EM 2 HORAS",
+        "description": "Honduras 4920, Palermo Soho (entre Armenia e Gurruchaga). Horário: Seg a Sáb 11h às 19:30 com documento e número do pedido.",
+        "price": "R$ 0 ARS"
+      },
+      "correoArgentino": {
+        "name": "CORREO ARGENTINO ENTREGA DOMICÍLIO (CABA E GBA)",
+        "badge": "2 A 4 DIAS ÚTEIS",
+        "description": "Ideal se não vais estar em casa hoje. Número de rastreio oficial por e-mail e WhatsApp.",
+        "price": "R$ 0 ARS",
+        "bonusBadge": "BÔNUS"
+      }
+    },
+    "biosecurity": {
+      "title": "Embalagem Biosegura Trino Verified",
+      "body": "Teu pedido viaja em caixa regulamentar inviolável termoselada com lacre de segurança. Por normas sanitárias ANMAT, cosméticos e aplicadores não admitem troca nem devolução após romper o selo protetor."
+    },
+    "continueButton": "CONTINUAR PARA MÉTODO DE PAGAMENTO →",
+    "trustBadges": [
+      "Criptografia SSL 256 bits",
+      "Nota Fiscal Eletrônica AFIP Tipo B / A"
+    ]
+  },
+  "orderSummary": {
+    "title": "BOLSA DE COMPRAS",
+    "subtitle": "Teu Pedido (3 itens)",
+    "dropBadge": "Drop N° 44",
+    "statusBadge": "DESPACHO HOJE",
+    "items": [
+      {
+        "name": "Kit Completo Sofi Glow",
+        "price": "R$ 48.000 ARS",
+        "shade": "Glossy Vanilla",
+        "qty": "1 unidade",
+        "description": "3 fórmulas virais + Pouch Neoprene Rosa"
+      },
+      {
+        "name": "Viral Dewy Liquid Blush",
+        "price": "R$ 18.000 ARS",
+        "shade": "Coral Sun",
+        "qty": "1 unidade",
+        "description": "Blush líquido efeito glow natural"
+      }
+    ],
+    "breakdown": {
+      "subtotal": "Subtotal Produtos (2 itens)",
+      "subtotalValue": "R$ 66.000 ARS",
+      "shipping": "Envio Moto Express CABA",
+      "shippingBadge": "GRÁTIS (Passou R$35.000)",
+      "discount": "Desconto Clube Trino (Cupom POP10 - 10% OFF)",
+      "discountValue": "-R$ 6.600 ARS",
+      "total": "TOTAL FINAL PAGO",
+      "totalValue": "R$ 59.400 ARS",
+      "installments": "3 parcelas sem juros de R$ 19.800 ARS",
+      "paymentMethod": "Cartão Visa Débito / Banco Galicia (**** 4182)"
+    },
+    "whatsappHelp": {
+      "title": "Dúvidas com tua entrega ou tom?",
+      "body": "Fala ao vivo com um assessor oficial da trino. beauty no WhatsApp.",
+      "cta": "Iniciar chat de ajuda"
+    },
+    "deliveryGuarantee": {
+      "title": "ENTREGA GARANTIDA HOJE NA MÃO",
+      "body": "O motoboy do Moto Express vai pedir o documento da Sofi Albarracin ou pessoa autorizada no momento da entrega em Palermo Soho."
+    }
+  }
+}

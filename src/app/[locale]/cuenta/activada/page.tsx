@@ -8,39 +8,39 @@ import { getTranslations } from 'next-intl/server';
 import { localizedUrl } from '@/lib/seo/site';
 
 export async function generateMetadata({
-  params,
+	params,
 }: {
-  params: Promise<{ locale: string }>;
+	params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'cuenta' });
-  return {
-    title: t('meta.activada.title'),
-    description: t('meta.activada.description'),
-    alternates: { canonical: localizedUrl(locale, 'cuenta/activada') },
-    robots: { index: false, follow: false },
-  };
+	const { locale } = await params;
+	const t = await getTranslations({ locale, namespace: 'cuenta' });
+	return {
+		title: t('meta.activada.title'),
+		description: t('meta.activada.description'),
+		alternates: { canonical: localizedUrl(locale, 'cuenta/activada') },
+		robots: { index: false, follow: false },
+	};
 }
 
 export default async function CuentaActivadaPage({
-  params,
+	params,
 }: {
-  params: Promise<{ locale: string }>;
+	params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
+	const { locale } = await params;
 
-  return (
-    <CuentaShell locale={locale}>
-      <ClubActivationHero locale={locale} />
-      <CuentaTabs locale={locale} />
-      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
-        <div className="lg:col-span-7">
-          <ClubOnboarding locale={locale} />
-        </div>
-        <div className="lg:col-span-5">
-          <ClubPerksSidebar locale={locale} />
-        </div>
-      </div>
-    </CuentaShell>
-  );
+	return (
+		<CuentaShell locale={locale}>
+			<ClubActivationHero locale={locale} />
+			<CuentaTabs locale={locale} />
+			<div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+				<div className="lg:col-span-7">
+					<ClubOnboarding locale={locale} />
+				</div>
+				<div className="lg:col-span-5">
+					<ClubPerksSidebar locale={locale} />
+				</div>
+			</div>
+		</CuentaShell>
+	);
 }

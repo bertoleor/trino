@@ -1,0 +1,52 @@
+{
+  "$schema": "https://lhci.io/schema.json",
+  "ci": {
+    "collect": {
+      "numberOfRuns": 3,
+      "startServerCommand": "npm run start",
+      "url": [
+        "http://localhost:3000",
+        "http://localhost:3000/es-AR",
+        "http://localhost:3000/en",
+        "http://localhost:3000/fr",
+        "http://localhost:3000/pt-BR"
+      ],
+      "settings": {
+        "headless": true,
+        "staticDistDir": "./.next/server"
+      }
+    },
+    "assert": {
+      "assertions": {
+        "categories:performance": ["error", { "minScore": 0.9 }],
+        "categories:accessibility": ["error", { "minScore": 1 }],
+        "categories:best-practices": ["error", { "minScore": 0.9 }],
+        "categories:seo": ["error", { "minScore": 0.9 }],
+        "categories:pwa": ["warn", { "minScore": 0.7 }],
+        "first-contentful-paint": ["error", { "maxNumericValue": 1800 }],
+        "largest-contentful-paint": ["error", { "maxNumericValue": 2500 }],
+        "cumulative-layout-shift": ["error", { "maxNumericValue": 0.1 }],
+        "total-blocking-time": ["error", { "maxNumericValue": 200 }],
+        "speed-index": ["error", { "maxNumericValue": 3000 }],
+        "interactive": ["error", { "maxNumericValue": 3500 }],
+        "redirects": ["off"],
+        "server-response-time": ["warn", { "maxNumericValue": 200 }],
+        "render-blocking-resources": ["warn"],
+        "unused-css-rules": ["warn"],
+        "unused-javascript": ["warn"],
+        "modern-image-formats": ["warn"],
+        "efficient-encoding": ["warn"],
+        "text-compression": ["warn"],
+        "preload-lcp-image": ["warn"],
+        "duplicated-javascript": ["warn"],
+        "legacy-javascript": ["warn"],
+        "dom-size": ["warn", { "maxNumericValue": 1500 }],
+        "mainthread-work-breakdown": ["warn"]
+      }
+    },
+    "upload": {
+      "target": "temporary-public-storage",
+      "reportName": "Lighthouse CI Report - ${process.env.GITHUB_REPOSITORY || 'local'} - ${process.env.GITHUB_SHA || 'dev'}"
+    }
+  }
+}

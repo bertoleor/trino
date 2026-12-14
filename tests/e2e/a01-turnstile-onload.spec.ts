@@ -1,5 +1,7 @@
 import { expect, test } from '@playwright/test';
 
+import { BASE_URL } from './support/base-url';
+
 // A-01 review round 1, F2 (evidence: findings-review-a01-round1.md): the
 // widget's loader promise only resolves via the window.onA01TurnstileLoad
 // named global, so SCRIPT_SRC MUST declare &onload=onA01TurnstileLoad (the
@@ -13,23 +15,23 @@ import { expect, test } from '@playwright/test';
 const CF_TESTING_SITEKEY = '1x00000000000000000000AA';
 
 test('A-01 /login smoke: turnstile onload contract fires, token arrives, submit enables', async ({
-  page,
+	page,
 }) => {
-  const fs = await import('node:fs');
-  const path = await import('node:path');
+	const fs = await import('node:fs');
+	const path = await import('node:path');
 
-  const widgetSrc = path.resolve('src/components/auth/turnstile-widget.tsx');
-  const source = fs.readFileSync(widgetSrc, 'utf8');
-  const scriptSrc = source.match(
-    /SCRIPT_SRC\s*=\s*'(https:\/\/challenges\.cloudflare\.com\/turnstile\/v0\/api\.js[^']*)'/
-  )?.[1];
-  expect(scriptSrc, 'SCRIPT_SRC literal found in turnstile-widget.tsx').toBeDefined();
-  // Same regression guard as the unit test, but proven in a real browser.
-  expect(scriptSrc, 'official CF onload callback must be declared in the src').toMatch(
-    /[?&]onload=onA01TurnstileLoad/
-  );
+	const widgetSrc = path.resolve('src/components/auth/turnstile-widget.tsx');
+	const source = fs.readFileSync(widgetSrc, 'utf8');
+	const scriptSrc = source.match(
+		/SCRIPT_SRC\s*=\s*'(https:\/\/challenges\.cloudflare\.com\/turnstile\/v0\/api\.js[^']*)'/
+	)?.[1];
+	expect(scriptSrc, 'SCRIPT_SRC literal found in turnstile-widget.tsx').toBeDefined();
+	// Same regression guard as the unit test, but proven in a real browser.
+	expect(scriptSrc, 'official CF onload callback must be declared in the src').toMatch(
+		/[?&]onload=onA01TurnstileLoad/
+	);
 
-  const HTML = `<!doctype html><html><body>
+	const HTML = `<!doctype html><html><body>
 <form id="login">
   <div id="a01-turnstile-container"></div>
   <button type="submit" id="submit" disabled>Entrar</button>
@@ -57,38 +59,38 @@ test('A-01 /login smoke: turnstile onload contract fires, token arrives, submit 
 </script>
 </body></html>`;
 
-  // Only the local page is fulfilled; challenges.cloudflare.com must hit the
-  // real network — this is a live contract test against CF infrastructure.
-  await page.route('http://localhost:3000/**', (route) =>
-    route.fulfill({ status: 200, contentType: 'text/html', body: HTML })
-  );
-  await page.goto('http://localhost:3000/login');
+	// Only the local page is fulfilled; challenges.cloudflare.com must hit the
+	// real network — this is a live contract test against CF infrastructure.
+	await page.route(`${BASE_URL}/**`, (route) =>
+		route.fulfill({ status: 200, contentType: 'text/html', body: HTML })
+	);
+	await page.goto(`${BASE_URL}/login`);
 
-  await expect
-    .poll(
-      () =>
-        page.evaluate(
-          () => (window as unknown as { __fired: { callbackFired: boolean } }).__fired.callbackFired
-        ),
-      { timeout: 15000 }
-    )
-    .toBe(true);
+	await expect
+		.poll(
+			() =>
+				page.evaluate(
+					() => (window as unknown as { __fired: { callbackFired: boolean } }).__fired.callbackFired
+				),
+			{ timeout: 15000 }
+		)
+		.toBe(true);
 
-  const state = await page.evaluate(
-    () => (window as unknown as { __fired: Record<string, unknown> }).__fired
-  );
-  expect(state.renderError, 'turnstile.render must not throw').toBeUndefined();
-  expect(state.rendered, 'turnstile.render returns a widget id').toBe(true);
+	const state = await page.evaluate(
+		() => (window as unknown as { __fired: Record<string, unknown> }).__fired
+	);
+	expect(state.renderError, 'turnstile.render must not throw').toBeUndefined();
+	expect(state.rendered, 'turnstile.render returns a widget id').toBe(true);
 
-  // Testing sitekey auto-passes and delivers a dummy token through the
-  // component's callback contract; the submit button unlocks exactly like
-  // login-form.tsx does on `disabled={pending || !token}`.
-  await expect
-    .poll(
-      () =>
-        page.evaluate(() => (window as unknown as { __fired: { token: string } }).__fired.token),
-      { timeout: 15000 }
-    )
-    .not.toBe('');
-  await expect(page.locator('#submit')).toBeEnabled();
+	// Testing sitekey auto-passes and delivers a dummy token through the
+	// component's callback contract; the submit button unlocks exactly like
+	// login-form.tsx does on `disabled={pending || !token}`.
+	await expect
+		.poll(
+			() =>
+				page.evaluate(() => (window as unknown as { __fired: { token: string } }).__fired.token),
+			{ timeout: 15000 }
+		)
+		.not.toBe('');
+	await expect(page.locator('#submit')).toBeEnabled();
 });

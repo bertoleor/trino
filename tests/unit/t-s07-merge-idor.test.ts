@@ -14,59 +14,59 @@ const read = (p2: string) => fs.readFileSync(path.join(ROOT, p2), 'utf8');
 // sessionId prop.
 
 describe('T-S07 merge identity: anonymous session comes from the caller cookie, never arguments', () => {
-  it('mergeCart and mergeWishlist take no sessionId parameter', () => {
-    const cart = read('src/lib/actions/cart.ts');
-    const wl = read('src/lib/actions/wishlist.ts');
-    expect(cart).toMatch(/export async function mergeCart\(\s*\)/);
-    expect(wl).toMatch(/export async function mergeWishlist\(\s*\)/);
-    expect(cart).not.toMatch(/mergeCart\(sessionId/);
-    expect(wl).not.toMatch(/mergeWishlist\(sessionId/);
-  });
+	it('mergeCart and mergeWishlist take no sessionId parameter', () => {
+		const cart = read('src/lib/actions/cart.ts');
+		const wl = read('src/lib/actions/wishlist.ts');
+		expect(cart).toMatch(/export async function mergeCart\(\s*\)/);
+		expect(wl).toMatch(/export async function mergeWishlist\(\s*\)/);
+		expect(cart).not.toMatch(/mergeCart\(sessionId/);
+		expect(wl).not.toMatch(/mergeWishlist\(sessionId/);
+	});
 
-  it('merge results are bound to readCartSessionId() — never to a caller-supplied value', () => {
-    const cart = read('src/lib/actions/cart.ts');
-    const wl = read('src/lib/actions/wishlist.ts');
-    // Ambas mergean la session anónima de la cookie del caller.
-    expect(cart).toMatch(/await readCartSessionId\(\)/);
-    expect(wl).toMatch(/await readCartSessionId\(\)/);
-    // Y el RPC / queries reciben SOLO esa variable, nunca un sessionId crudo.
-    expect(cart).toMatch(/p_session_id:\s*cartSessionId/);
-    expect(wl).toMatch(/\.eq\('session_id',\s*sessionId\)/);
-    expect(wl).not.toMatch(/mergeWishlist\(sessionId:\s*string\)/);
-  });
+	it('merge results are bound to readCartSessionId() — never to a caller-supplied value', () => {
+		const cart = read('src/lib/actions/cart.ts');
+		const wl = read('src/lib/actions/wishlist.ts');
+		// Ambas mergean la session anónima de la cookie del caller.
+		expect(cart).toMatch(/await readCartSessionId\(\)/);
+		expect(wl).toMatch(/await readCartSessionId\(\)/);
+		// Y el RPC / queries reciben SOLO esa variable, nunca un sessionId crudo.
+		expect(cart).toMatch(/p_session_id:\s*cartSessionId/);
+		expect(wl).toMatch(/\.eq\('session_id',\s*sessionId\)/);
+		expect(wl).not.toMatch(/mergeWishlist\(sessionId:\s*string\)/);
+	});
 
-  it('no cart/wishlist Server Action declares a sessionId parameter anywhere', () => {
-    const cart = read('src/lib/actions/cart.ts');
-    const wl = read('src/lib/actions/wishlist.ts');
-    for (const src of [cart, wl]) {
-      // No signature takes sessionId — cerrado el vector completo (write+merge+read).
-      expect(src).not.toMatch(/function \w+\([^)]*\bsessionId\b/);
-    }
-  });
+	it('no cart/wishlist Server Action declares a sessionId parameter anywhere', () => {
+		const cart = read('src/lib/actions/cart.ts');
+		const wl = read('src/lib/actions/wishlist.ts');
+		for (const src of [cart, wl]) {
+			// No signature takes sessionId — cerrado el vector completo (write+merge+read).
+			expect(src).not.toMatch(/function \w+\([^)]*\bsessionId\b/);
+		}
+	});
 
-  it('client components no longer carry a sessionId prop (no client-chosen identity)', () => {
-    const heart = read('src/components/shared/wishlist-heart.tsx');
-    const button = read('src/components/shared/wishlist-button.tsx');
-    for (const src of [heart, button]) {
-      expect(src).not.toMatch(/\bsessionId\b/);
-      expect(src).toMatch(/toggleWishlist\(productId\)/);
-    }
-  });
+	it('client components no longer carry a sessionId prop (no client-chosen identity)', () => {
+		const heart = read('src/components/shared/wishlist-heart.tsx');
+		const button = read('src/components/shared/wishlist-button.tsx');
+		for (const src of [heart, button]) {
+			expect(src).not.toMatch(/\bsessionId\b/);
+			expect(src).toMatch(/toggleWishlist\(productId\)/);
+		}
+	});
 
-  it('wishlist anonymous identity reuses the cart httpOnly cookie helper', () => {
-    const wl = read('src/lib/actions/wishlist.ts');
-    expect(wl).toMatch(/from '@\/lib\/cart\/session'/);
-    expect(wl).toMatch(/getOrCreateCartSessionId|readCartSessionId/);
-  });
+	it('wishlist anonymous identity reuses the cart httpOnly cookie helper', () => {
+		const wl = read('src/lib/actions/wishlist.ts');
+		expect(wl).toMatch(/from '@\/lib\/cart\/session'/);
+		expect(wl).toMatch(/getOrCreateCartSessionId|readCartSessionId/);
+	});
 
-  it('smoke: cart and wishlist modules still export their actions', async () => {
-    const cart = (await import('@/lib/actions/cart')) as Record<string, unknown>;
-    const wl = (await import('@/lib/actions/wishlist')) as Record<string, unknown>;
-    for (const mod of [cart, wl]) {
-      for (const k of Object.keys(mod)) expect(typeof mod[k]).toBe('function');
-    }
-    expect(typeof cart.mergeCart).toBe('function');
-    expect(typeof wl.mergeWishlist).toBe('function');
-    expect(typeof wl.toggleWishlist).toBe('function');
-  });
+	it('smoke: cart and wishlist modules still export their actions', async () => {
+		const cart = (await import('@/lib/actions/cart')) as Record<string, unknown>;
+		const wl = (await import('@/lib/actions/wishlist')) as Record<string, unknown>;
+		for (const mod of [cart, wl]) {
+			for (const k of Object.keys(mod)) expect(typeof mod[k]).toBe('function');
+		}
+		expect(typeof cart.mergeCart).toBe('function');
+		expect(typeof wl.mergeWishlist).toBe('function');
+		expect(typeof wl.toggleWishlist).toBe('function');
+	});
 });

@@ -1,50 +1,50 @@
 {
-  "announcement": "Same-day dispatch in CABA (cut-off 16:30) · Pickup in Palermo Soho · Up to 3 interest-free installments",
+  "announcement": "Despacho en el día en CABA (corte 16:30) · Retiro en Palermo Soho · Hasta 3 cuotas sin interés",
   "nav": {
-    "label": "Main navigation",
+    "label": "Navegación principal",
     "drops": "Drops",
-    "catalog": "Catalog",
-    "lips": "Lips",
-    "face": "Face",
-    "brands": "Brands",
-    "toneTest": "Tone test",
-    "club": "trino. club",
-    "contact": "Contact"
+    "catalog": "Catálogo",
+    "lips": "Labios",
+    "face": "Rostro",
+    "brands": "Marcas",
+    "toneTest": "Test de tono",
+    "club": "Club trino",
+    "contact": "Contacto"
   },
   "actions": {
-    "search": "Search products",
-    "wishlist": "View wishlist",
-    "cart": "View bag",
-    "shop": "Shop"
+    "search": "Buscar productos",
+    "wishlist": "Ver favoritos",
+    "cart": "Ver bolsa",
+    "shop": "Comprar"
   },
   "trust": {
     "shipping": {
-      "label": "Same-day dispatch in CABA",
-      "detail": "Order before 16:30."
+      "label": "Despacho en el día en CABA",
+      "detail": "Comprando antes de las 16:30 hs."
     },
     "pickup": {
-      "label": "Pickup in Palermo Soho",
-      "detail": "Arrange your pickup with no shipping fee."
+      "label": "Retiro en Palermo Soho",
+      "detail": "Coordiná tu retiro sin costo de envío."
     },
     "packaging": {
-      "label": "Secure packaging",
-      "detail": "Every order is prepared with care."
+      "label": "Empaque seguro",
+      "detail": "Cada pedido se prepara con cuidado."
     },
     "installments": {
-      "label": "Up to 3 interest-free installments",
-      "detail": "Pay in the way that suits you best."
+      "label": "Hasta 3 cuotas sin interés",
+      "detail": "Pagá como te resulte más cómodo."
     }
   },
   "footer": {
-    "about": "Accessible cosmetics and multi-brand trends sourced from wholesalers. Stock available in Palermo Soho.",
-    "aboutShort": "Multi-brand selection",
-    "catalogTitle": "Catalog",
-    "helpTitle": "Help",
-    "servicesTitle": "Why trino.",
-    "terms": "Terms and conditions",
-    "privacy": "Privacy notice",
-    "shipping": "Shipping",
-    "returns": "Returns",
-    "copyright": "© 2026 trino. beauty. All rights reserved."
+    "about": "Cosmética accesible y tendencias multimarca compradas a mayoristas. Stock disponible en Palermo Soho.",
+    "aboutShort": "Selección multimarca",
+    "catalogTitle": "Catálogo",
+    "helpTitle": "Ayuda",
+    "servicesTitle": "Por qué trino.",
+    "terms": "Términos y condiciones",
+    "privacy": "Aviso de privacidad",
+    "shipping": "Envíos",
+    "returns": "Cambios y devoluciones",
+    "copyright": "© 2026 trino. beauty. Todos los derechos reservados."
   }
 }

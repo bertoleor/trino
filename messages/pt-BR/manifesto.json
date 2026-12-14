@@ -1,0 +1,151 @@
+{
+  "ticker": {
+    "items": [
+      "ZERO RETOQUE DIGITAL",
+      "PIGMENTOS DE ALTA TENSÃO",
+      "BELEZA QUE FAZ BARULHO"
+    ]
+  },
+  "hero": {
+    "badge": "MANIFESTO OFICIAL · TRINO. ESSENCE",
+    "edition": "EDIÇÃO 01",
+    "docType": "DOC. FUNDACIONAL",
+    "titleLead": "Beleza que ",
+    "titleAccent1": "faz barulho.",
+    "titleAccent2": "Pura expressão.",
+    "body": "Nascemos cansadas da maquiagem elitista, inalcançável e com preços absurdos. Na <strong>trino.</strong>, curamos e aproximamos as tendências virais e cosméticos mais buscados pra tu jogares, experimentares e te expressares sem pagar mais.",
+    "ctaPrimary": "EXPLORAR NOSSO CÓDIGO",
+    "ctaSecondary": "TENDÊNCIAS VIRAIS E PREÇOS REAIS",
+    "visual": {
+      "sticker1": "PIGMENTO PURO",
+      "caption": "DIREÇÃO 01 · IDENTIDADE",
+      "captionBody": "Beleza real, luz direta e cor com intenção."
+    }
+  },
+  "principles": {
+    "eyebrow": "MANUAL DA MARCA · PILARES",
+    "title": "Os 5 Princípios da Nossa Energia.",
+    "body": "Regras que não se negociam. Cada fórmula, gota e palavra que sai do nosso laboratório responde a esses cinco polos magnéticos.",
+    "cards": [
+      {
+        "number": "01",
+        "icon": "favorite",
+        "title": "Cúmplice.",
+        "body": "Falamos de você pra você, sem dar lição nem julgar tuas rotinas. Não tem regras obrigatórias nem passos \"corretos\", só ferramentas pra tu jogares como quiseres.",
+        "tag": "TOM PRÓXIMO",
+        "bg": "bg-cream",
+        "iconBg": "bg-pink",
+        "tagDot": "bg-pink"
+      },
+      {
+        "number": "02",
+        "icon": "biotech",
+        "title": "Curiosa.",
+        "body": "Buscamos as tendências mais virais, testamos os dupes do momento e compartilhamos o que de verdade funciona.",
+        "tag": "CURADORIA VIRAL",
+        "bg": "bg-lemon",
+        "iconBg": "bg-white",
+        "tagDot": "bg-ink"
+      },
+      {
+        "number": "03",
+        "icon": "bolt",
+        "title": "Atrevida.",
+        "body": "A cor não pede permissão, a gente também não. Pigmentos saturados, brilhos multidimensionais e acabamentos ultra glow desenhados pra se destacar na multidão.",
+        "tag": "ALTA INTENSIDADE",
+        "bg": "bg-orange",
+        "iconBg": "bg-ink",
+        "tagDot": "bg-lemon",
+        "textColor": "text-cream"
+      },
+      {
+        "number": "04",
+        "icon": "search",
+        "title": "Clara.",
+        "body": "Preços honestos e diretos. Cosmética acessível sem sobrepreços nem falsas promessas.",
+        "tag": "PREÇOS TRANSPARENTES",
+        "bg": "bg-white",
+        "iconBg": "bg-aqua",
+        "tagDot": "bg-aqua"
+      },
+      {
+        "number": "05",
+        "icon": "sentiment_very_satisfied",
+        "title": "Otimista.",
+        "body": "A beleza é jogo, curtição diária e celebração da tua vibe única. Se maquiar-se parece tarefa ou exigência estética, algo tá errado. Com a trino. a gente volta a se divertir no espelho.",
+        "tag": "CULTURA TRINO",
+        "bg": "bg-cobalt",
+        "iconBg": "bg-lemon",
+        "tagDot": "bg-lemon",
+        "textColor": "text-cream",
+        "wide": true
+      }
+    ]
+  },
+  "duality": {
+    "eyebrow": "RADICALMENTE HONESTAS",
+    "title": "Definir a gente pelo que ama e pelo que rejeita.",
+    "somos": {
+      "label": "SOMOS",
+      "items": [
+        { "title": "Pop e audaz sem culpa", "desc": "Cosmética viral, dupes amados e tons pra testar." },
+        { "title": "Úteis e acessíveis", "desc": "Produtos versáteis que rendem e cuidam teu bolso." },
+        { "title": "Espontâneas e reais", "desc": "Aplicação com os dedos, retoque no ônibus, beleza viva em movimento." },
+        { "title": "Inclusivas de verdade", "desc": "Formuladas pra render com impacto em todos os tons e subtons de pele." }
+      ]
+    },
+    "noSomos": {
+      "label": "NÃO SOMOS",
+      "items": [
+        { "title": "Preços inflados", "desc": "Não cobramos a mais por marcas infladas por hype desnecessário." },
+        { "title": "Solenes nem chatas", "desc": "Maquiagem acessível pra se divertir todo dia." },
+        { "title": "Promessas milagrosas nem cosmética pretensiosa", "desc": "Sem marketing enganoso nem filtros irreais. Cosmética que cumpre o que promete." }
+      ]
+    }
+  },
+  "refill": {
+    "badge": "DESIGN E QUALIDADE PREMIUM",
+    "title": "Uma case de design icônico. <br><span class=\"underline\">Materiais de máxima durabilidade.</span>",
+    "body": "Desenhamos cada objeto cosmético pra durar na tua bolsa e na tua penteadeira. Acabamentos sólidos em alumínio polido de alto gramatura com fecho magnético de precisão milimétrica.",
+    "visual": {
+      "title": "100%",
+      "subtitle": "ALUMÍNIO ANODIZADO"
+    },
+    "features": [
+      { "icon": "hardware", "title": "Fechos Magnéticos Ultra Precisos", "desc": "Fecho satisfatório milimétrico que protege a fórmula e evita aberturas acidentais." },
+      { "icon": "recycling", "title": "100% Reciclável e Reutilizável", "desc": "Cada case nasce pra voltar. Sistema refill que elimina plástico descartável." },
+      { "icon": "shield", "title": "Proteção Total da Fórmula", "desc": "Barreira hermética contra ar, luz e umidade. A potência do ativo fica intacta." }
+    ]
+  },
+  "team": {
+    "eyebrow": "POR TRÁS DE CADA DROP",
+    "title": "Quem Faz o Barulho.",
+    "body": "Uma equipe apaixonada por maquiagem real, caçadoras de tendências virais e criadoras independentes.",
+    "founder": {
+      "quote": "A gente queria criar um espaço onde conseguir a maquiagem viral fosse fácil, rápido e acessível, sem pagar fortunas por uma tendência.",
+      "name": "Camila V. Arismendi",
+      "role": "Fundadora & Curadora na trino.",
+      "initials": "cv"
+    },
+    "teamMember": {
+      "label": "COMMUNITY & TRENDS HUB",
+      "desc": "Seleção curada e testada em uso real"
+    },
+    "gallery": [
+      { "image": "/images/manifesto/swatches-live.webp", "badge": "SWATCHES AO VIVO", "title": "Swatches ao Vivo", "desc": "Amostras reais de pigmento e acabamento na luz natural." },
+      { "image": "/images/manifesto/stock-real.webp", "badge": "ESTOQUE REAL", "title": "Estoque Imediato e Embalagens Protegidas", "desc": "Todos os produtos em depósito local prontos pra despacho sem demoras nem surpresas." }
+    ]
+  },
+  "cta": {
+    "badge": "ENTRA NO MOVIMENTO",
+    "title": "Pronta pra fazer <br><span class=\"underline\">barulho com a gente?</span>",
+    "body": "Descobre nossos drops de edição limitada, explora texturas eletrizantes e entra numa comunidade que celebra quem você é todo dia.",
+    "ctaPrimary": "EXPLORAR CATÁLOGO COMPLETO",
+    "ctaSecondary": "ENTRAR NO CLUBE (15% OFF)",
+    "badges": [
+      "FRETE GRÁTIS +35",
+      "GARANTIA DE SATISFAÇÃO",
+      "DEVOLUÇÃO SEM PERGUNTAS"
+    ]
+  }
+}

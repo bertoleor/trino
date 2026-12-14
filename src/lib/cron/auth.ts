@@ -13,9 +13,9 @@ import type { NextRequest } from 'next/server';
  * to exercise cron routes locally without a shared secret.
  */
 export function isCronAuthorized(req: NextRequest): boolean {
-  const secret = process.env.CRON_SECRET;
-  if (!secret) {
-    return process.env.NODE_ENV === 'development' && process.env.CRON_ALLOW_UNSET_SECRET === 'true';
-  }
-  return req.headers.get('authorization') === `Bearer ${secret}`;
+	const secret = process.env.CRON_SECRET;
+	if (!secret) {
+		return process.env.NODE_ENV === 'development' && process.env.CRON_ALLOW_UNSET_SECRET === 'true';
+	}
+	return req.headers.get('authorization') === `Bearer ${secret}`;
 }

@@ -1,0 +1,153 @@
+{
+  "hero": {
+    "badge": "HELP CENTER & SUPPORT ✦ TRINO. CARE",
+    "titleLead": "Let's talk. No runaround, no ",
+    "titleAccent": "automated replies",
+    "body": "Questions about your order? Need shade advice? Creator wanting to collaborate? Real humans who love makeup will answer you.",
+    "searchPlaceholder": "Search a question (e.g. shade swap, shipping, refill, vegan)...",
+    "topSearches": [
+      "Shade guarantee",
+      "Shipping times",
+      "Bulk purchase",
+      "Duo order"
+    ],
+    "search": "Search"
+  },
+  "channels": {
+    "eyebrow": "OFFICIAL CHANNELS 100% HUMAN",
+    "title": "Choose how you want to connect with us",
+    "muaOnline": "MUA team online now",
+    "whatsapp": {
+      "icon": "chat",
+      "badge": "IMMEDIATE REPLY",
+      "title": "WhatsApp with Makeup Artist",
+      "body": "Send us a photo of your skin or swatches you like. A pro guides you to your exact shade in 5 minutes.",
+      "cta": "Chat on WhatsApp",
+      "hours": "Mon-Sat 9am-8pm"
+    },
+    "email": {
+      "icon": "mark_email_read",
+      "badge": "24 BIZ HOURS",
+      "title": "Email & Order Support",
+      "body": "Address changes, dispatched package tracking, invoicing or free product returns.",
+      "copyLabel": "Copy email",
+      "copySuccess": "Copied",
+      "ctaWeb": "Submit Web Ticket",
+      "address": "hello@trinobeauty.com"
+    },
+    "pro": {
+      "icon": "auto_awesome",
+      "badge": "COMMUNITY & PRO",
+      "title": "Creators & B2B Partnerships",
+      "body": "Create real beauty content? Own a concept store or makeup studio and want Trino in your catalog?",
+      "cta": "Write to Partnerships",
+      "subtitle": "PR Kits, PRO Discounts & Wholesale"
+    }
+  },
+  "form": {
+    "badge": "FAST & DIRECT",
+    "title": "Send us your question",
+    "body": "We'll reply to your email in under 24 business hours. Zero bot replies.",
+    "motivo": {
+      "label": "What's this about?",
+      "required": "*",
+      "placeholder": "Pick an option...",
+      "options": {
+        "pedido": "Question about my order status",
+        "tono": "MUA help to find my perfect shade",
+        "ingredientes": "Questions about ingredients, formulas & Refill",
+        "cambio": "Free shade swap guarantee",
+        "colab": "Content collab / Press / PRO",
+        "otro": "Something else"
+      }
+    },
+    "name": {
+      "label": "Your Full Name",
+      "required": "*",
+      "placeholder": "E.g. Sofia Rossi"
+    },
+    "email": {
+      "label": "Your Email",
+      "required": "*",
+      "placeholder": "sofia@glam.com"
+    },
+    "order": {
+      "label": "Order Number",
+      "optional": "(Optional)",
+      "placeholder": "E.g. #TRN-88492"
+    },
+    "message": {
+      "label": "How can we help?",
+      "required": "*",
+      "placeholder": "Tell us what you need. If it's about a shade, tell us what base or undertone you usually wear..."
+    },
+    "attachPhoto": "I want to attach a photo of my skin or product (you'll ask for the photo in the first reply to protect my privacy).",
+    "submit": "SEND MESSAGE",
+    "success": "✦ Message received! We sent a copy to your email and we'll reply shortly.",
+    "note": "We reply in under 24 business hours. Zero spam, promised."
+  },
+  "faq": {
+    "eyebrow": "SOLVE IN 30 SECONDS",
+    "title": "FAQs",
+    "body": "Transparent answers on how buying at Trino works, guarantees and refills.",
+    "tabs": [
+      "All",
+      "Shipping & Delivery",
+      "Shades & Formulas",
+      "Pricing & Wholesale",
+      "Guarantee & Changes"
+    ],
+    "items": [
+      {
+        "id": "cambios-tonos",
+        "category": "cambios tonos",
+        "number": "01",
+        "question": "How does the free shade swap guarantee work?",
+        "answer": "Buying makeup online can leave you wondering if the shade will match your skin. At Trino we created the <strong>Perfect Shade 30-Day Guarantee</strong>: Try the product worry-free for 30 days after receiving it. If it doesn't match your undertone, email support and we'll coordinate pickup and ship the correct shade <strong>100% free logistics</strong>."
+      },
+      {
+        "id": "envios",
+        "category": "envios",
+        "number": "02",
+        "question": "How long does delivery take and how much is shipping?",
+        "answer": "All orders ship with protective packaging and real-time tracking: <strong>Express Shipping (Metro/AMBA)</strong>: 24-48 business hours. Free on orders over $35,000 ARS. <strong>Nationwide Shipping</strong>: 3-5 business days. Real-time tracking via WhatsApp and email."
+      },
+      {
+        "id": "mayoristas",
+        "category": "mayoristas",
+        "number": "03",
+        "question": "Do you have wholesale or special pricing for makeup artists and resellers?",
+        "answer": "Yes! We have a wholesale channel and special program for resellers, salons and independent makeup artists: <strong>Accessible minimum order</strong>: From 15 assorted units you get 30% to 45% off list price. <strong>Catalog & PDF list</strong>: Message us on WhatsApp or select 'Collaboration / PRO' in the form to get the updated list instantly."
+      },
+      {
+        "id": "tonos",
+        "category": "tonos",
+        "number": "04",
+        "question": "Are products suitable for all skin types?",
+        "answer": "Our formulas work for dry, combination and oily skin, with lightweight, buildable, modulable finishes. We always recommend a patch test if you're prone to allergies or sensitivity. DM our MUA team on WhatsApp for personalized advice based on your skin type before choosing."
+      },
+      {
+        "id": "envios-cambios",
+        "category": "envios cambios",
+        "number": "05",
+        "question": "Can I do a shared order with a friend to get free shipping?",
+        "answer": "Yes! In the cart you can activate <strong>Duo Order Mode</strong>. Generate a shared cart link, each person picks their products and shades, combine to pass $35,000 ARS for free shipping, and we ship two individually labeled boxes to the same address."
+      }
+    ],
+    "cta": {
+      "title": "Can't find what you're looking for?",
+      "body": "We're online right now to clear up any question.",
+      "cta": "Chat live"
+    }
+  },
+  "commitment": {
+    "badge": "TRINO COMMITMENT",
+    "title": "If it's not love at first swipe, we fix it no fine print.",
+    "body": "We believe in cosmetics that are fun, direct and honest. We back every formula with real guarantees so you shop with total peace of mind.",
+    "pillars": [
+      { "icon": "published_with_changes", "title": "Free Swap", "desc": "30 days to try your shade" },
+      { "icon": "face_3", "title": "Human MUA", "desc": "Real 1-on-1 advice" },
+      { "icon": "verified_user", "title": "100% Secure Purchase", "desc": "Encrypted payment & local stock" }
+    ]
+  }
+}

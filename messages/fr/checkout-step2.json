@@ -1,0 +1,138 @@
+{
+  "stepper": {
+    "step1": "ÉTAPE 1",
+    "step1Title": "CONTACT ET LIVRAISON",
+    "step2": "ÉTAPE 2",
+    "step2Title": "SÉLECTION DE LIVRAISON",
+    "step3": "ÉTAPE 3",
+    "step3Title": "MÉTHODE DE PAIEMENT",
+    "current": "ÉTAPE ACTUELLE",
+    "next": "ÉTAPE SUIVANTE",
+    "inProgress": "EN COURS",
+    "completed": "TERMINÉ",
+    "edit": "MODIFIER"
+  },
+  "header": {
+    "ticker": {
+      "installments": "3 ET 6 FOIS SANS FRAIS",
+      "sameDay": "EXPÉDITION SAME-DAY CABA ET GBA"
+    },
+    "nav": {
+      "logo": "trino.",
+      "catalog": "Catalogue",
+      "brands": "Marques",
+      "drops": "Drops",
+      "testTone": "Test de Teinte Orientatif"
+    },
+    "search": "Rechercher marques virales, glazes, sérums...",
+    "timer": "VOS PRODUITS SONT BLOQUÉS POUR",
+    "step": "ÉTAPE 2 SUR 3 · SÉLECTION DE LIVRAISON"
+  },
+  "stepper": {
+    "step1Label": "01. CONTACT",
+    "step1Name": "Sofia Albarracin",
+    "step2Label": "02. SÉLECTION DE LIVRAISON",
+    "step3Label": "03. MÉTHODE DE PAIEMENT",
+    "currentStep": "ÉTAPE ACTUELLE",
+    "stepTitle": "SÉLECTION DE LIVRAISON",
+    "status": "EN COURS",
+    "edit": "MODIFIER"
+  },
+  "logistics": {
+    "title": "Options de Logistique et Livraison",
+    "subtitle": "Choisis comment tu veux recevoir ou retirer tes formules virales aujourd'hui",
+    "zoneActive": "ZONE CABA ACTIVE",
+    "deliveryAddress": {
+      "label": "Livraison vers :",
+      "address": "Gorriti 5120, 4ème Étage B, Palermo Soho (CP 1414, CABA)",
+      "change": "CHANGER D'ADRESSE"
+    },
+    "options": {
+      "motoExpress": {
+        "name": "MOTO EXPRESS SAME-DAY (CABA)",
+        "badge": "ARRIVE AUJOURD'HUI 15H À 18H30",
+        "description": "Livraison moto même jour dans CABA. Suivi GPS temps réel par WhatsApp.",
+        "originalPrice": "$4.200 ARS",
+        "discountedPrice": "$0 ARS",
+        "freeShippingBadge": "SANS FRAIS DE LIVRAISON (DÉPASSÉ $45.000)",
+        "timeSlots": {
+          "label": "SÉLECTIONNE TA CRÉNEAU HORAIRE PRÉFÉRÉ POUR LA LIVRAISON D'AUJOURD'HUI :",
+          "tarde": {
+            "label": "Créneau Après-midi : 15h00 à 18h00",
+            "description": "Recommandé · Disponibilité maximale"
+          },
+          "vespertina": {
+            "label": "Créneau Soir : 18h00 à 20h30",
+            "description": "Pour quand tu rentres du travail"
+          }
+        },
+        "note": "Le livreur moto demandera la pièce d'identité de Sofia Albarracin. Suivi GPS temps réel par WhatsApp."
+      },
+      "pickup": {
+        "name": "RETRAIT SHOWROOM ET POINT DE RETRAIT",
+        "badge": "GRATUIT · PRÊT EN 2 HEURES",
+        "description": "Honduras 4920, Palermo Soho (entre Armenia et Gurruchaga). Horaires : Lun-Sam 11h00 à 19h30 avec pièce d'identité et numéro de commande.",
+        "price": "$0 ARS"
+      },
+      "correoArgentino": {
+        "name": "CORREO ARGENTINO LIVRAISON DOMICILE (CABA ET GBA)",
+        "badge": "2 À 4 JOURS OUVRÉS",
+        "description": "Idéal si tu n'es pas chez toi aujourd'hui. Numéro de suivi officiel par mail et WhatsApp.",
+        "price": "$0 ARS",
+        "bonusBadge": "BONUS"
+      }
+    },
+    "biosecurity": {
+      "title": "Emballage Biosécurisé Trino Verified",
+      "body": "Ton colis voyage dans une boîte réglementaire inviolable thermoscellée avec scellé de sécurité. Par normes sanitaires ANMAT, les cosmétiques et applicateurs ne peuvent être échangés ni retournés une fois le scellé protecteur rompu."
+    },
+    "continueButton": "CONTINUER VERS LE MODE DE PAIEMENT →",
+    "trustBadges": [
+      "Chiffrement SSL 256 bits",
+      "Facture Électronique AFIP Type B / A"
+    ]
+  },
+  "orderSummary": {
+    "title": "PANIER",
+    "subtitle": "Ta Commande (3 articles)",
+    "dropBadge": "Drop N° 44",
+    "statusBadge": "EXPÉDITION AUJOURD'HUI",
+    "items": [
+      {
+        "name": "Kit Complet Sofi Glow",
+        "price": "$48.000 ARS",
+        "shade": "Glossy Vanilla",
+        "qty": "1 unité",
+        "description": "3 formules virales + Pochette Néon Rose"
+      },
+      {
+        "name": "Viral Dewy Liquid Blush",
+        "price": "$18.000 ARS",
+        "shade": "Coral Sun",
+        "qty": "1 unité",
+        "description": "Blush liquide effet glow naturel"
+      }
+    ],
+    "breakdown": {
+      "subtotal": "Sous-total Produits (2 articles)",
+      "subtotalValue": "$66.000 ARS",
+      "shipping": "Livraison Moto Express CABA",
+      "shippingBadge": "GRATUIT (Plus de $35.000)",
+      "discount": "Réduction Club Trino (Coupon POP10 - 10% OFF)",
+      "discountValue": "-$6.600 ARS",
+      "total": "TOTAL FINAL PAYÉ",
+      "totalValue": "$59.400 ARS",
+      "installments": "3 fois sans frais de $19.800 ARS",
+      "paymentMethod": "Carte Visa Débit / Banco Galicia (**** 4182)"
+    },
+    "whatsappHelp": {
+      "title": "Des questions sur ta livraison ou ta teinte ?",
+      "body": "Discute en direct avec un conseiller officiel trino. beauty sur WhatsApp.",
+      "cta": "Commencer le chat d'aide"
+    },
+    "deliveryGuarantee": {
+      "title": "LIVRAISON GARANTIE AUJOURD'HUI EN MAIN PROPRE",
+      "body": "Le livreur Moto Express demandera la pièce d'identité de Sofi Albarracin ou personne autorisée au moment de la livraison à Palermo Soho."
+    }
+  }
+}

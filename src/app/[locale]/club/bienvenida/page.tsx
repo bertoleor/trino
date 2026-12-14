@@ -5,30 +5,30 @@ import { getTranslations } from 'next-intl/server';
 import { localizedUrl } from '@/lib/seo/site';
 
 export async function generateMetadata({
-  params,
+	params,
 }: {
-  params: Promise<{ locale: string }>;
+	params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
-  const { locale } = await params;
-  const t = await getTranslations({ locale, namespace: 'cuenta' });
-  return {
-    title: t('meta.bienvenida.title'),
-    description: t('meta.bienvenida.description'),
-    alternates: { canonical: localizedUrl(locale, 'club/bienvenida') },
-    robots: { index: false, follow: false },
-  };
+	const { locale } = await params;
+	const t = await getTranslations({ locale, namespace: 'cuenta' });
+	return {
+		title: t('meta.bienvenida.title'),
+		description: t('meta.bienvenida.description'),
+		alternates: { canonical: localizedUrl(locale, 'club/bienvenida') },
+		robots: { index: false, follow: false },
+	};
 }
 
 export default async function ClubBienvenidaPage({
-  params,
+	params,
 }: {
-  params: Promise<{ locale: string }>;
+	params: Promise<{ locale: string }>;
 }) {
-  const { locale } = await params;
+	const { locale } = await params;
 
-  return (
-    <CuentaShell locale={locale}>
-      <ClubWelcome locale={locale} />
-    </CuentaShell>
-  );
+	return (
+		<CuentaShell locale={locale}>
+			<ClubWelcome locale={locale} />
+		</CuentaShell>
+	);
 }

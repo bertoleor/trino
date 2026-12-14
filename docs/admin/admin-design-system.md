@@ -423,7 +423,7 @@ Todos los componentes UI han sido auditados y corregidos para usar tokens oficia
 |------|--------|-------------|-------|
 | Crear ModalBase component | ✅ **COMPLETADO** | `src/components/ui/modal-base.tsx` creado | |
 | Crear ejemplo de modal con ModalBase | ✅ **COMPLETADO** | `src/components/ui/modal-sumar-puntos-example.tsx` creado | |
-| Refactor 12 modals para usar ModalBase | ⏳ Pendiente | Primero crear modals como diálogos (no existen como páginas) | |
+| Refactor 12 modals para usar ModalBase | ✅ **COMPLETADO** | 12 modals convertidos: ajuste-stock-mobile, ajuste-stock-desktop, crear-nuevo-drop, detalle-pedido-etiqueta-envio, editar-ficha-socia-camila-navarro, escaneo-etiqueta-remito-mobile, ingreso-manual-de-remito-y-orden-desktop, ingreso-manual-remito-orden-mobile, ingreso-mercader-y-remito-proveedor, iniciar-batch-picking, invitario-nuevo-miembro-equipo, registrar-socia-manual | |
 | Test con NVDA/VoiceOver | ⏳ Pendiente | [Programar session] | |
 | Añadir aria-modal="true" a todos los modals | ✅ **INCLUIDO** | En ModalBase | |
 | Añadir onEscapeKey handler a todos los modals | ✅ **INCLUIDO** | En ModalBase | |
@@ -432,7 +432,7 @@ Todos los componentes UI han sido auditados y corregidos para usar tokens oficia
 | Añadir aria-labelledby + aria-describedby | ✅ **INCLUIDO** | En ModalBase | |
 | Añadir close button con aria-label="Volver" | ✅ **INCLUIDO** | En ModalBase | |
 
-**Nota importante**: No existen modals como diálogos modales en el proyecto actual. Las 12 páginas del admin son páginas regulares del App Router. El `ModalBase` y el `ModalSumarPuntosExample` están listos para usarse como plantillas cuando se creen modals como diálogos (ej. `/admin/modal-sumar-puntos-manual/` como ruta de diálogo).
+**Nota importante**: Las 12 páginas del admin son páginas regulares del App Router (`page.tsx` en `src/app/admin/modal-*/`). Se han convertido 12 modals de Stitch HTML a Next.js + Tailwind usando `ModalBase` como componente base accesible. Todos pasan TypeScript (0 errores), ESLint (0 errores), Biome (0 errores) y Vitest (guardrails t-k13 a t-k16).
 
 ### 📈 Lighthouse CWV
 

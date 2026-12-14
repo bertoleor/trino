@@ -1,0 +1,67 @@
+{
+  "stepper": {
+    "step1": "STEP 1",
+    "step1Title": "CONTACT & DELIVERY",
+    "step2": "STEP 2",
+    "step2Title": "SHIPPING SELECTION",
+    "step3": "STEP 3",
+    "step3Title": "PAYMENT METHOD",
+    "current": "CURRENT STEP",
+    "next": "NEXT STAGE",
+    "inProgress": "IN PROGRESS",
+    "completed": "COMPLETED",
+    "edit": "EDIT"
+  },
+  "header": {
+    "ticker": {
+      "installments": "3 AND 6 INTEREST-FREE INSTALLMENTS",
+      "sameDay": "SAME-DAY DISPATCH IN CABA & GBA"
+    },
+    "nav": {
+      "logo": "trino.",
+      "catalog": "Catalog",
+      "brands": "Brands",
+      "drops": "Drops",
+      "testTone": "Orientative Tone Test"
+    },
+    "search": "Search viral brands, glazes, serums...",
+    "timer": "YOUR PRODUCTS ARE HELD FOR",
+    "step": "STEP 1 OF 3 · CONTACT AND DELIVERY"
+  },
+  "form": {
+    "autocompletado": "AUTOCOMPLETE",
+    "contactSection": {
+      "number": "1",
+      "title": "CONTACT INFORMATION",
+      "emailLabel": "Email (AFIP Fiscal Ticket & Tracking)",
+      "emailPlaceholder": "example@email.com",
+      "phoneLabel": "Mobile Phone (Driver WhatsApp)",
+      "phonePlaceholder": "+54 9 11 xxxx xxxx"
+    },
+    "destinationSection": {
+      "number": "2",
+      "title": "DELIVERY DESTINATION",
+      "nameLabel": "Full Name of Recipient",
+      "namePlaceholder": "E.g. Sofia Albarracin",
+      "addressLabel": "Street and Number (Between Streets)",
+      "addressPlaceholder": "E.g. Gorriti 5120, 4th Floor B",
+      "betweenStreetsLabel": "Between Streets",
+      "betweenStreetsPlaceholder": "E.g. Honduras and Armenia",
+      "neighborhoodLabel": "Neighborhood / Locality",
+      "neighborhoodPlaceholder": "E.g. Palermo Soho",
+      "zipLabel": "Postal Code",
+      "zipPlaceholder": "E.g. 1414",
+      "referenceLabel": "Reference / Apt / Floor",
+      "referencePlaceholder": "E.g. 4th Floor B, Buzzer: Sofi D."
+    },
+    "addressAutocomplete": "CHANGE ADDRESS"
+  },
+  "footer": {
+    "newsletter": {
+      "title": "JOIN THE TRINO CLUB",
+      "body": "Access secret K-Beauty pre-sales and 15% OFF your first viral order.",
+      "placeholder": "Your email here...",
+      "cta": "JOIN ME"
+    }
+  }
+}

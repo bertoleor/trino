@@ -1,0 +1,41 @@
+flowchart TB
+    %% Categoría: Entrada y descubrimiento
+    subgraph Entrada ["Entrada y descubrimiento"]
+        H[Home / Landing]:::client
+        C[Catálogo de productos]:::client
+    end
+
+    %% Categoría: Selección y carrito
+    subgraph Seleccion ["Selección y carrito"]
+        P[Ficha de producto]:::client
+        CART[Carrito de compras]:::client
+    end
+
+    %% Categoría: Checkout y pago
+    subgraph Pago ["Checkout y pago"]
+        C1[Paso 1: Contacto]:::client
+        C2[Paso 2: Envío]:::client
+        C3[Paso 3: Pago]:::client
+    end
+
+    %% Categoría: Post-compra y cuenta
+    subgraph Poscompra ["Post-compra y cuenta"]
+        CONF[Confirmación de compra]:::client
+        CUENTA[Mi cuenta]:::client
+        TONO[Test de tono de piel]:::client
+        CLUB[Club Trino / beneficios]:::client
+    end
+
+    H -->|Navega a catálogo| C
+    C -->|Selecciona producto| P
+    P -->|Agrega al carrito| CART
+    CART -->|Inicia checkout| C1
+    C1 -->|Siguiente paso| C2
+    C2 -->|Siguiente paso| C3
+    C3 -->|Confirma compra| CONF
+    CONF -->|Va a su cuenta| CUENTA
+    CUENTA -->|Hace test de tono| TONO
+    CUENTA -->|Consulta beneficios club| CLUB
+
+    classDef client fill:#f9f,stroke:#333,stroke-width:2px
+    class H,C,P,CART,C1,C2,C3,CONF,CUENTA,TONO,CLUB client

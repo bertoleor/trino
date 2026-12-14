@@ -1,27 +1,31 @@
-import * as React from 'react';
-import { type VariantProps, cva } from 'class-variance-authority';
+'use client';
+
+import type * as React from 'react';
 import { cn } from '@/lib/utils';
 
-const badgeVariants = cva(
-  'inline-flex items-center rounded-none px-3 py-1 text-[var(--text-primary)] font-semibold focus-visible:outline-none',
-  {
-    variants: {
-      variant: {
-        default: 'bg-[var(--cream)] border-2 border-[var(--ink)] text-[var(--ink)]',
-        success:
-          'bg-[var(--surface-success)] border-2 border-[var(--surface-success)] text-[var(--text-primary)]',
-        destructive:
-          'bg-[var(--surface-error)] border-2 border-[var(--surface-error)] text-[var(--text-primary)]',
-      },
-    },
-    defaultVariants: { variant: 'default' },
-  }
-);
-
-export function Badge({
-  className,
-  variant,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement> & VariantProps<typeof badgeVariants>) {
-  return <div className={cn(badgeVariants({ variant }), className)} {...props} />;
+interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
+	variant?: 'default' | 'secondary' | 'success' | 'destructive' | 'outline';
+	ref?: React.Ref<HTMLSpanElement>;
 }
+
+function Badge({ className, variant, ref, ...props }: BadgeProps) {
+	return (
+		<span
+			ref={ref}
+			className={cn(
+				'inline-flex items-center rounded-full border px-2.5 py-0.5 text-[var(--ink)] font-bold transition-colors focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2',
+				variant === 'default' && 'border-[var(--ink)] bg-[var(--cream)] text-[var(--ink)]',
+				variant === 'secondary' && 'border-[var(--ink)] bg-[var(--lemon)] text-[var(--ink)]',
+				variant === 'success' && 'border-[var(--ink)] bg-[var(--aqua)] text-[var(--ink)]',
+				variant === 'destructive' && 'border-[var(--ink)] bg-[var(--pink)] text-[var(--cream)]',
+				variant === 'outline' && 'border-[var(--ink)] bg-transparent',
+				className
+			)}
+			{...props}
+		/>
+	);
+}
+Badge.displayName = 'Badge';
+
+export { Badge };
+export default Badge;

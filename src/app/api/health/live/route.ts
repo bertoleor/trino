@@ -1,4 +1,4 @@
 import { NextResponse } from 'next/server';
 export async function GET() {
-  return NextResponse.json({ status: 'ok', live: true }, { status: 200 });
+	return NextResponse.json({ status: 'ok', live: true }, { status: 200 });
 }

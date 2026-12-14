@@ -1,0 +1,67 @@
+{
+  "stepper": {
+    "step1": "ÉTAPE 1",
+    "step1Title": "CONTACT ET LIVRAISON",
+    "step2": "ÉTAPE 2",
+    "step2Title": "SÉLECTION DE LIVRAISON",
+    "step3": "ÉTAPE 3",
+    "step3Title": "MÉTHODE DE PAIEMENT",
+    "current": "ÉTAPE ACTUELLE",
+    "next": "ÉTAPE SUIVANTE",
+    "inProgress": "EN COURS",
+    "completed": "TERMINÉ",
+    "edit": "MODIFIER"
+  },
+  "header": {
+    "ticker": {
+      "installments": "3 ET 6 FOIS SANS FRAIS",
+      "sameDay": "EXPÉDITION SAME-DAY CABA ET GBA"
+    },
+    "nav": {
+      "logo": "trino.",
+      "catalog": "Catalogue",
+      "brands": "Marques",
+      "drops": "Drops",
+      "testTone": "Test de Teinte Orientatif"
+    },
+    "search": "Rechercher marques virales, glazes, sérums...",
+    "timer": "VOS PRODUITS SONT BLOQUÉS POUR",
+    "step": "ÉTAPE 1 SUR 3 · CONTACT ET LIVRAISON"
+  },
+  "form": {
+    "autocompletado": "AUTOCOMPLÉTION",
+    "contactSection": {
+      "number": "1",
+      "title": "INFORMATIONS DE CONTACT",
+      "emailLabel": "Email (Facture AFIP & Suivi)",
+      "emailPlaceholder": "exemple@email.com",
+      "phoneLabel": "Téléphone Mobile (WhatsApp chauffeur)",
+      "phonePlaceholder": "+54 9 11 xxxx xxxx"
+    },
+    "destinationSection": {
+      "number": "2",
+      "title": "DESTINATION DE LIVRAISON",
+      "nameLabel": "Nom complet du destinataire",
+      "namePlaceholder": "Ex. Sofia Albarracin",
+      "addressLabel": "Rue et numéro (Entre rues)",
+      "addressPlaceholder": "Ex. Gorriti 5120, 4ème Étage B",
+      "betweenStreetsLabel": "Entre rues",
+      "betweenStreetsPlaceholder": "Ex. Honduras et Armenia",
+      "neighborhoodLabel": "Quartier / Localité",
+      "neighborhoodPlaceholder": "Ex. Palermo Soho",
+      "zipLabel": "Code Postal",
+      "zipPlaceholder": "Ex. 1414",
+      "referenceLabel": "Référence / Appart / Étage",
+      "referencePlaceholder": "Ex. 4ème Étage B, Interphone: Sofi D."
+    },
+    "addressAutocomplete": "CHANGER D'ADRESSE"
+  },
+  "footer": {
+    "newsletter": {
+      "title": "REJOIGNEZ LE CLUB TRINO",
+      "body": "Accédez aux préventes secrètes de K-Beauty et 15% DE RÉDUCTION sur votre première commande virale.",
+      "placeholder": "Votre email ici...",
+      "cta": "M'ABONNER"
+    }
+  }
+}

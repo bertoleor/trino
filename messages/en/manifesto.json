@@ -1,0 +1,151 @@
+{
+  "ticker": {
+    "items": [
+      "ZERO DIGITAL RETOUCH",
+      "HIGH VOLTAGE PIGMENTS",
+      "BEAUTY THAT MAKES NOISE"
+    ]
+  },
+  "hero": {
+    "badge": "OFFICIAL MANIFESTO · TRINO. ESSENCE",
+    "edition": "EDITION 01",
+    "docType": "FOUNDATIONAL DOC.",
+    "titleLead": "Beauty that ",
+    "titleAccent1": "makes noise.",
+    "titleAccent2": "Pure expression.",
+    "body": "We were tired of elitist, inaccessible makeup with absurd markups. At <strong>trino.</strong>, we curate and bring the most viral trends and sought-after cosmetics so you can play, experiment and express yourself without overpaying.",
+    "ctaPrimary": "EXPLORE OUR CODE",
+    "ctaSecondary": "VIRAL TRENDS & REAL PRICES",
+    "visual": {
+      "sticker1": "PURE PIGMENT",
+      "caption": "DIRECTION 01 · IDENTITY",
+      "captionBody": "Real beauty, direct light and color with intention."
+    }
+  },
+  "principles": {
+    "eyebrow": "BRAND MANUAL · PILLARS",
+    "title": "The 5 Principles of Our Energy.",
+    "body": "Non-negotiable rules. Every formula, drop and word from our lab answers to these five magnetic poles.",
+    "cards": [
+      {
+        "number": "01",
+        "icon": "favorite",
+        "title": "Accomplice.",
+        "body": "We talk to you as equals, no lectures or judging your routines. No mandatory rules or \"correct\" steps, just tools for you to play however you want.",
+        "tag": "CLOSE TONE",
+        "bg": "bg-cream",
+        "iconBg": "bg-pink",
+        "tagDot": "bg-pink"
+      },
+      {
+        "number": "02",
+        "icon": "biotech",
+        "title": "Curious.",
+        "body": "We hunt the most viral trends, test the moment's dupes and share what actually works.",
+        "tag": "VIRAL CURATION",
+        "bg": "bg-lemon",
+        "iconBg": "bg-white",
+        "tagDot": "bg-ink"
+      },
+      {
+        "number": "03",
+        "icon": "bolt",
+        "title": "Bold.",
+        "body": "Color doesn't ask permission, neither do we. Saturated pigments, multidimensional shimmer and ultra-glow finishes designed to stand out in the crowd.",
+        "tag": "HIGH INTENSITY",
+        "bg": "bg-orange",
+        "iconBg": "bg-ink",
+        "tagDot": "bg-lemon",
+        "textColor": "text-cream"
+      },
+      {
+        "number": "04",
+        "icon": "search",
+        "title": "Transparent.",
+        "body": "Honest and direct prices. Accessible cosmetics without markups or false promises.",
+        "tag": "TRANSPARENT PRICING",
+        "bg": "bg-white",
+        "iconBg": "bg-aqua",
+        "tagDot": "bg-aqua"
+      },
+      {
+        "number": "05",
+        "icon": "sentiment_very_satisfied",
+        "title": "Optimistic.",
+        "body": "Beauty is play, daily enjoyment and celebration of your unique vibe. If doing your makeup feels like a chore or aesthetic demand, something's broken. With trino. we have fun in the mirror again.",
+        "tag": "TRINO CULTURE",
+        "bg": "bg-cobalt",
+        "iconBg": "bg-lemon",
+        "tagDot": "bg-lemon",
+        "textColor": "text-cream",
+        "wide": true
+      }
+    ]
+  },
+  "duality": {
+    "eyebrow": "RADICALLY HONEST",
+    "title": "Defining ourselves by what we love and what we reject.",
+    "somos": {
+      "label": "WE ARE",
+      "items": [
+        { "title": "Pop and bold without guilt", "desc": "Viral cosmetics, beloved dupes and shades to try." },
+        { "title": "Useful and accessible", "desc": "Versatile products that perform and respect your wallet." },
+        { "title": "Spontaneous and real", "desc": "Finger application, bus touch-ups, living beauty in motion." },
+        { "title": "Truly inclusive", "desc": "Formulated to perform with impact on all skin tones and undertones." }
+      ]
+    },
+    "noSomos": {
+      "label": "WE ARE NOT",
+      "items": [
+        { "title": "Inflated markups", "desc": "We don't overcharge for brands inflated by unnecessary hype." },
+        { "title": "Solemn or boring", "desc": "Accessible makeup to have fun every day." },
+        { "title": "Miracle promises or pretentious cosmetics", "desc": "No deceptive marketing or unreal filters. Cosmetics that deliver what they promise." }
+      ]
+    }
+  },
+  "refill": {
+    "badge": "PREMIUM DESIGN & QUALITY",
+    "title": "An iconic design case. <br><span class=\"underline\">Maximum durability materials.</span>",
+    "body": "We design every cosmetic object to last in your bag and on your vanity. Solid finishes in high-weight polished aluminum with millimeter-precision magnetic closure.",
+    "visual": {
+      "title": "100%",
+      "subtitle": "ANODIZED ALUMINUM"
+    },
+    "features": [
+      { "icon": "hardware", "title": "Ultra-Precise Magnetic Closures", "desc": "Satisfying millimeter closure that protects formula and prevents accidental openings." },
+      { "icon": "recycling", "title": "100% Recyclable and Reusable", "desc": "Every case is born to return. Refill system that eliminates single-use plastic waste." },
+      { "icon": "shield", "title": "Total Formula Protection", "desc": "Hermetic barrier against air, light and humidity. Active potency stays intact." }
+    ]
+  },
+  "team": {
+    "eyebrow": "BEHIND EVERY DROP",
+    "title": "Who Creates the Noise.",
+    "body": "A team passionate about real makeup, viral trend hunters and independent creators.",
+    "founder": {
+      "quote": "We wanted to create a space where getting viral makeup was easy, fast and accessible, without paying fortunes for a trend.",
+      "name": "Camila V. Arismendi",
+      "role": "Founder & Curator at trino.",
+      "initials": "cv"
+    },
+    "teamMember": {
+      "label": "COMMUNITY & TRENDS HUB",
+      "desc": "Curated selection tested in real use"
+    },
+    "gallery": [
+      { "image": "/images/manifesto/swatches-live.webp", "badge": "LIVE SWATCHES", "title": "Live Swatches", "desc": "Real pigment and finish samples in natural light." },
+      { "image": "/images/manifesto/stock-real.webp", "badge": "REAL STOCK", "title": "Immediate Stock & Protected Packaging", "desc": "All products in local warehouse ready for dispatch without delays or surprises." }
+    ]
+  },
+  "cta": {
+    "badge": "JOIN THE MOVEMENT",
+    "title": "Ready to make <br><span class=\"underline\">noise with us?</span>",
+    "body": "Discover our limited edition drops, explore electrifying textures and join a community that celebrates who you are every day.",
+    "ctaPrimary": "EXPLORE FULL CATALOG",
+    "ctaSecondary": "JOIN THE CLUB (15% OFF)",
+    "badges": [
+      "FREE SHIPPING +$35",
+      "SATISFACTION GUARANTEE",
+      "NO-QUESTIONS RETURNS"
+    ]
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "stepper": {
+    "step1": "PASO 1",
+    "step1Title": "CONTACTO Y ENTREGA",
+    "step2": "PASO 2",
+    "step2Title": "SELECCIÓN DE ENVÍO",
+    "step3": "PASO 3",
+    "step3Title": "MÉTODO DE PAGO",
+    "current": "PASO ACTUAL",
+    "next": "SIGUIENTE ETAPA",
+    "inProgress": "EN CURSO",
+    "completed": "COMPLETADO",
+    "edit": "EDITAR"
+  },
+  "header": {
+    "ticker": {
+      "installments": "3 Y 6 CUOTAS SIN INTERÉS",
+      "sameDay": "DESPACHO SAME-DAY EN CABA & GBA"
+    },
+    "nav": {
+      "logo": "trino.",
+      "catalogo": "Catálogo",
+      "marcas": "Marcas",
+      "drops": "Drops",
+      "testTono": "Test de Tono Orientativo"
+    },
+    "search": "Buscar marcas virales, glazes, serums...",
+    "timer": "TUS PRODUCTOS ESTÁN BLOQUEADOS POR",
+    "step": "PASO 1 DE 3 · CONTACTO Y ENTREGA"
+  },
+  "form": {
+    "autocompletado": "AUTOCOMPLETADO",
+    "contactSection": {
+      "number": "1",
+      "title": "INFORMACIÓN DE CONTACTO",
+      "emailLabel": "Email (Ticket Fiscal AFIP & Tracking)",
+      "emailPlaceholder": "ejemplo@email.com",
+      "phoneLabel": "Teléfono Móvil (WhatsApp chofer)",
+      "phonePlaceholder": "+54 9 11 xxxx xxxx"
+    },
+    "destinationSection": {
+      "number": "2",
+      "title": "DESTINO DE ENTREGA",
+      "nameLabel": "Nombre completo del destinatario",
+      "namePlaceholder": "Ej. Sofía Albarracín",
+      "addressLabel": "Calle y número (Entre calles)",
+      "addressPlaceholder": "Ej. Gorriti 5120, 4to B",
+      "betweenStreetsLabel": "Entre calles",
+      "betweenStreetsPlaceholder": "Ej. Honduras y Armenia",
+      "neighborhoodLabel": "Barrio / Localidad",
+      "neighborhoodPlaceholder": "Ej. Palermo Soho",
+      "zipLabel": "Código Postal",
+      "zipPlaceholder": "Ej. 1414",
+      "referenceLabel": "Referencia / Dpto / Piso",
+      "referencePlaceholder": "Ej. 4to B, Timbre: Sofi D."
+    },
+    "addressAutocomplete": "CAMBIAR DIRECCIÓN"
+  },
+  "footer": {
+    "newsletter": {
+      "title": "UNITE A THE TRINO CLUB",
+      "body": "Accedé a preventas secretas de K-Beauty y 15% OFF en tu primera orden viral.",
+      "placeholder": "Tu email acá...",
+      "cta": "UNIRME"
+    }
+  }
+}

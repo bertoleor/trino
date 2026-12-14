@@ -1,0 +1,194 @@
+{
+  "breadcrumb": {
+    "catalog": "Catálogo",
+    "brand": "Tower 28 Beauty",
+    "product": "Gloss Oil Dew 01 Peach Glaze"
+  },
+  "ticker": {
+    "drop": "DROP #07 ESGOTADO EM 42 MINUTOS • REESTOQUE PROGRAMADO SEXTA 19:00"
+  },
+  "gallery": {
+    "stickers": {
+      "soldOut": "DROP #07 • ESGOTADO",
+      "viralTiktok": "🔥 VIRAL TIKTOK (+14M VIEWS)",
+      "volume": "VOLUME\n15 ML"
+    },
+    "soldOutBanner": {
+      "title": "ESGOTADO",
+      "subtitle": "TOM ESGOTADO TEMPORARIAMENTE"
+    },
+    "footer": {
+      "verified": "AUTENTICIDADE TOWER 28 IMPORTAÇÃO DIRETA EUA",
+      "lot": "LOTE #T28-091B"
+    },
+    "thumbnails": {
+      "tube": "TUBO",
+      "swatch": "SWATCH",
+      "pack": "KIT",
+      "texture": "TEXTURA"
+    },
+    "muaReview": {
+      "title": "Veredito Pro Buenos Aires",
+      "rating": "★★★★★",
+      "quote": "O equilíbrio certo entre um óleo denso reparador e o acabamento ultra-vidrado de um gloss de passarela. Não escorre no verão nem deixa fios grudentos.",
+      "author": "— Sofía M., Master Makeup Trainer Palermo"
+    }
+  },
+  "purchase": {
+    "brand": "TOWER 28 BEAUTY",
+    "sku": "SKU: T28-GLZ-01",
+    "title": "GLOSS OIL DEW • TOM 01 PEACH GLAZE",
+    "subtitle": "Óleo labial nutritivo efeito espelho molhado 12h",
+    "price": "$18.000 ARS",
+    "installments": "3 PARCELAS FIXAS DE $6.000 ARS SEM JUROS",
+    "outOfStock": "SEM ESTOQUE",
+    "shades": {
+      "label": "Escolhe teu tom / Disponibilidade:",
+      "available": "1 de 3 com estoque",
+      "options": [
+        { "id": "01", "name": "01 Peach Glaze (Atual)", "desc": "Pêssego translúcido com brilhos dourados", "status": "ESGOTADO", "selected": true },
+        { "id": "02", "name": "02 Pop Pink", "desc": "Rosa chiclete vibrante efeito plump", "status": "ÚLTIMAS 2 UNIDADES", "selected": false, "link": true },
+        { "id": "03", "name": "03 Cherry Dew", "desc": "Cereja intensa suculenta", "status": "ESGOTADO", "selected": false }
+      ]
+    },
+    "mainCta": {
+      "disabled": true,
+      "label": "ATUALMENTE SEM ESTOQUE",
+      "icon": "block"
+    },
+    "restockAlert": {
+      "badge": "🔔 ACESSO ANTECIPADO TRINO VIP",
+      "title": "QUER QUE A GENTE TE AVISA QUANDO VOLTAR?",
+      "body": "Coloca teu email ou WhatsApp e a gente te avisa <strong>15 minutos antes</strong> do lote ativar na loja online pra tu não ficar sem teu tom.",
+      "emailLabel": "Teu Email:",
+      "emailPlaceholder": "voce@exemplo.com",
+      "whatsappLabel": "WhatsApp de Reestoque Direto (Opcional):",
+      "whatsappPrefix": "+54 9",
+      "whatsappPlaceholder": "11 5824 xxxx",
+      "submit": "ATIVAR ALERTA DE REESTOQUE VIP",
+      "success": "✨ Feito! Tu tá na lista prioritária de Palermo. O alerta chega antes pra ti.",
+      "waitlist": "⚡ 384 pessoas na lista de espera",
+      "eta": "Reestoque estimado: 7 dias"
+    },
+    "wishlist": {
+      "label": "SALVAR NOS MEUS FAVORITOS",
+      "icon": "favorite_border",
+      "count": "+1.420",
+      "filledIcon": "favorite"
+    },
+    "trust": {
+      "title": "Garantia Trino Beauty Desk Palermo",
+      "items": [
+        "Embalagem lacrada a vácuo desde Palermo Soho: cada tubo sai verificado e higienizado individualmente.",
+        "Despachos Same-Day em CABA (pedidos antes das 13h) e envios rápidos pro país todo via transportadora privada.",
+        "Todos os preços em Pesos Argentinos ($ ARS). Sem surpresas de alfândega nem recargos em moeda estrangeira."
+      ]
+    }
+  },
+  "alternatives": {
+    "badge": "NÃO QUER ESPERAR O DROP?",
+    "title": "ALTERNATIVAS EM ESTOQUE IMEDIATO ✨",
+    "body": "Mesmo acabamento high-glaze suculento, despachado hoje na tua porta.",
+    "cta": "Ver todos batons em estoque →",
+    "products": [
+      {
+        "id": "summerfridays-berry",
+        "name": "LIP BUTTER BALM · BERRY DEW",
+        "brand": "SUMMER FRIDAYS",
+        "imageUrl": "/images/oos/summerfridays-berry.webp",
+        "priceCents": 195000,
+        "installments": 3,
+        "tag": "ESTOQUE PRONTO",
+        "tagBg": "bg-aqua",
+        "tagText": "text-ink",
+        "desc": "Bálsamo manteca com tinta framboesa e brilho ultra reflexivo.",
+        "ctaBg": "bg-pink",
+        "ctaHover": "bg-lemon"
+      },
+      {
+        "id": "rhode-guava",
+        "name": "PEPTIDE LIP TINT · GUAVA SPRITZ",
+        "brand": "RHODE SKIN",
+        "imageUrl": "/images/oos/rhode-guava.webp",
+        "priceCents": 172000,
+        "installments": 3,
+        "tag": "ÚLTIMAS 4",
+        "tagBg": "bg-lemon",
+        "tagText": "text-ink",
+        "desc": "Glaze reparador de peptídeos com tom coral pêssego quente.",
+        "ctaBg": "bg-aqua",
+        "ctaHover": "bg-lemon"
+      },
+      {
+        "id": "rarebeauty-happy",
+        "name": "SOFT PINCH TINT OIL · HAPPY",
+        "brand": "RARE BEAUTY",
+        "imageUrl": "/images/oos/rarebeauty-happy.webp",
+        "priceCents": 180000,
+        "installments": 3,
+        "tag": "ESTOQUE PRONTO",
+        "tagBg": "bg-aqua",
+        "tagText": "text-ink",
+        "desc": "Tinta labial em gelée que vira óleo satinado.",
+        "ctaBg": "bg-pink",
+        "ctaHover": "bg-lemon"
+      }
+    ]
+  },
+  "specs": {
+    "tabs": [
+      { "id": "beneficios", "label": "01. O que é e Benefícios" },
+      { "id": "aplicacion", "label": "02. Modo de Uso" },
+      { "id": "ingredientes", "label": "03. Ingredientes Chave" }
+    ],
+    "beneficios": {
+      "title": "Brilho espelho suculento sem sensação pegajosa",
+      "body": "O Gloss Oil Dew da Tower 28 combina a nutrição intensiva de uma máscara noturna com o impacto reflexivo tridimensional de um gloss editorial. Sua fórmula encapsulada entrega um filme sedoso que não gruda no cabelo nem cria acúmulo chato nos cantos.",
+      "bullets": [
+        "Efeito lábios suculentos e visualmente preenchidos por até 12 horas.",
+        "Tinte Peach Glaze: realça a pigmentação natural com reflexo quente.",
+        "Não comedogênico nem sensibilizante, ideal pra bocas propensas a ressecamento."
+      ],
+      "durationTest": {
+        "label": "TESTE DE DURAÇÃO NOS LÁBIOS",
+        "result": "12 HORAS DE HIDRATAÇÃO",
+        "percentage": 94,
+        "confirmation": "94% das usuárias confirmaram que os lábios ficam macios mesmo depois de tirar o gloss."
+      }
+    },
+    "aplicacion": {
+      "title": "Técnica do Aplicador Ergonômico Curvado",
+      "body": "Desliza o aplicador do arco do cupido pros cantos externos da boca. A cabeça com cavidade central dosa a quantidade exata de produto numa passada só.",
+      "steps": [
+        { "num": "PASSO 1", "color": "text-orange", "desc": "Contorna o contorno com lápis nude ou canela suave se quiser efeito volume." },
+        { "num": "PASSO 2", "color": "text-aqua", "desc": "Pressiona a face plana do aplicador no centro do lábio inferior." },
+        { "num": "PASSO 3", "color": "text-pink", "desc": "Junta os dois lábios de leve sem esfregar pra preservar o filme cristalino." }
+      ]
+    },
+    "ingredientes": {
+      "title": "Fórmula de Alto Rendimento",
+      "items": [
+        {
+          "icon": "water_drop",
+          "color": "text-aqua",
+          "name": "ÁCIDO HIALURÔNICO MICRONIZADO",
+          "desc": "Penetra nas pregas labiais retendo até 1000x seu peso em água pra volume instantâneo."
+        },
+        {
+          "icon": "spa",
+          "color": "text-pink",
+          "name": "COMPLEXO DE 5 ÓLEOS NUTRITIVOS",
+          "desc": "Blend de jojoba, rosa mosqueta, amêndoa doce, abacate e rícino pra regenerar a barreira labial."
+        }
+      ]
+    }
+  },
+  "marquee": {
+    "items": [
+      "PRÓXIMO REESTOQUE: DROP #08 EM PREPARAÇÃO",
+      "SOMOS TRINO. BEAUTY DESK BUENOS AIRES",
+      "ENVIOS SAME-DAY CABA E GBA",
+      "100% PRODUTOS ORIGINAIS IMPORTADOS DIRETO"
+    ]
+  }
+}

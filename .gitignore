@@ -48,3 +48,10 @@ validate.lf
 
 # python bytecode
 __pycache*/
+
+# visual regression
+.visual/current/
+.visual/diff/
+
+# Lighthouse CI local artifacts
+.lighthouseci/
