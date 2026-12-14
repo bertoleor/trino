@@ -30,10 +30,15 @@ describe('T-lhci lighthouse CI gate', () => {
   });
 
   it('starts the production server before collecting runs', () => {
+    // lhci does not manage the server: its own startServerCommand (npx next
+    // start) was unreliable on CI runners (ERRORED_DOCUMENT_REQUEST). The CI
+    // workflow starts `npm start -- -p 3000` and curls it ready instead.
     const collect = config().ci.collect;
-    expect(collect.startServerCommand).toMatch(/next start/);
-    expect(collect.startServerReadyPattern).toMatch(/Ready|Local/);
-    expect(collect.startServerReadyTimeout).toBeGreaterThanOrEqual(60_000);
+    expect(collect.startServerCommand).toBeUndefined();
+    const ci = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'ci.yml'), 'utf8');
+    expect(ci).toMatch(/Start server/);
+    expect(ci).toMatch(/npm start -- -p 3000 &/);
+    expect(ci).toMatch(/curl -sf http:\/\/localhost:3000/);
   });
 
   it('drops assertions Lighthouse 13 cannot collect here', () => {

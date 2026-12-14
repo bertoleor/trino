@@ -12,7 +12,11 @@ import path from 'node:path';
 import pixelmatch from 'pixelmatch';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
-const BASELINE_DIR = path.join(ROOT, '.visual', 'baseline');
+// Baselines are platform-scoped: Chromium's rasterization differs between
+// operating systems (font hinting, antialiasing), so a Windows baseline can
+// never match a Linux CI render. Each environment compares against its own
+// baseline; a missing one is captured on first run instead of failing.
+const BASELINE_DIR = path.join(ROOT, '.visual', 'baseline', process.platform);
 const CURRENT_DIR = path.join(ROOT, '.visual', 'current');
 const DIFF_DIR = path.join(ROOT, '.visual', 'diff');
 const UPDATE = process.argv.includes('--update');

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { createHash } from 'node:crypto';
 
 const MODAL_URL = '/es-AR/admin/modal-sumar-puntos-manual-camila-navarro-desktop';
 const ADMIN_URL = '/es-AR/admin';
@@ -9,10 +10,15 @@ const ADMIN_PATH = (p: string) => p.replace(/^\/es-AR/, '');
 const STAFF_LOGIN_URL = (p: string) => `/staff/login?redirect=${encodeURIComponent(ADMIN_PATH(p))}`;
 
 // El rate limiter de auth (5 req/15m por IP) es acumulativo entre tests del mismo
-// host: una IP única por invocación de test (incluye retries) aísla cada cubo.
-let testSeq = 0;
-test.beforeEach(async ({ page }) => {
-	await page.setExtraHTTPHeaders({ 'x-forwarded-for': `10.77.${++testSeq}.1` });
+// host: los tres proyectos de browser corren en paralelo en CI compartiendo la IP,
+// así que la IP se deriva de project+title+retry (patrón de staff-login.spec.ts)
+// para que cada invocación tenga su propio cubo y nunca reciba un 429.
+test.beforeEach(async ({ context }, testInfo) => {
+	const digest = createHash('sha256')
+		.update(`${testInfo.project.name}:${testInfo.title}:${testInfo.retry}`)
+		.digest('hex')
+		.slice(0, 8);
+	await context.setExtraHTTPHeaders({ 'x-forwarded-for': `2001:db8::${digest}` });
 });
 
 test.describe('admin modal "Sumar Puntos Manual" — protección de ruta (RBAC)', () => {
@@ -22,8 +28,8 @@ test.describe('admin modal "Sumar Puntos Manual" — protección de ruta (RBAC)'
 
 		// El proxy redirige a /staff/login cuando no hay usuario autenticado con rol admin
 		await expect(page).toHaveURL(STAFF_LOGIN_URL(MODAL_URL));
-		await expect(page.locator('input[id="login-email"]')).toBeVisible();
-		await expect(page.locator('input[id="login-password"]')).toBeVisible();
+		await expect(page.locator('input[id="staff-email"]')).toBeVisible();
+		await expect(page.locator('input[id="staff-password"]')).toBeVisible();
 	});
 
 	test('sin sesión de admin, acceder al panel redirige a login', async ({ page }) => {
